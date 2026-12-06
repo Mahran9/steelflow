@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metal Calculator supplier price feed",
+  "type": "object",
+  "required": ["offers"],
+  "properties": {
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sectionId", "pricePerKg", "priceDate"],
+        "properties": {
+          "sectionId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+          },
+          "pricePerKg": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": ["USD", "SAR", "EUR", "CNY"]
+          },
+          "priceDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https:"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

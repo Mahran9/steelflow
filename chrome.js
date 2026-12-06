@@ -1,0 +1,122 @@
+// Shared app chrome: theme toggle in the top bar and a floating bottom navigation.
+(function () {
+  'use strict';
+  var labels = {
+    ar: { calc: 'الحاسبة', tables: 'الجداول', tools: 'الأدوات', prices: 'الأسعار', cut: 'القص', toDark: 'الوضع الليلي', toLight: 'الوضع النهاري', nav: 'التنقل الرئيسي' },
+    en: { calc: 'Calculator', tables: 'Tables', tools: 'Tools', prices: 'Prices', cut: 'Cutting', toDark: 'Dark mode', toLight: 'Light mode', nav: 'Main navigation' }
+  };
+  var icons = {
+    calc: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',
+    tables: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+    tools: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+    prices: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+    cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8l11 9M8.5 16l11-9"/>'
+  };
+  var aliases = { 'boq.html': 'tools.html' };
+  var pages = [['index.html', 'calc'], ['sections.html', 'tables'], ['tools.html', 'tools'], ['prices.html', 'prices'], ['cutting.html', 'cut']];
+  var root = document.documentElement;
+
+  function lang() { return root.lang === 'en' ? 'en' : 'ar'; }
+  function applyBrand() {
+    var name = lang() === 'en' ? 'Metals Calculator' : 'حاسبة المعادن';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-brand]'), function (el) { el.textContent = name; });
+  }
+  document.addEventListener('DOMContentLoaded', applyBrand);
+  if (document.readyState !== 'loading') applyBrand();
+  try { new MutationObserver(applyBrand).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) { /* no-op */ }
+
+  function current() {
+    var name = location.pathname.split('/').pop();
+    return name === '' ? 'index.html' : name;
+  }
+
+  function applyTheme(theme, remember) {
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a131b' : '#0f2230');
+    if (remember) { try { localStorage.setItem('steelflow-theme', theme); } catch (error) { /* ignore */ } }
+  }
+
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'theme-toggle';
+  toggle.className = 'text-button theme-toggle';
+
+  function labelToggle() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    toggle.textContent = dark ? '☀' : '☾';
+    toggle.setAttribute('aria-label', labels[lang()][dark ? 'toLight' : 'toDark']);
+    toggle.title = toggle.getAttribute('aria-label');
+  }
+  toggle.addEventListener('click', function () {
+    root.classList.add('theme-anim');
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    labelToggle();
+    setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+  });
+  var actions = document.querySelector('.top-actions');
+  if (actions) actions.insertBefore(toggle, actions.firstChild);
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
+  var nav = null;
+  if (!document.body.hasAttribute('data-no-nav')) {
+    nav = document.createElement('nav');
+    nav.className = 'bottom-nav no-print';
+    nav.innerHTML = pages.map(function (page) {
+      return '<a href="./' + page[0] + '" data-key="' + page[1] + '"' + ((aliases[current()] || current()) === page[0] ? ' aria-current="page"' : '') + '>'
+        + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + icons[page[1]] + '</svg><span></span></a>';
+    }).join('');
+    document.body.appendChild(nav);
+    document.body.classList.add('has-nav');
+  }
+
+  function relabel() {
+    var text = labels[lang()];
+    labelToggle();
+    if (!nav) return;
+    nav.setAttribute('aria-label', text.nav);
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (link) {
+      link.querySelector('span').textContent = text[link.dataset.key];
+    });
+  }
+  // Offer a reload when a new service worker takes control after the page was already controlled.
+  if ('serviceWorker' in navigator) {
+    var hadController = Boolean(navigator.serviceWorker.controller);
+    var banner = null;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || banner) { hadController = true; return; }
+      banner = document.createElement('div');
+      banner.className = 'update-banner no-print';
+      banner.setAttribute('role', 'status');
+      var text = document.createElement('span');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.addEventListener('click', function () { location.reload(); });
+      banner.appendChild(text); banner.appendChild(button);
+      document.body.appendChild(banner);
+      function labelBanner() {
+        text.textContent = lang() === 'ar' ? 'تم تحديث التطبيق إلى إصدار جديد.' : 'Metals Calculator was updated to a new version.';
+        button.textContent = lang() === 'ar' ? 'تحديث الآن' : 'Reload';
+      }
+      labelBanner();
+      new MutationObserver(labelBanner).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    });
+  }
+  relabel();
+  new MutationObserver(relabel).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+  // Reveal blocks as they scroll into view (content stays visible without IntersectionObserver or with reduced motion).
+  (function () {
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var targets = document.querySelectorAll('main > section, main > a, .price-panel, .category-list, .quick-section, .trust-strip, .catalog-section, .calculator-card, .results-section, .footer');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(targets, function (el, i) {
+      if (el.closest('.js-reveal') && !el.classList.contains('js-reveal')) return;
+      el.classList.add('js-reveal'); el.style.setProperty('--i', String(Math.min(i, 4)));
+      io.observe(el);
+    });
+    setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.js-reveal:not(.is-in)'), function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add('is-in'); }); }, 1500);
+  })();
+})();

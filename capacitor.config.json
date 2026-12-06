@@ -1,0 +1,8 @@
+{
+  "appId": "com.metalcalculator.app",
+  "appName": "حاسبة المعادن",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

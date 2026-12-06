@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="theme-color" content="#0f2230">
+  <meta name="description" content="Import a bill of quantities from Excel, CSV or pasted text and get the total steel weight.">
+  <title>حاسبة المعادن | استيراد جدول كميات</title>
+  <script src="./lang-init.js"></script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/app-icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./prices.css">
+  <link rel="stylesheet" href="./theme.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./sections-core.js"></script>
+  <script defer src="./calculator.js"></script>
+  <script defer src="./store.js"></script>
+  <script defer src="./xlsx-read.js"></script>
+  <script defer src="./pdf-read.js"></script>
+  <script defer src="./xlsx.js"></script>
+  <script defer src="./boq-core.js"></script>
+  <script defer src="./boq.js"></script>
+  <script defer src="./chrome.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="حاسبة المعادن">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong data-brand>حاسبة المعادن</strong><small data-copy="tagline"></small></span>
+    </a>
+    <div class="top-actions">
+      <button class="text-button" id="language-toggle" type="button">EN</button>
+    </div>
+  </header>
+  <main class="price-main">
+    <section class="price-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-copy="eyebrow"></span></p>
+      <h1 data-copy="title"></h1>
+      <p class="price-lead" data-copy="lead"></p>
+    </section>
+
+    <section class="price-panel">
+      <div class="section-heading"><span class="step-number">01</span><div><h2 data-copy="inTitle"></h2><p data-copy="inHint"></p></div></div>
+      <textarea id="boq-text" class="boq-text" rows="7" spellcheck="false" data-copy-placeholder="pastePh"></textarea>
+      <label class="drop-zone" id="drop-zone" tabindex="0">
+        <span class="dz-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>
+        <strong data-copy="dropTitle"></strong>
+        <small data-copy="dropHint"></small>
+        <span class="dz-types" aria-hidden="true"><b>PDF</b><b>XLSX</b><b>CSV</b><b>TXT</b></span>
+        <input id="boq-file" type="file" accept=".xlsx,.pdf,.csv,.tsv,.txt,application/pdf,text/csv,text/plain">
+      </label>
+      <div class="progress" id="boq-progress" hidden><i></i></div>
+      <div class="boq-actions">
+        <button class="text-button" id="boq-sample" type="button" data-copy="sample"></button>
+        <button class="text-button" id="boq-clear" type="button" data-copy="clear"></button>
+      </div>
+      <p id="boq-message" class="price-status" role="status" hidden></p>
+    </section>
+
+    <section id="boq-result" class="price-panel" hidden>
+      <div class="section-heading"><span class="step-number">02</span><div><h2 data-copy="resTitle"></h2><p data-copy="resHint"></p></div></div>
+      <div class="tool-grid">
+        <label class="input-field"><span data-copy="colDesc"></span><select id="map-desc"></select></label>
+        <label class="input-field"><span data-copy="colQty"></span><select id="map-qty"></select></label>
+        <label class="input-field"><span data-copy="colLen"></span><select id="map-len"></select></label>
+        <label class="input-field check-field"><input id="map-header" type="checkbox"><span data-copy="hasHeader"></span></label>
+      </div>
+      <div class="table-wrap"><table class="data-table boq-table" id="boq-table"><thead></thead><tbody></tbody></table></div>
+      <datalist id="boq-names"></datalist>
+      <div class="boq-total" id="boq-total"></div>
+      <div class="boq-actions">
+        <button class="save-result" id="boq-add" type="button" data-copy="addToProject"></button>
+        <button class="save-result is-excel" id="boq-export" type="button" data-copy="exportXlsx"></button>
+        <button class="text-button" id="boq-copy" type="button" data-copy="copy"></button>
+        <a class="text-button" href="./index.html" data-copy="openCalc"></a>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

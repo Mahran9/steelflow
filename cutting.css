@@ -1,0 +1,24 @@
+.cut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-bottom: 12px; }
+.cut-grid label, .cut-add label { display: grid; gap: 5px; color: var(--muted); font-size: .72rem; }
+.cut-main input, .cut-main select { min-width: 0; width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #f8fbfa; color: var(--ink); font: inherit; font-size: .82rem; }
+.cut-search { margin-bottom: 8px; }
+#profile-picker { min-height: 150px; }
+.cut-picked { margin: 8px 0 0; color: #205b57; font-size: .76rem; font-weight: 600; min-height: 1.2em; }
+.cut-add { display: grid; grid-template-columns: 1fr 100px auto; gap: 10px; align-items: end; }
+.cut-add .add-section { min-height: 42px; margin: 0; padding: 0 16px; }
+.cut-pieces { margin: 12px 0; display: grid; gap: 6px; }
+.cut-piece { padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #e1ebe7; border-radius: 9px; font-size: .78rem; }
+.cut-piece span { direction: ltr; unicode-bidi: isolate; }
+.cut-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
+.cut-stat { padding: 12px; border: 1px solid #dcece5; border-radius: 11px; background: linear-gradient(145deg, #f4faf6, #eaf5ef); display: grid; gap: 4px; }
+.cut-stat span { color: #627772; font-size: .69rem; }
+.cut-stat strong { font-size: 1.05rem; direction: ltr; text-align: start; unicode-bidi: isolate; }
+.cut-stat.main { border-color: #204b52; background: linear-gradient(130deg, #173943, #1f5a5a); }
+.cut-stat.main span { color: #c4d9d5; } .cut-stat.main strong { color: var(--accent); }
+.cut-patterns { margin: 14px 0; display: grid; gap: 7px; }
+.cut-pattern { padding: 10px 12px; border: 1px solid #e1ebe7; border-radius: 10px; font-size: .78rem; line-height: 1.7; }
+.cut-pattern b { color: #205b57; }
+.cut-pattern span { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.cut-pattern small { color: var(--muted); }
+@media (max-width: 640px) { .cut-grid { grid-template-columns: 1fr 1fr; } .cut-add { grid-template-columns: 1fr 80px; } .cut-add .add-section { grid-column: 1 / -1; } }
+.cut-main .price-status:empty { display: none; }

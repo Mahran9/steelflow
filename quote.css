@@ -1,0 +1,56 @@
+.quote-main { max-width: 900px; margin: 0 auto; padding: 18px clamp(12px, 4vw, 28px) 60px; display: grid; gap: 22px; }
+.quote-editor { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.quote-editor h1 { margin: 0 0 4px; font-size: 1.35rem; }
+.quote-hint { margin: 0 0 14px; color: var(--muted); font-size: .78rem; }
+.editor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.editor-grid label, .notes-field { display: grid; gap: 5px; color: var(--muted); font-size: .72rem; }
+.editor-grid .wide, .notes-field { grid-column: 1 / -1; }
+.quote-editor input, .quote-editor select, .quote-editor textarea { min-width: 0; width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcfa; color: var(--ink); font: inherit; font-size: .82rem; }
+.company-box { margin: 14px 0; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
+.company-box summary { cursor: pointer; color: #205b57; font-size: .78rem; font-weight: 600; }
+.company-box .editor-grid { margin-top: 10px; }
+.notes-field { margin-top: 12px; }
+.quote-warning { margin-top: 12px; padding: 10px 12px; border: 1px solid #f0e2bd; border-radius: 9px; background: #fff7e7; color: #87682b; font-size: .76rem; }
+.quote-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 9px; }
+.quote-actions .save-result { margin: 0; width: auto; padding: 0 18px; }
+.quote-actions a.text-button { display: inline-flex; align-items: center; text-decoration: none; }
+
+.quote-doc { padding: 28px; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: var(--shadow); color: #111; direction: rtl; font-size: .8rem; }
+.doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; border-bottom: 3px solid #173943; }
+.doc-head h2 { margin: 0; font-size: 1.2rem; }
+.doc-head p { margin: 4px 0 0; color: #555; font-size: .72rem; white-space: pre-line; }
+.doc-title { text-align: end; }
+.doc-title strong { display: block; font-size: 1.4rem; color: #173943; }
+.doc-title span { font-size: .85rem; color: #555; direction: ltr; unicode-bidi: isolate; }
+.doc-meta { margin: 12px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.doc-meta div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 8px; border: 1px solid #e3e8e6; border-radius: 6px; }
+.doc-meta span { color: #666; font-size: .7rem; }
+.doc-meta strong { font-size: .78rem; }
+.doc-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.doc-table th, .doc-table td { padding: 7px 8px; border: 1px solid #cfd8d5; vertical-align: top; }
+.doc-table thead th { background: #173943; color: #fff; font-size: .72rem; font-weight: 600; text-align: center; }
+.doc-table td.num { text-align: end; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+.doc-table td small { display: block; color: #666; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.doc-table tfoot td { font-weight: 700; background: #f4f8f6; }
+.doc-table tfoot tr.grand td { background: #173943; color: #fff; font-size: .9rem; }
+.doc-table tfoot td.label { text-align: end; }
+.doc-table input { width: 90px; min-height: 32px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; direction: ltr; }
+.doc-table tr.unpriced td { background: #fffaf0; }
+.doc-valid { margin: 12px 0 0; color: #444; font-size: .74rem; }
+.doc-notes { margin-top: 10px; padding: 9px 11px; border: 1px solid #e3e8e6; border-radius: 6px; font-size: .74rem; white-space: pre-line; }
+
+@media (max-width: 640px) {
+  .editor-grid { grid-template-columns: 1fr 1fr; }
+  .quote-doc { padding: 14px; overflow-x: auto; }
+  .doc-meta { grid-template-columns: 1fr; }
+}
+@page { size: A4; margin: 12mm; }
+@media print {
+  html, body { background: #fff !important; }
+  .no-print, .toast { display: none !important; }
+  .quote-main { padding: 0; max-width: none; display: block; }
+  .quote-doc { border: 0; box-shadow: none; padding: 0; overflow: visible; }
+  .doc-table thead { display: table-header-group; }
+  .doc-table tr { break-inside: avoid; }
+  .doc-table thead th, .doc-table tfoot tr.grand td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

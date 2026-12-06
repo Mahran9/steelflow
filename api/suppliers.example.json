@@ -1,0 +1,15 @@
+[
+  {
+    "id": "example-supplier",
+    "name": "REPLACE: supplier's public name",
+    "supplierType": "authorized_distributor",
+    "market": "sa-gcc",
+    "currency": "SAR",
+    "frequency": "weekly",
+    "profileIds": ["hea-200", "heb-300", "ipe-200"],
+    "feedUrl": "https://REPLACE-supplier-feed-host/prices.json",
+    "sourceUrl": "https://REPLACE-supplier-site/prices",
+    "contactUrl": "https://REPLACE-supplier-site/contact",
+    "sourceLabel": "Supplier published price list"
+  }
+]

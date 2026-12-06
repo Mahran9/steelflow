@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="theme-color" content="#0f2230">
+  <meta name="description" content="Steel tools: unit converter and weight-to-length / bar count calculator.">
+  <title>حاسبة المعادن | أدوات</title>
+  <script src="./lang-init.js"></script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/app-icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./prices.css">
+  <link rel="stylesheet" href="./theme.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./sections-core.js"></script>
+  <script defer src="./tools.js"></script>
+  <script defer src="./chrome.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="حاسبة المعادن">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong data-brand>حاسبة المعادن</strong><small data-copy="tagline"></small></span>
+    </a>
+    <div class="top-actions">
+      <button class="text-button" id="language-toggle" type="button">EN</button>
+    </div>
+  </header>
+  <main class="price-main">
+    <section class="price-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-copy="eyebrow"></span></p>
+      <h1 data-copy="title"></h1>
+      <p class="price-lead" data-copy="lead"></p>
+    </section>
+
+    <a class="boq-banner" href="./boq.html">
+      <span class="step-number" aria-hidden="true">⇪</span>
+      <span><strong data-copy="boqTitle"></strong><small data-copy="boqHint"></small></span>
+    </a>
+
+    <section class="price-panel">
+      <div class="section-heading"><span class="step-number">01</span><div><h2 data-copy="w2lTitle"></h2><p data-copy="w2lHint"></p></div></div>
+      <div class="tool-grid">
+        <label class="input-field wide"><span data-copy="section"></span>
+          <input id="w-section" list="w-sections" autocomplete="off" data-copy-placeholder="sectionPh"></label>
+        <label class="input-field"><span data-copy="kgm"></span>
+          <input id="w-kgm" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="input-field"><span data-copy="weight"></span>
+          <input id="w-weight" type="number" min="0" step="any" inputmode="decimal" value="1"></label>
+        <label class="input-field"><span data-copy="unit"></span>
+          <select id="w-unit"><option value="1">kg</option><option value="1000" selected>t</option><option value="0.45359237">lb</option></select></label>
+        <label class="input-field"><span data-copy="pieceLen"></span>
+          <input id="w-piece" type="number" min="0" step="any" inputmode="decimal" value="6"></label>
+      </div>
+      <datalist id="w-sections"></datalist>
+      <div id="w-out" class="tool-out" aria-live="polite"></div>
+    </section>
+
+    <section class="price-panel">
+      <div class="section-heading"><span class="step-number">02</span><div><h2 data-copy="rcvTitle"></h2><p data-copy="rcvHint"></p></div></div>
+      <div class="tool-grid">
+        <label class="input-field wide"><span data-copy="section"></span>
+          <input id="r-section" list="w-sections" autocomplete="off" data-copy-placeholder="sectionPh"></label>
+        <label class="input-field"><span data-copy="kgm"></span>
+          <input id="r-kgm" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="input-field"><span data-copy="rcvPieces"></span>
+          <input id="r-pieces" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+        <label class="input-field"><span data-copy="rcvLength"></span>
+          <input id="r-length" type="number" min="0" step="any" inputmode="decimal" value="6"></label>
+        <label class="input-field"><span data-copy="rcvMeasured"></span>
+          <input id="r-measured" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="input-field"><span data-copy="unit"></span>
+          <select id="r-unit"><option value="1" selected>kg</option><option value="1000">t</option></select></label>
+        <label class="input-field"><span data-copy="rcvTol"></span>
+          <input id="r-tol" type="number" min="0" max="50" step="0.5" inputmode="decimal" value="5"></label>
+      </div>
+      <div id="r-out" class="tool-out" aria-live="polite"></div>
+    </section>
+
+    <section class="price-panel">
+      <div class="section-heading"><span class="step-number">03</span><div><h2 data-copy="idTitle"></h2><p data-copy="idHint"></p></div></div>
+      <div class="tool-grid">
+        <label class="input-field"><span data-copy="idKgm"></span>
+          <input id="i-kgm" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="input-field"><span data-copy="idSample"></span>
+          <input id="i-weight" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="input-field"><span data-copy="idSampleLen"></span>
+          <input id="i-length" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="input-field"><span data-copy="idDim"></span>
+          <input id="i-dim" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="input-field"><span data-copy="rcvTol"></span>
+          <input id="i-tol" type="number" min="1" max="30" step="0.5" inputmode="decimal" value="5"></label>
+      </div>
+      <div id="i-out" class="match-list" aria-live="polite"></div>
+    </section>
+
+    <section class="price-panel">
+      <div class="section-heading"><span class="step-number">04</span><div><h2 data-copy="convTitle"></h2><p data-copy="convHint"></p></div></div>
+      <div class="tool-grid">
+        <label class="input-field"><span data-copy="quantity"></span>
+          <select id="c-kind"></select></label>
+        <label class="input-field"><span data-copy="value"></span>
+          <input id="c-value" type="number" step="any" inputmode="decimal" value="1"></label>
+        <label class="input-field"><span data-copy="from"></span>
+          <select id="c-from"></select></label>
+      </div>
+      <div id="c-out" class="conv-grid" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

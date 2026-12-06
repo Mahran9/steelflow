@@ -1,0 +1,12 @@
+# OPTIONAL: only deploy this Worker once a supplier has given you a JSON feed (see api/README.md).
+# Replace the two placeholders below first:
+#   APP_ORIGINS      = your real site origin(s), comma separated (keep the two Capacitor origins)
+#   PRICE_FEED_HOSTS = the exact feed host name(s) of your approved suppliers
+# The app works without this Worker: users enter supplier prices on the Prices page.
+name = "metal-calculator-price-api"
+main = "worker.js"
+compatibility_date = "2026-11-12"
+
+[vars]
+APP_ORIGINS = "https://YOUR_PRODUCTION_DOMAIN,https://localhost,capacitor://localhost"
+PRICE_FEED_HOSTS = "REPLACE_WITH_EXACT_APPROVED_FEED_HOSTS"
