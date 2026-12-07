@@ -1,0 +1,11 @@
+// Cloudflare Workers deployment of the web app (static files only, no server code).
+// Workers Builds: build command `npm run build`, deploy command `npx wrangler deploy`.
+// The optional live-price API has its own config in api/wrangler.toml and is not deployed from here.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shiny-lab-9d4e",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    "directory": "./www"
+  }
+}
