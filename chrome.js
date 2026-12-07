@@ -28,9 +28,13 @@
   if (document.readyState !== 'loading') applyBrand();
   try { new MutationObserver(applyBrand).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) { /* no-op */ }
 
+  // The current page as "name.html". Hosts such as Cloudflare serve pages without the extension (/sections or
+  // /sections/), so the name is read either way; otherwise only the home page would be marked as current.
   function current() {
-    var name = location.pathname.split('/').pop();
-    return name === '' ? 'index.html' : name;
+    var parts = location.pathname.split('/').filter(Boolean);
+    var name = parts.length ? parts[parts.length - 1] : '';
+    if (name === '' || name === 'index') return 'index.html';
+    return /\.html$/.test(name) ? name : name + '.html';
   }
 
   function applyTheme(theme, remember) {
