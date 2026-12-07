@@ -8,6 +8,7 @@
   } catch (error) { /* storage unavailable: English */ }
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = lang === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator';
   var theme = 'light';
   try {
     var savedTheme = localStorage.getItem('steelflow-theme');
