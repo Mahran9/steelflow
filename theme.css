@@ -290,10 +290,22 @@ button:not(:disabled):active { transform: scale(.97); }
 .quote-editor { background: var(--surface); border-color: var(--line); }
 .cut-pattern, .cut-piece { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
 .cut-pattern b { color: var(--accent-text); }
-/* the quotation sheet stays a white paper in every theme */
+/* the quotation sheet: white paper in the light theme and when printed; dark on screen in the dark theme */
 .quote-doc { --ink: #111; --muted: #5d7183; --line: #d6e0e8; --surface: #fff; background: #fff; color: #111; }
 .doc-table thead th, .doc-table tfoot tr.grand td { background: var(--steel-800); }
 .doc-table tfoot td { background: #f4f7fa; }
+@media screen {
+  :root[data-theme="dark"] .quote-doc { --ink: #e6eef5; --muted: #8da3b6; --line: #243747; --surface: #0f1d28; background: var(--surface); color: var(--ink); border-color: var(--line); }
+  :root[data-theme="dark"] .doc-head { border-bottom-color: var(--sea); }
+  :root[data-theme="dark"] .doc-head p, :root[data-theme="dark"] .doc-meta span, :root[data-theme="dark"] .doc-table td small, :root[data-theme="dark"] .doc-valid { color: var(--muted); }
+  :root[data-theme="dark"] .doc-title strong { color: var(--ink); }
+  :root[data-theme="dark"] .doc-meta div, :root[data-theme="dark"] .doc-notes, :root[data-theme="dark"] .doc-table th, :root[data-theme="dark"] .doc-table td { border-color: var(--line); }
+  :root[data-theme="dark"] .doc-table tfoot td { background: var(--surface-2); }
+  :root[data-theme="dark"] .doc-table tr.unpriced td { background: var(--accent-soft); }
+  :root[data-theme="dark"] .doc-table input { background: var(--surface-2); color: var(--ink); }
+}
+/* dark green labels (company details, picked section) in the light blue accent of the dark theme */
+:root[data-theme="dark"] .company-box summary, :root[data-theme="dark"] .cut-picked { color: var(--sea); }
 @media print {
   :root, :root[data-theme="dark"] { --ink: #111; --muted: #5d7183; --line: #d6e0e8; --paper: #fff; --surface: #fff; --surface-2: #f5f8fb; }
   html, body { background: #fff !important; }

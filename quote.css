@@ -15,7 +15,7 @@
 .quote-actions .save-result { margin: 0; width: auto; padding: 0 18px; }
 .quote-actions a.text-button { display: inline-flex; align-items: center; text-decoration: none; }
 
-.quote-doc { padding: 28px; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: var(--shadow); color: #111; direction: rtl; font-size: .8rem; }
+.quote-doc { padding: 28px; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: var(--shadow); color: #111; font-size: .8rem; }
 .doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; border-bottom: 3px solid #173943; }
 .doc-head h2 { margin: 0; font-size: 1.2rem; }
 .doc-head p { margin: 4px 0 0; color: #555; font-size: .72rem; white-space: pre-line; }
