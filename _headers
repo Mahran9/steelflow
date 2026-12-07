@@ -4,11 +4,15 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 /service-worker.js
   Cache-Control: no-cache
 
-/*.html
+/*.js
+  Cache-Control: no-cache
+
+/*.css
   Cache-Control: no-cache
 
 /manifest.webmanifest
