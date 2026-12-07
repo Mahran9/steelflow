@@ -32,7 +32,7 @@
       name: text(project.name, 80) || 'Project',
       client: text(project.client, 80),
       createdAt: Number.isFinite(created.getTime()) ? created.toISOString() : new Date().toISOString(),
-      currency: CURRENCIES.indexOf(project.currency) !== -1 ? project.currency : 'SAR',
+      currency: CURRENCIES.indexOf(project.currency) !== -1 ? project.currency : 'USD',
       margin: num(project.margin, 0, 500, 0),
       discount: num(project.discount, 0, 100, 0),
       vat: num(project.vat, 0, 100, 15),

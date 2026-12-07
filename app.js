@@ -136,7 +136,7 @@
     results: [],
     draft: null,
     price: '',
-    currency: 'SAR',
+    currency: 'USD',
     priceTouched: false,
     priceFor: '',
     editingId: null,
