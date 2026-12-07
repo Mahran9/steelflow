@@ -61,7 +61,7 @@ test('cutting: a leftover no wider than the saw is sawdust, and an exact fit nee
 });
 test('store: invalid project fields are clamped and bad items dropped', function () {
   const p = Store.cleanProject({ margin: -5, discount: 400, vat: 'x', currency: 'XXX', items: [{ id: 1 }, { id: 'ok', type: 'plate', kilograms: 5, cost: 9, currency: 'USD' }] });
-  assert.equal(p.margin, 0); assert.equal(p.discount, 100); assert.equal(p.vat, 15); assert.equal(p.currency, 'USD');
+  assert.equal(p.margin, 0); assert.equal(p.discount, 100); assert.equal(p.vat, 0); assert.equal(p.currency, 'USD');
   assert.equal(p.items.length, 1); assert.equal('cost' in p.items[0], false);
 });
 test('xlsx: produces a zip with the expected parts', function () {

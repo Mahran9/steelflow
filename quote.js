@@ -213,7 +213,7 @@
     bindProject('#f-validDays', 'validDays', function (v) { return Math.round(number(0, 365, 15)(v)); });
     bindProject('#f-margin', 'margin', number(0, 500, 0));
     bindProject('#f-discount', 'discount', number(0, 100, 0));
-    bindProject('#f-vat', 'vat', number(0, 100, 15));
+    bindProject('#f-vat', 'vat', number(0, 100, 0));
     bindProject('#f-notes', 'notes', function (v) { return v.slice(0, 600); });
     $('#f-currency').addEventListener('change', function (event) { project().currency = event.target.value; save(); refresh(); });
     ['name', 'phone', 'email', 'vatNo', 'address'].forEach(function (key) {

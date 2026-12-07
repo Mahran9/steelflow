@@ -35,7 +35,7 @@
       currency: CURRENCIES.indexOf(project.currency) !== -1 ? project.currency : 'USD',
       margin: num(project.margin, 0, 500, 0),
       discount: num(project.discount, 0, 100, 0),
-      vat: num(project.vat, 0, 100, 15),
+      vat: num(project.vat, 0, 100, 0),
       validDays: Math.round(num(project.validDays, 0, 365, 15)),
       quoteNo: text(project.quoteNo, 30),
       quoteDate: /^\d{4}-\d{2}-\d{2}$/.test(project.quoteDate || '') ? project.quoteDate : '',
