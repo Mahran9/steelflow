@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0f2230">
   <meta name="description" content="Compare published steel product prices from verified suppliers.">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="حاسبة المعادن">
-  <title>حاسبة المعادن | Price Comparison</title>
+  <meta name="apple-mobile-web-app-title" content="Metals Calculator">
+  <title>Metals Calculator | Price Comparison</title>
   <script src="./lang-init.js"></script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
@@ -25,9 +25,9 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="حاسبة المعادن">
+    <a class="brand" href="./index.html" aria-label="Metals Calculator">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong data-brand>حاسبة المعادن</strong><small data-copy="tagline">Steel weight & prices</small></span>
+      <span><strong data-brand>Metals Calculator</strong><small data-copy="tagline">Steel weight & prices</small></span>
     </a>
     <div class="top-actions">
       <button class="text-button" id="language-toggle" type="button" aria-label="Switch language">عربي</button>
@@ -64,10 +64,10 @@
         </label>
         <label><span data-copy="currencyLabel">Display currency</span>
           <select id="currency">
-            <option value="USD">USD — US Dollar</option>
-            <option value="SAR">SAR — Saudi Riyal</option>
-            <option value="EUR">EUR — Euro</option>
-            <option value="CNY">CNY — Chinese Yuan</option>
+            <option value="USD" data-copy="curUSD">USD — US Dollar</option>
+            <option value="SAR" data-copy="curSAR">SAR — Saudi Riyal</option>
+            <option value="EUR" data-copy="curEUR">EUR — Euro</option>
+            <option value="CNY" data-copy="curCNY">CNY — Chinese Yuan</option>
           </select>
         </label>
       </div>
@@ -130,7 +130,7 @@
 
   <footer class="footer price-footer">
     <a class="footer-link" href="./privacy.html" data-copy="privacyLink">Privacy policy</a>
-    <span>حاسبة المعادن <span data-copy="footer">· supplier price comparison</span></span>
+    <span><span data-brand>Metals Calculator</span> <span data-copy="footer">· supplier price comparison</span></span>
     <span data-copy="footerNote">Public prices only · ex-works · no quotation is represented as a live price</span>
   </footer>
 </body>

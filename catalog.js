@@ -115,3 +115,61 @@
     }
   };
 })();
+
+// Source / basis note of a section in the interface language. Standard numbers (EN 10365, ASTM A615 …) stay as they
+// are; only the descriptive words are translated. English returns the catalogue text unchanged.
+window.steelStandardLabel = function (standard, language) {
+  var text = String(standard || '');
+  if (language !== 'ar') return text;
+  var whole = {
+    'IPE AA light series': 'IPE AA · سلسلة خفيفة',
+    'AISC Shapes Database v16.0': 'قاعدة بيانات مقاطع AISC v16.0',
+    'AISC Shapes Database (nominal designation)': 'قاعدة بيانات مقاطع AISC (تسمية اسمية)',
+    'Cold-formed purlin (theoretical)': 'مدادة مشكّلة على البارد (نظري)',
+    'Cold-formed channel (theoretical)': 'مجرى مشكّل على البارد (نظري)',
+    'Square bar (theoretical)': 'قضيب مربع مصمت (نظري)',
+    'Hexagon bar (theoretical)': 'قضيب سداسي مصمت (نظري)',
+    'Flat bar (theoretical)': 'شريحة (نظري)',
+    'Steel sheet / plate (theoretical)': 'لوح / صاج حديد (نظري)',
+    'Round bar (theoretical)': 'قضيب دائري مصمت (نظري)',
+    'Round tube, inch sizes (theoretical)': 'أنبوب دائري بمقاسات البوصة (نظري)',
+    'ASTM A615 nominal (theoretical)': 'ASTM A615 اسمي (نظري)'
+  };
+  if (whole[text]) return whole[text];
+  var m = /^Half of (.+) \(cut tee, theoretical\)$/.exec(text);
+  if (m) return 'نصف ' + m[1] + ' (مقطع T مقطوع، نظري)';
+  m = /^(Aluminium|Stainless 304|Stainless 316|Cast iron|Copper|Brass|Bronze) \(theoretical, ([\d.,]+) kg\/m³\)$/.exec(text);
+  if (m) {
+    var metal = { 'Aluminium': 'ألمنيوم', 'Stainless 304': 'ستانلس 304', 'Stainless 316': 'ستانلس 316', 'Cast iron': 'حديد زهر', 'Copper': 'نحاس', 'Brass': 'براص', 'Bronze': 'برونز' }[m[1]];
+    return metal + ' (نظري، ' + m[2] + ' كجم/م³)';
+  }
+  m = /^Galvanised steel sheet \(theoretical, ([\d.,]+) kg\/m³, zinc coating not included\)$/.exec(text);
+  if (m) return 'صاج مجلفن (نظري، ' + m[1] + ' كجم/م³، دون وزن طبقة الزنك)';
+  return text
+    .replace(/\(theoretical, no fillets\)/, '(نظري، دون أنصاف أقطار الزوايا)')
+    .replace(/\(nominal designation\)/, '(تسمية اسمية)')
+    .replace(/\(theoretical\)/, '(نظري)')
+    .replace(/\(nominal\)/, '(اسمي)');
+};
+
+// Section name in the interface language. Designations (HEA 200, SHS 50x50x3, Ø16, DN15 …) stay as they are; only the
+// generic words of the theoretical families are translated. English returns the catalogue name unchanged, and the
+// catalogue name stays the key used for search and saved items.
+window.steelProfileName = function (name, language) {
+  var text = String(name || '');
+  if (language !== 'ar') return text;
+  var metals = { AL: 'ألمنيوم', SS316: 'ستانلس 316', SS: 'ستانلس 304', COP: 'نحاس', BRS: 'براص', BRZ: 'برونز', CI: 'حديد زهر', GI: 'مجلفن' };
+  var kinds = [['Round bar', 'سيخ دائري'], ['Square bar', 'قضيب مربع مصمت'], ['Flat bar', 'شريحة'], ['Hex bar', 'قضيب سداسي'], ['Sheet', 'لوح'], ['Tube', 'أنبوب'], ['Pipe', 'ماسورة'], ['pipe', 'ماسورة']];
+  var metal = '';
+  var m = /^(AL|SS316|SS|COP|BRS|BRZ|CI|GI) (.+)$/.exec(text);
+  if (m) { metal = metals[m[1]]; text = m[2]; }
+  for (var i = 0; i < kinds.length; i++) {
+    if (text.indexOf(kinds[i][0] + ' ') === 0 || text === kinds[i][0]) {
+      text = kinds[i][1] + (metal ? ' ' + metal : '') + text.slice(kinds[i][0].length);
+      metal = '';
+      break;
+    }
+  }
+  if (metal) text = text + ' (' + metal + ')';
+  return text.replace(/ medium$/, ' متوسط').replace(/ heavy$/, ' ثقيل').replace(/(\d) mm\b/g, '$1 مم');
+};

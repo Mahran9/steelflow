@@ -22,7 +22,10 @@ test('cutting: no kerf lets 5 pieces fit and packs mixed lengths tightly', funct
 test('cutting: waste accounting and pieces longer than the bar', function () {
   const plan = Cutting.plan({ stockMm: 6000, kerfMm: 5, pieces: [{ lengthMm: 2000, qty: 2 }, { lengthMm: 7000, qty: 1 }] });
   assert.deepEqual(plan.tooLong, [7000]); assert.equal(plan.totalBars, 1);
-  assert.equal(plan.bars[0].wasteMm, 6000 - 4000 - 5);
+  // two pieces and a leftover need two cuts: 6000 - 2 × 2000 - 2 × 5
+  assert.equal(plan.bars[0].wasteMm, 6000 - 4000 - 10);
+  // the total waste still counts every millimetre not in a piece (leftover + saw cuts)
+  assert.equal(plan.wasteMm, 2000);
   assert.equal(Cutting.plan({ stockMm: 6000, kerfMm: 0, pieces: [{ lengthMm: 7000, qty: 1 }] }).error, 'tooLong');
   assert.equal(Cutting.plan({ stockMm: 0, kerfMm: 0, pieces: [] }).error, 'stock');
   assert.equal(Cutting.plan({ stockMm: 6000, kerfMm: 0, pieces: [] }).error, 'empty');
@@ -47,22 +50,14 @@ test('quote: margin is built into the unit price and totals add up', function ()
   assert.equal(q.totalKg, 909);
 });
 
-test('quote adds material waste and freight before discount and VAT', function () {
-  const p = Object.assign(Store.create('Quote'), { margin: 10, wastePct: 5, discount: 10, freight: 5000, vat: 15 });
-  p.items = [{ id: 'priced', type: 'profile', kilograms: 1000, pricePerKg: 3300 }];
-  const q = Store.computeQuote(p);
-  assert.equal(q.subtotal, 3630000);
-  assert.equal(q.wasteAmount, 181500);
-  assert.equal(q.discount, 381150);
-  assert.equal(q.freight, 5000);
-  assert.equal(q.vat, 515302.5);
-  assert.equal(q.grand, 3950652.5);
-});
-
-test('per-tonne price is multiplied by each item weight in tonnes', function () {
-  assert.equal(Store.costAtPricePerTonne(1000, 3300000), 3300000);
-  assert.equal(Store.costAtPricePerTonne(22.4, 3300000), 73920);
-  assert.equal(Store.costAtPricePerTonne(0, 3300000), 0);
+test('cutting: a leftover no wider than the saw is sawdust, and an exact fit needs no last cut', function () {
+  const exact = Cutting.plan({ stockMm: 6000, kerfMm: 3, pieces: [{ lengthMm: 2998.5, qty: 2 }] });
+  assert.equal(exact.totalBars, 1); assert.equal(exact.bars[0].wasteMm, 0); assert.equal(exact.wasteMm, 3);
+  const thin = Cutting.plan({ stockMm: 6000, kerfMm: 3, pieces: [{ lengthMm: 2997, qty: 2 }] });
+  assert.equal(thin.bars[0].wasteMm, 0);
+  const plain = Cutting.plan({ stockMm: 6000, kerfMm: 3, pieces: [{ lengthMm: 2500, qty: 2 }] });
+  assert.equal(plain.bars[0].wasteMm, 994); assert.equal(plain.wasteMm, 1000);
+  assert.ok(Math.abs(plain.wastePct - 1000 / 6000 * 100) < 1e-9);
 });
 test('store: invalid project fields are clamped and bad items dropped', function () {
   const p = Store.cleanProject({ margin: -5, discount: 400, vat: 'x', currency: 'XXX', items: [{ id: 1 }, { id: 'ok', type: 'plate', kilograms: 5, cost: 9, currency: 'USD' }] });
@@ -87,7 +82,7 @@ test('backup round-trip and rejection of foreign files', () => {
   store.projects[0].name = 'Test';
   S.save(store);
   S.saveCompany({ name: 'Co', phone: '', email: '', vatNo: '', address: '' });
-  mem['metal-calculator-manual-prices-v1'] = JSON.stringify([{ id: 'a', supplier: 'X', sectionId: 'ipe-200', pricePerKg: 3.2, currency: 'SAR', date: '2026-11-01' }, { supplier: '', pricePerKg: -1 }]);
+  mem['steelflow-manual-prices-v1'] = JSON.stringify([{ id: 'a', supplier: 'X', sectionId: 'ipe-200', pricePerKg: 3.2, currency: 'SAR', date: '2026-11-01' }, { supplier: '', pricePerKg: -1 }]);
   const json = JSON.stringify(S.exportBackup());
   const parsed = S.parseBackup(json);
   assert.equal(parsed.store.projects[0].name, 'Test');

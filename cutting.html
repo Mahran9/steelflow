@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="theme-color" content="#0f2230">
-  <title>حاسبة المعادن | حاسبة التقطيع</title>
+  <title>Metals Calculator | Cutting &amp; waste calculator</title>
   <script src="./lang-init.js"></script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
@@ -24,9 +24,9 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="حاسبة المعادن">
+    <a class="brand" href="./index.html" aria-label="Metals Calculator">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong data-brand>حاسبة المعادن</strong><small data-copy="tagline">التقطيع والهالك</small></span>
+      <span><strong data-brand>Metals Calculator</strong><small data-copy="tagline">التقطيع والهالك</small></span>
     </a>
     <div class="top-actions">
       <button class="text-button" id="language-toggle" type="button">EN</button>
@@ -51,7 +51,7 @@
       </div>
       <div id="catalog-box">
         <input id="profile-search" class="cut-search" type="search" autocomplete="off">
-        <select id="profile-picker" size="5" aria-label="Section"></select>
+        <select id="profile-picker" size="5" data-copy-aria="pickerLabel" aria-label="Section"></select>
         <p class="cut-picked" id="picked"></p>
       </div>
     </section>
@@ -63,7 +63,7 @@
         <label><span data-copy="stock">طول القضيب المتاح (م)</span><input id="stock" type="number" min="0.1" step="any" value="12" inputmode="decimal"></label>
         <label><span data-copy="kerf">سماكة القص (مم)</span><input id="kerf" type="number" min="0" step="any" value="3" inputmode="decimal"></label>
         <label><span data-copy="unit">وحدة الأطوال</span>
-          <select id="unit"><option value="1">mm</option><option value="10">cm</option><option value="1000">m</option></select></label>
+          <select id="unit"><option value="1" data-unit="uMm">mm</option><option value="10" data-unit="uCm">cm</option><option value="1000" data-unit="uM">m</option></select></label>
       </div>
       <div class="cut-add">
         <label><span data-copy="pieceLength">الطول</span><input id="p-length" type="number" min="0" step="any" inputmode="decimal"></label>

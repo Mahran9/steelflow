@@ -13,11 +13,14 @@
   var state = { language: savedLanguage, selected: [], requestId: 0 };
   var copy = {
     en: {
+      uKg: 'kg', uKgm: 'kg/m', uM: 'm', uMm: 'mm', uT: 't', 
+      kgm: 'kg/m',
       tagline: 'Metal weights & prices', back: 'Back to weight calculator', eyebrow: 'Supplier price comparison',
       title: 'Compare metal prices.', lead: 'Choose the sections you need and compare the prices you saved from your suppliers. Every price shows who it came from and when.',
       policyTitle: 'No invented or estimated offers',
       policyText: 'The app never invents prices. Prices you enter are labelled as your own entries; live supplier prices appear only when a verified source is connected. Shipping and taxes are not added.',
       selectionTitle: 'Choose sections and quantity', selectionHint: 'Only exact catalogue sections can be matched to supplier offers.',
+      curUSD: 'USD — US Dollar', curSAR: 'SAR — Saudi Riyal', curEUR: 'EUR — Euro', curCNY: 'CNY — Chinese Yuan',
       marketLabel: 'Supplier market', marketGcc: 'Saudi Arabia & GCC', marketEurope: 'Europe', marketUs: 'United States',
       marketChina: 'China', marketWorldwide: 'Worldwide', currencyLabel: 'Display currency', profileLabel: 'Search the steel catalogue',
       profilePlaceholder: 'Search, e.g. HEA 200 or HW 300', profileSelect: 'Matching steel sections',
@@ -59,11 +62,14 @@
       footerNote: 'Your entries are labelled · live prices only from verified sources'
     },
     ar: {
+      uKg: 'كجم', uKgm: 'كجم/م', uM: 'م', uMm: 'مم', uT: 'طن', 
+      kgm: 'كجم/م',
       tagline: 'أوزان وأسعار المعادن', back: 'العودة لحاسبة الأوزان', eyebrow: 'مقارنة أسعار الموردين',
       title: 'قارن أسعار المعادن.', lead: 'اختر المقاطع المطلوبة وقارن الأسعار التي حفظتها من مورديك. يظهر لكل سعر مصدره وتاريخه.',
       policyTitle: 'لا أسعار مخمّنة أو تقديرية',
       policyText: 'لا يخمّن التطبيق أي سعر. الأسعار التي تدخلها تظهر كأسعار أدخلتها أنت، وأسعار الموردين المباشرة لا تظهر إلا عند ربط مصدر موثق. لا تُضاف تكلفة الشحن والضرائب.',
       selectionTitle: 'اختر المقاطع والكمية', selectionHint: 'تتم المطابقة مع عروض الموردين للمقاسات القياسية المطابقة فقط.',
+      curUSD: 'USD — دولار أمريكي', curSAR: 'SAR — ريال سعودي', curEUR: 'EUR — يورو', curCNY: 'CNY — يوان صيني',
       marketLabel: 'سوق المورد', marketGcc: 'السعودية والخليج', marketEurope: 'أوروبا', marketUs: 'الولايات المتحدة',
       marketChina: 'الصين', marketWorldwide: 'دولي', currencyLabel: 'عملة العرض', profileLabel: 'ابحث في كتالوج الحديد',
       profilePlaceholder: 'مثال: HEA 200 أو HW 300', profileSelect: 'المقاطع المطابقة',
@@ -146,7 +152,7 @@
   }
 
   function money(value, currency, digits) {
-    return new Intl.NumberFormat(state.language === 'ar' ? 'ar-SA' : 'en-US', {
+    return new Intl.NumberFormat('en-US', {
       style: 'currency', currency: currency, maximumFractionDigits: digits === undefined ? 2 : digits
     }).format(value);
   }
@@ -160,7 +166,7 @@
     list.innerHTML = state.manual.map(function (entry) {
       return '<div class="manual-row"><div><strong>' + escapeHtml(profileIds[entry.sectionId].name) + '</strong><small>'
         + escapeHtml(entry.supplier) + ' · ' + escapeHtml(t('manualEntered')) + ' ' + escapeHtml(displayDate(entry.date))
-        + '</small></div><span class="price-figure">' + escapeHtml(money(entry.pricePerKg, entry.currency, 4)) + ' / kg</span>'
+        + '</small></div><span class="price-figure">' + escapeHtml(money(entry.pricePerKg, entry.currency, 4) + ' / ' + t('uKg')) + '</span>'
         + '<button class="remove-section" type="button" data-remove-manual="' + escapeHtml(entry.id)
         + '" aria-label="' + escapeHtml(t('remove') + ' ' + entry.supplier) + '">×</button></div>';
     }).join('');
@@ -302,8 +308,6 @@
     });
     $('#profile-search').placeholder = t('profilePlaceholder');
     $('#profile-picker').setAttribute('aria-label', t('profileSelect'));
-    $('#language-toggle').textContent = language === 'ar' ? 'EN' : 'عربي';
-    $('#language-toggle').setAttribute('aria-label', language === 'ar' ? 'تبديل اللغة' : 'Switch language');
     try { localStorage.setItem('steelflow-language', language); }
     catch (error) { console.error('Unable to save SteelFlow language preference:', error); }
     renderProfiles();
@@ -323,10 +327,10 @@
       return normalizeQuery(profile.name + ' ' + profile.family + ' ' + profile.standard).indexOf(query) !== -1;
     });
     picker.innerHTML = matches.map(function (profile) {
-      var mass = new Intl.NumberFormat(state.language === 'ar' ? 'ar-SA' : 'en-US', { maximumFractionDigits: 2 })
+      var mass = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
         .format(profileMass(profile));
       return '<option value="' + escapeHtml(profile.id) + '">\u2066'
-        + escapeHtml(profile.name) + ' · ' + mass + ' kg/m · ' + escapeHtml(profile.standard) + '\u2069</option>';
+        + escapeHtml(window.steelProfileName(profile.name, state.language)) + ' · ' + mass + ' ' + t('kgm') + ' · ' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + '\u2069</option>';
     }).join('');
     if (!matches.length) {
       var option = document.createElement('option');
@@ -347,14 +351,14 @@
       var profile = profiles.find(function (entry) { return entry.id === item.sectionId; });
       if (!profile) return '';
       return '<div class="selected-section-row" data-section="' + escapeHtml(profile.id) + '">'
-        + '<div class="selected-section-name"><strong>' + escapeHtml(profile.name) + '</strong>'
-        + '<small dir="ltr">' + escapeHtml(profile.standard) + ' · ' + escapeHtml(new Intl.NumberFormat(
-          state.language === 'ar' ? 'ar-SA' : 'en-US', { maximumFractionDigits: 2 }).format(profileMass(profile))) + ' kg/m</small></div>'
+        + '<div class="selected-section-name"><strong>' + escapeHtml(window.steelProfileName(profile.name, state.language)) + '</strong>'
+        + '<small>' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + ' · <span dir="ltr">' + escapeHtml(new Intl.NumberFormat(
+          'en-US', { maximumFractionDigits: 2 }).format(profileMass(profile))) + '</span> ' + escapeHtml(t('kgm')) + '</small></div>'
         + '<label><span>' + escapeHtml(t('quantityLabel')) + '</span>'
         + '<input type="number" min="0.001" step="0.001" value="' + escapeHtml(item.quantityTonnes)
         + '" data-quantity-for="' + escapeHtml(profile.id) + '" inputmode="decimal"></label>'
         + '<button class="remove-section" type="button" data-remove-section="' + escapeHtml(profile.id)
-        + '" aria-label="' + escapeHtml(t('remove') + ' ' + profile.name) + '">×</button></div>';
+        + '" aria-label="' + escapeHtml(t('remove') + ' ' + window.steelProfileName(profile.name, state.language)) + '">×</button></div>';
     }).join('');
   }
 
@@ -422,7 +426,7 @@
   function displayDate(value) {
     var date = new Date(value);
     if (!Number.isFinite(date.getTime())) return value;
-    return new Intl.DateTimeFormat(state.language === 'ar' ? 'ar-SA' : 'en-GB', { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(state.language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-GB', { dateStyle: 'medium' }).format(date);
   }
 
   function renderResults(payload, items) {
@@ -456,7 +460,7 @@
             + escapeHtml(offer.supplierName) + '</strong><small>' + escapeHtml(typeLabel)
             + ' · ' + escapeHtml(offer.market) + ' · ' + t('priceDate') + ': ' + escapeHtml(displayDate(offer.priceDate))
             + escapeHtml(frequency) + checked + escapeHtml(exchange) + '</small></div><div class="price-value"><strong>'
-            + escapeHtml(new Intl.NumberFormat(state.language === 'ar' ? 'ar-SA' : 'en-US', {
+            + escapeHtml(new Intl.NumberFormat('en-US', {
               style: 'currency', currency: offer.currency, maximumFractionDigits: 2
             }).format(offer.pricePerKg)) + '</strong><small>' + escapeHtml(t('perKg')) + '</small></div>'
             + '<div class="price-source"><span>' + escapeHtml(t('source')) + ': '
@@ -486,9 +490,9 @@
         }).join('');
         var manualCards = renderManualCards(result.sectionId, result.quantityKg);
         var noMatch = offers || quotes || unavailable || manualCards ? '' : '<p class="selected-empty">' + escapeHtml(t('noMatchingOffer')) + '</p>';
-        return '<div class="section-result"><h3>' + escapeHtml(profile.name) + ' · '
+        return '<div class="section-result"><h3>' + escapeHtml(window.steelProfileName(profile.name, state.language)) + ' · '
           + escapeHtml(t('orderMass')) + ': ' + escapeHtml(new Intl.NumberFormat(
-            state.language === 'ar' ? 'ar-SA' : 'en-US', { maximumFractionDigits: 3 }).format(result.quantityKg / 1000))
+            'en-US', { maximumFractionDigits: 3 }).format(result.quantityKg / 1000))
           + ' t</h3>' + manualCards + (offers || '') + (quotes || '') + (unavailable || '') + noMatch + '</div>';
       }).join('');
     }
@@ -607,9 +611,7 @@
     $('#manual-currency').value = $('#currency').value;
     $('#currency').addEventListener('change', function () { $('#manual-currency').value = $('#currency').value; });
     loadManual();
-    $('#language-toggle').addEventListener('click', function () {
-      setLanguage(state.language === 'ar' ? 'en' : 'ar');
-    });
+    window.steelflowSetLanguage = setLanguage;
     renderProfiles();
     renderSelected();
     setLanguage(state.language === 'ar' ? 'ar' : 'en');

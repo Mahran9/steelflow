@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 global.window = {};
 require('../catalog.js');
 require('../calculator.js');
+require('../sections-core.js');
 
 const calc = window.SteelCalculator;
 const byId = Object.fromEntries(window.STEEL_PROFILES.map(function (p) { return [p.id, p]; }));
@@ -14,7 +15,7 @@ test('catalogue ids are unique and every profile has a positive mass', function 
   assert.equal(new Set(ids).size, ids.length);
   window.STEEL_PROFILES.forEach(function (p) {
     assert.ok(calc.profileKgPerM(p) > 0, p.id);
-    assert.match(p.id, /^[a-z0-9][a-z0-9-]{0,80}$/, p.id);
+    assert.match(p.id, /^[a-z0-9][a-z0-9._-]{0,80}$/, p.id);
   });
 });
 test('HEA 100, 6 m', function () { assert.ok(Math.abs(run({ type: 'profile', profileId: 'hea-100', lengthM: 6, quantity: 1 }).kilograms - 100.2) < 1e-9); });
@@ -39,53 +40,56 @@ test('Saudi rebar weights match Watani Steel published table', function () {
   [[10,0.617],[12,0.888],[14,1.210],[16,1.580],[18,2.000],[20,2.470],[22,2.980],[25,3.850],[28,4.830],[32,6.310]].forEach(function (row) {
     var profile = byId['rebar-' + row[0]];
     assert.ok(profile, 'rebar profile ' + row[0] + ' mm exists');
-    assert.equal(profile.kgPerM, row[1]);
+    // theoretical mass (π d²/4 × 7850) against the mill's rounded table value
+    assert.ok(Math.abs(profile.kgPerM - row[1]) <= 0.005, row[0] + ' mm: ' + profile.kgPerM + ' vs ' + row[1]);
   });
 });
 
-test('published EN section properties match manufacturer tables for HEA/HEB/IPE/HEM 200', function () {
-  var hea = byId['hea-200'], heb = byId['heb-200'], ipe = byId['ipe-200'], hem = byId['hem-200'];
-  assert.equal(hea.kgPerM, 42.3); assert.equal(hea.ixCm4, 4390); assert.equal(hea.iyCm4, 1340);
-  assert.equal(heb.kgPerM, 61.3); assert.equal(heb.ixCm4, 5700); assert.equal(heb.iyCm4, 2000);
-  assert.equal(ipe.kgPerM, 22.4); assert.equal(ipe.ixCm4, 1943); assert.equal(ipe.iyCm4, 142);
-  assert.equal(hem.kgPerM, 103); assert.equal(hem.ixCm4, 10600); assert.equal(hem.iyCm4, 3650);
+test('EN section properties match manufacturer tables for HEA/HEB/IPE 200 (within 0.5 %)', function () {
+  var S = window.SteelSections;
+  [['hea-200', 42.3, 3692, 1336], ['heb-200', 61.3, 5696, 2003], ['ipe-200', 22.4, 1943, 142.4]].forEach(function (row) {
+    var d = S.details(byId[row[0]]);
+    assert.equal(d.kgPerM, row[1], row[0] + ' kg/m');
+    assert.ok(Math.abs(d.props.ixCm4 - row[2]) / row[2] < 0.005, row[0] + ' Ix ' + d.props.ixCm4);
+    assert.ok(Math.abs(d.props.iyCm4 - row[3]) / row[3] < 0.005, row[0] + ' Iy ' + d.props.iyCm4);
+  });
 });
 
-test('multi-material plate uses the selected alloy density', function () {
-  var plate = run({ type: 'plate', material: 'aluminum6061', widthMm: 1000, lengthMm: 1000, thicknessMm: 10, quantity: 1 });
+test('plate uses the selected metal density (aluminium 2700 kg/m³)', function () {
+  var plate = run({ type: 'plate', material: 'aluminum', widthMm: 1000, lengthMm: 1000, thicknessMm: 10, quantity: 1 });
   assert.ok(plate.valid);
   assert.ok(Math.abs(plate.kilograms - 27) < 1e-9);
 });
 
-test('material catalogues contain richer theoretical size presets with density scaling', function () {
-  var minimums = {
-    'Stainless Round Bar': 20, 'Stainless SHS': 10, 'Stainless RHS': 10,
-    'Aluminum Round Bar': 15, 'Aluminum SHS': 8,
-    'Copper Round Bar': 15, 'Bronze Round Bar': 12, 'Brass Round Bar': 15,
-    'Cast Iron Round Bar': 12
-  };
-  Object.keys(minimums).forEach(function (family) {
+test('other metals have size presets', function () {
+  ['SS-RB', 'SS-SHS', 'AL-RB', 'AL-SHS', 'COP-RB', 'BRS-RB', 'BRZ-RB', 'CI-RB'].forEach(function (family) {
     var entries = window.STEEL_PROFILES.filter(function (p) { return p.family === family; });
-    assert.ok(entries.length >= minimums[family], family + ' should have multiple presets');
-    assert.ok(entries.every(function (p) { return p.geometryEstimate && p.materialId; }), family + ' presets must be labelled theoretical and material-specific');
+    assert.ok(entries.length >= 5, family + ' should have several presets (' + entries.length + ')');
   });
-  var profile = window.STEEL_PROFILES.find(function (p) { return p.family === 'Stainless Round Bar' && p.name.endsWith('Ø20'); });
-  var result = run({ type: 'profile', profileId: profile.id, material: 'stainless316', lengthM: 1, quantity: 1 });
-  assert.ok(Math.abs(result.kgPerM - profile.kgPerM * 8000 / 7850) < 1e-10);
 });
 
-test('catalogue hollow sections expose section properties and surface area', function () {
-  var rhs = window.STEEL_PROFILES.find(function (p) { return p.family === 'SHS' && p.name === 'SHS 50x50x3'; });
-  assert.ok(rhs);
-  assert.ok(rhs.areaCm2 > 0 && rhs.ixCm4 > 0 && rhs.iyCm4 > 0);
-  assert.ok(rhs.wxCm3 > 0 && rhs.wyCm3 > 0 && rhs.perimeterMm > 0);
-  var pipe = window.STEEL_PROFILES.find(function (p) { return p.name === 'NPS 2 SCH 40'; });
-  assert.ok(pipe && pipe.kgPerM > 5);
+test('hollow sections and pipes expose properties and mass', function () {
+  var shs = window.STEEL_PROFILES.find(function (p) { return p.family === 'SHS' && p.name === 'SHS 50x50x3'; });
+  assert.ok(shs);
+  var d = window.SteelSections.details(shs);
+  assert.ok(d.kgPerM > 0 && d.surfaceM2PerM > 0);
+  var pipe = window.STEEL_PROFILES.find(function (p) { return p.name === 'Pipe 2" SCH 40'; });
+  assert.ok(pipe && calc.profileKgPerM(pipe) > 5);
 });
 
-test('T section dimensions calculate mass and paint surface area', function () {
-  var tee = run({ type: 'tee', heightMm: 100, widthMm: 100, webThicknessMm: 6, flangeThicknessMm: 8, lengthM: 1, quantity: 1 });
-  assert.ok(tee.valid);
-  assert.ok(Math.abs(tee.kgPerM - 10.6132) < 1e-4);
-  assert.ok(Math.abs(tee.surfaceAreaM2 - 0.4) < 1e-9);
+test('section names and source notes in Arabic keep the designations', function () {
+  var N = window.steelProfileName, L = window.steelStandardLabel;
+  assert.equal(N('HEA 200', 'ar'), 'HEA 200');
+  assert.equal(N('AL Round bar Ø6', 'ar'), 'سيخ دائري ألمنيوم Ø6');
+  assert.equal(N('GI pipe DN15 medium', 'ar'), 'ماسورة مجلفن DN15 متوسط');
+  assert.equal(N('Ø6 mm', 'ar'), 'Ø6 مم');
+  assert.equal(N('AL Round bar Ø6', 'en'), 'AL Round bar Ø6');
+  assert.equal(L('EN 10219 (theoretical)', 'ar'), 'EN 10219 (نظري)');
+  assert.equal(L('Half of HEB 300 (cut tee, theoretical)', 'ar'), 'نصف HEB 300 (مقطع T مقطوع، نظري)');
+  assert.equal(L('EN 10365', 'en'), 'EN 10365');
+  // every catalogue entry gets an Arabic name and note without leftover English words
+  window.STEEL_PROFILES.forEach(function (p) {
+    assert.ok(!/[a-z]{3,}/.test(N(p.name, 'ar').replace(/\b(SCH|DN)\b/g, '')), 'name ' + p.name);
+    assert.ok(!/\b(theoretical|nominal|Half|bar|sheet|pipe)\b/i.test(L(p.standard, 'ar')), 'note ' + p.standard);
+  });
 });

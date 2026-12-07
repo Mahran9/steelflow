@@ -9,6 +9,7 @@
 
   var copy = {
     ar: {
+      uKg: 'كجم', uKgm: 'كجم/م', uM: 'م', uMm: 'مم', uT: 'طن', 
       tagline: 'استيراد جدول كميات', eyebrow: 'من Excel أو نص منسوخ', title: 'استيراد جدول الكميات',
       lead: 'الصق جدول كميات أو ارفع ملف PDF / Excel / CSV، ويطابق التطبيق الأصناف تلقائيًا ويحسب الوزن الكلي. صحّح أي سطر لم يُتعرَّف عليه.',
       inTitle: 'أدخل الجدول', inHint: 'انسخ الأعمدة من Excel والصقها هنا، أو اختر ملف PDF أو Excel. يكفي عمود الوصف وعمود الكمية، والطول اختياري.',
@@ -23,6 +24,7 @@
       exportXlsx: 'تصدير جدول كميات Excel', pdfBusy: 'جارٍ قراءة ملف PDF…', pdfNoText: 'لا يوجد نص قابل للقراءة في هذا الـ PDF (قد يكون صورة ممسوحة ضوئيًا). جرّب نسخ الجدول يدويًا أو استخدم ملف Excel.', ocrStart: 'الملف ممسوح ضوئيًا، جارٍ تجهيز القراءة الضوئية (OCR)…', ocrPage: 'قراءة ضوئية: صفحة', ocrOf: 'من', ocrDone: 'تمت القراءة الضوئية. الأرقام والأبعاد قد تحتاج مراجعة دقيقة:', ocrMissing: 'هذا الملف صورة ممسوحة، والقراءة الضوئية غير مثبّتة في هذه النسخة. شغّل الأمر npm run setup:ocr قبل الرفع، أو استخدم PDF نصيًا أو Excel.', pdfOk: 'تمت قراءة PDF:', pdfPages: 'صفحة', sheetItem: 'البند', sheetOrig: 'الوصف الأصلي', sheetQty: 'الكمية', sheetLen: 'الطول (م)', sheetKgm: 'وزن المتر (كجم/م)', sheetKg: 'الوزن الكلي (كجم)', sheetNo: 'م', sheetTitle: 'جدول كميات الأوزان', sheetTotal: 'الإجمالي (كجم)', sheetTon: 'الإجمالي (طن)', sheetPlate: 'لوح', oldXls: 'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx أو .csv.'
     },
     en: {
+      uKg: 'kg', uKgm: 'kg/m', uM: 'm', uMm: 'mm', uT: 't', 
       tagline: 'Import quantities', eyebrow: 'From Excel or pasted text', title: 'Import a bill of quantities',
       lead: 'Paste a quantity table or upload a PDF / Excel / CSV file. Metals Calculator matches the sections automatically and totals the weight. Fix any row it does not recognise.',
       inTitle: 'Enter the table', inHint: 'Copy the columns from Excel and paste them here, or choose a PDF / Excel file. A description column and a quantity column are enough; length is optional.',
@@ -38,11 +40,15 @@
     }
   };
   var state = { lang: document.documentElement.lang === 'en' ? 'en' : 'ar', rows: [], header: false, mapping: { desc: -1, qty: -1, len: -1 }, items: [], toastTimer: null };
-  var sample = 'البند\tالكمية\tالطول\nIPE 200\t10\t6\nHEA300 x 12m\t4\nSHS 50x50x3\t25\t6\nزاوية 50x50x5\t40\t6\nماسورة 2" SCH40\t12\t6\nسيخ حديد 16 مم\t100\t12\nلوح 1250x2500x10\t5\nStainless SHS 40x40x2\t8\t6\nUPN 200\t6\t6\nعنصر غير معروف\t3';
+  // The example table in the interface language (same items in both).
+  var samples = {
+    ar: 'البند\tالكمية\tالطول\nIPE 200\t10\t6\nHEA300 x 12m\t4\nSHS 50x50x3\t25\t6\nزاوية 50x50x5\t40\t6\nماسورة 2" SCH40\t12\t6\nسيخ حديد 16 مم\t100\t12\nلوح 1250x2500x10\t5\nمربع ستانلس 40x40x2\t8\t6\nUPN 200\t6\t6\nعنصر غير معروف\t3',
+    en: 'Item\tQty\tLength\nIPE 200\t10\t6\nHEA300 x 12m\t4\nSHS 50x50x3\t25\t6\nAngle 50x50x5\t40\t6\nPipe 2" SCH40\t12\t6\nRebar 16 mm\t100\t12\nPlate 1250x2500x10\t5\nStainless SHS 40x40x2\t8\t6\nUPN 200\t6\t6\nUnknown item\t3'
+  };
 
   function t(k) { return copy[state.lang][k] || k; }
   function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmt(v, d) { return Number.isFinite(v) ? new Intl.NumberFormat(state.lang === 'ar' ? 'ar-SA' : 'en-US', { maximumFractionDigits: d === undefined ? 2 : d }).format(v) : '—'; }
+  function fmt(v, d) { return Number.isFinite(v) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: d === undefined ? 2 : d }).format(v) : '—'; }
   function toast(message) {
     var el = $('#toast'); el.textContent = message; el.classList.add('is-visible');
     clearTimeout(state.toastTimer); state.toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 2600);
@@ -101,9 +107,9 @@
 
   function rowHtml(item, i) {
     var m = item.match, st = statusIcon[m.status], kg = calc(item);
-    var name = m.profile ? m.profile.name : (m.plate ? t('plateName') + ' ' + m.plate.widthMm + '×' + m.plate.lengthMm + '×' + m.plate.thicknessMm : '');
+    var name = m.profile ? window.steelProfileName(m.profile.name, state.lang) : (m.plate ? t('plateName') + ' ' + m.plate.widthMm + '×' + m.plate.lengthMm + '×' + m.plate.thicknessMm : '');
     var chips = m.status === 'ambiguous' ? '<div class="cands"><span>' + esc(t('maybe')) + '</span>' + m.candidates.map(function (p) {
-      return '<button type="button" class="chip" data-pick="' + i + '" data-name="' + esc(p.name) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>' : '';
+      return '<button type="button" class="chip" data-pick="' + i + '" data-name="' + esc(p.name) + '">' + esc(window.steelProfileName(p.name, state.lang)) + '</button>'; }).join('') + '</div>' : '';
     return '<tr data-i="' + i + '" class="' + (item.include ? '' : 'is-off') + '"><td class="st"><span class="pill ' + st[2] + '" title="' + esc(t(st[1])) + '">' + st[0] + '</span></td>'
       + '<td class="orig"><small>' + item.row + '</small> ' + esc(item.text) + '</td>'
       + '<td class="match-cell"><input class="m-name" list="boq-names" value="' + esc(name) + '" data-i="' + i + '" ' + (m.plate && !m.profile ? 'readonly' : '') + ' aria-label="' + esc(t('thMatch')) + '">' + chips + '</td>'
@@ -167,7 +173,7 @@
 
   var typing = null;
   $('#boq-text').addEventListener('input', function (e) { clearTimeout(typing); typing = setTimeout(function () { loadText(e.target.value); }, 350); });
-  $('#boq-sample').addEventListener('click', function () { $('#boq-text').value = sample; loadText(sample); });
+  $('#boq-sample').addEventListener('click', function () { var sample = samples[state.lang]; $('#boq-text').value = sample; loadText(sample); });
   $('#boq-clear').addEventListener('click', function () { $('#boq-text').value = ''; state.rows = []; state.items = []; $('#boq-result').hidden = true; message(''); });
   function info(text) { var n = $('#boq-message'); n.hidden = !text; n.className = 'price-status'; n.textContent = text || ''; }
   function loadScript(src) {
@@ -299,8 +305,8 @@
   $('#boq-export').addEventListener('click', exportXlsx);
   $('#boq-copy').addEventListener('click', function () {
     var sel = selected(), total = sel.reduce(function (a, it) { return a + calc(it); }, 0);
-    var lines = sel.map(function (it) { return (it.match.profile ? it.match.profile.name : t('plateName')) + ' × ' + it.quantity + ' × ' + fmt(lengthFor(it), 2) + ' m = ' + fmt(calc(it), 1) + ' kg'; });
-    lines.push(t('total') + ': ' + fmt(total, 1) + ' kg (' + fmt(total / 1000, 3) + ' t)');
+    var lines = sel.map(function (it) { return (it.match.profile ? window.steelProfileName(it.match.profile.name, state.lang) : t('plateName')) + ' × ' + it.quantity + ' × ' + fmt(lengthFor(it), 2) + ' ' + t('uM') + ' = ' + fmt(calc(it), 1) + ' ' + t('uKg'); });
+    lines.push(t('total') + ': ' + fmt(total, 1) + ' ' + t('uKg') + ' (' + fmt(total / 1000, 3) + ' ' + t('uT') + ')');
     var text = lines.join('\n');
     (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(t('copied')); }, function () { toast(text); });
   });
@@ -312,11 +318,10 @@
     document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' | ' + t('tagline');
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) { el.textContent = t(el.dataset.copy); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-placeholder]'), function (el) { el.placeholder = t(el.dataset.copyPlaceholder); });
-    $('#language-toggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
     if (state.rows.length) { fillMapping(state.rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0)); renderTable(); }
     document.documentElement.classList.remove('i18n-pending');
   }
-  $('#language-toggle').addEventListener('click', function () { setLanguage(state.lang === 'ar' ? 'en' : 'ar'); });
+  window.steelflowSetLanguage = setLanguage;
   $('#boq-names').innerHTML = profiles.map(function (p) { return '<option value="' + esc(p.name) + '">'; }).join('');
   if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./service-worker.js').catch(function () {});
   setLanguage(state.lang);

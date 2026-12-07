@@ -29,7 +29,7 @@
   function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(v, digits) {
     if (v === null || v === undefined || !Number.isFinite(v)) return '—';
-    return new Intl.NumberFormat(state.lang === 'ar' ? 'ar-SA' : 'en-US', { maximumFractionDigits: digits === undefined ? 2 : digits }).format(v);
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits: digits === undefined ? 2 : digits }).format(v);
   }
   function norm(v) {
     return String(v).toLowerCase().replace(/[×]/g, 'x').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
@@ -69,10 +69,25 @@
     return rows;
   }
 
+  // Names for the generic family codes (international designations such as IPE, HEA or SHS stay as they are);
+  // same wording as the calculator page.
+  var FAMILY_AR = { SS: 'ستانلس 304', SS316: 'ستانلس 316', AL: 'ألمنيوم', CI: 'حديد زهر', COP: 'نحاس', BRS: 'براص', BRZ: 'برونز', GI: 'مجلفن' };
+  var FAMILY_EN = { SS: 'Stainless 304', SS316: 'Stainless 316', AL: 'Aluminium', CI: 'Cast iron', COP: 'Copper', BRS: 'Brass', BRZ: 'Bronze', GI: 'Galvanised' };
+  var KIND_AR = { Sheet: 'ألواح', FB: 'شرائح', RB: 'أسياخ دائرية', SQ: 'مربع مصمت', SHS: 'مربع مجوف', RHS: 'مستطيل مجوف', CHS: 'أنابيب', Tube: 'أنابيب', L: 'زوايا', U: 'قنوات', HEX: 'سداسي مصمت', Rebar: 'حديد تسليح', RebarUS: 'حديد تسليح أمريكي', M: 'متوسط', H: 'ثقيل' };
+  var KIND_EN = { Sheet: 'Sheets', FB: 'Flat bars', RB: 'Round bars', SQ: 'Square bars', SHS: 'SHS', RHS: 'RHS', CHS: 'Pipes', Tube: 'Tubes', L: 'Angles', U: 'Channels', HEX: 'Hex bars', Rebar: 'Rebar', RebarUS: 'US rebar', M: 'medium', H: 'heavy' };
+  var BARE = ['Sheet', 'FB', 'SQ', 'Tube', 'HEX', 'Rebar', 'RebarUS'];
+  function familyLabel(family) {
+    var ar = state.lang === 'ar';
+    if (BARE.indexOf(family) !== -1) return (ar ? KIND_AR : KIND_EN)[family];
+    var m = /^([A-Z0-9]+)-(.+)$/.exec(family || '');
+    if (!m || !FAMILY_AR[m[1]] || !KIND_AR[m[2]]) return family;
+    return ar ? FAMILY_AR[m[1]] + ' · ' + KIND_AR[m[2]] : FAMILY_EN[m[1]] + ' · ' + KIND_EN[m[2]];
+  }
+
   function renderChips() {
     $('#family-chips').innerHTML = ['ALL'].concat(families).map(function (f) {
       var on = state.family === f;
-      return '<button type="button" role="tab" class="chip' + (on ? ' is-active' : '') + '" aria-selected="' + on + '" data-family="' + esc(f) + '">' + esc(f === 'ALL' ? t('all') : f) + '</button>';
+      return '<button type="button" role="tab" class="chip' + (on ? ' is-active' : '') + '" aria-selected="' + on + '" data-family="' + esc(f) + '">' + esc(f === 'ALL' ? t('all') : familyLabel(f)) + '</button>';
     }).join('');
   }
 
@@ -85,8 +100,8 @@
     $('#data-table tbody').innerHTML = rows.map(function (r) {
       var picked = state.picked.indexOf(r.p.id) !== -1;
       return '<tr' + (picked ? ' class="is-picked"' : '') + '>' + cols.map(function (c) {
-        return c[0] === 'name' ? '<th scope="row">' + esc(r.name) + ' <span class="dot dot-' + S.dataStatus(r.p) + '" title="' + esc(t('status_' + S.dataStatus(r.p))) + '"></span></th>' : '<td>' + fmt(r[c[0]], c[1]) + '</td>';
-      }).join('') + '<td><input type="checkbox" data-pick="' + esc(r.p.id) + '"' + (picked ? ' checked' : '') + ' aria-label="' + esc(t('cmp') + ' ' + r.name) + '"></td></tr>';
+        return c[0] === 'name' ? '<th scope="row">' + esc(window.steelProfileName(r.name, state.lang)) + ' <span class="dot dot-' + S.dataStatus(r.p) + '" title="' + esc(t('status_' + S.dataStatus(r.p))) + '"></span></th>' : '<td>' + fmt(r[c[0]], c[1]) + '</td>';
+      }).join('') + '<td><input type="checkbox" data-pick="' + esc(r.p.id) + '"' + (picked ? ' checked' : '') + ' aria-label="' + esc(t('cmp') + ' ' + window.steelProfileName(r.name, state.lang)) + '"></td></tr>';
     }).join('');
     $('#table-hint').textContent = state.family === 'ALL' && !state.query ? t('hintAll') : (rows.length ? t('note') : t('noRows'));
   }
@@ -101,7 +116,7 @@
     var a = rowFor(profiles.find(function (p) { return p.id === state.picked[0]; }));
     var bp = state.picked[1] && profiles.find(function (p) { return p.id === state.picked[1]; });
     var b = bp ? rowFor(bp) : null;
-    var html = '<thead><tr><th></th><th>' + esc(a.name) + '</th><th>' + (b ? esc(b.name) : '—') + '</th><th>' + esc(t('diff')) + '</th></tr></thead><tbody>';
+    var html = '<thead><tr><th></th><th>' + esc(window.steelProfileName(a.name, state.lang)) + '</th><th>' + (b ? esc(window.steelProfileName(b.name, state.lang)) : '—') + '</th><th>' + esc(t('diff')) + '</th></tr></thead><tbody>';
     html += compareRows.map(function (c) {
       var x = a[c[1]], y = b ? b[c[1]] : null;
       var diff = '—';
@@ -124,7 +139,6 @@
     document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' | ' + t('tagline');
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) { el.textContent = t(el.dataset.copy); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-placeholder]'), function (el) { el.placeholder = t(el.dataset.copyPlaceholder); });
-    $('#language-toggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
     renderChips(); renderTable(); renderCompare();
     document.documentElement.classList.remove('i18n-pending');
   }
@@ -151,7 +165,7 @@
     if (state.picked.length === 2) $('#compare-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   $('#compare-clear').addEventListener('click', function () { state.picked = []; renderTable(); renderCompare(); });
-  $('#language-toggle').addEventListener('click', function () { setLanguage(state.lang === 'ar' ? 'en' : 'ar'); });
+  window.steelflowSetLanguage = setLanguage;
   if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./service-worker.js').catch(function () {});
   setLanguage(state.lang);
 })();

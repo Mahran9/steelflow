@@ -3,6 +3,7 @@
   var $ = function (selector) { return document.querySelector(selector); };
   var copy = {
     ar: {
+      uKg: 'كجم', uKgm: 'كجم/م', uM: 'م', uMm: 'مم', uCm: 'سم', uT: 'طن', pickerLabel: 'المقطع', 
       tagline: 'التقطيع والهالك', back: 'رجوع للحاسبة', title: 'حاسبة التقطيع والهالك',
       lead: 'أدخل الأطوال المطلوبة وطول القضيب المتاح، فيحسب لك عدد القضبان المطلوب شراؤها وكيف تُقطع وكم الهالك.',
       sectionTitle: 'ماذا تقطع؟', sectionHint: 'اختر مقطعاً من الكتالوج أو سيخ تسليح لتحسب وزن المشتريات. يمكنك التقطيع دون اختيار.',
@@ -19,6 +20,7 @@
       noWeight: 'اختر مقطعاً لإضافة القضبان إلى المشروع.', saveError: 'تعذر الحفظ على هذا الجهاز.', planHeader: 'خطة التقطيع'
     },
     en: {
+      uKg: 'kg', uKgm: 'kg/m', uM: 'm', uMm: 'mm', uCm: 'cm', uT: 't', pickerLabel: 'Section', 
       tagline: 'Cutting & waste', back: 'Back to calculator', title: 'Cutting & waste calculator',
       lead: 'Enter the lengths you need and the stock bar length. You get the number of bars to buy, how to cut them and the waste.',
       sectionTitle: 'What are you cutting?', sectionHint: 'Pick a catalogue section or rebar to get the weight of what you buy. You can also cut without choosing.',
@@ -50,7 +52,7 @@
     var query = normalize($('#profile-search').value);
     var matches = profiles.filter(function (profile) { return normalize(profile.name + ' ' + profile.family + ' ' + profile.standard).indexOf(query) !== -1; }).slice(0, 120);
     $('#profile-picker').innerHTML = matches.map(function (profile) {
-      return '<option value="' + esc(profile.id) + '"' + (state.profile && state.profile.id === profile.id ? ' selected' : '') + '>⁦' + esc(profile.name) + ' · ' + window.SteelCalculator.profileKgPerM(profile).toFixed(2) + ' kg/m⁩</option>';
+      return '<option value="' + esc(profile.id) + '"' + (state.profile && state.profile.id === profile.id ? ' selected' : '') + '>⁦' + esc(window.steelProfileName(profile.name, state.language)) + ' · ' + window.SteelCalculator.profileKgPerM(profile).toFixed(2) + ' ' + t('uKgm') + '⁩</option>';
     }).join('');
   }
 
@@ -68,7 +70,7 @@
     var kind = $('#kind').value, kg = currentKgPerM();
     $('#rebar-box').hidden = kind !== 'rebar';
     $('#catalog-box').hidden = kind !== 'catalog';
-    $('#picked').textContent = kind === 'catalog' ? (state.profile ? t('picked').replace('{s}', state.profile.name).replace('{m}', kg.toFixed(2)) : t('pickNone')) : '';
+    $('#picked').textContent = kind === 'catalog' ? (state.profile ? t('picked').replace('{s}', window.steelProfileName(state.profile.name, state.language)).replace('{m}', kg.toFixed(2)) : t('pickNone')) : '';
   }
 
   function renderPieces() {
@@ -104,16 +106,16 @@
     var kg = currentKgPerM(), stockM = state.stockMm / 1000, stats = [];
     stats.push('<div class="cut-stat main"><span>' + esc(t('bars')) + '</span><strong>' + plan.totalBars + '</strong></div>');
     stats.push('<div class="cut-stat"><span>' + esc(t('pieces')) + '</span><strong>' + plan.pieceCount + '</strong></div>');
-    stats.push('<div class="cut-stat"><span>' + esc(t('used')) + '</span><strong>' + fmt(plan.usedMm / 1000, 2) + ' m</strong></div>');
-    stats.push('<div class="cut-stat"><span>' + esc(t('waste')) + '</span><strong>' + fmt(plan.wasteMm / 1000, 2) + ' m (' + fmt(plan.wastePct, 1) + '%)</strong></div>');
+    stats.push('<div class="cut-stat"><span>' + esc(t('used')) + '</span><strong>' + fmt(plan.usedMm / 1000, 2) + ' ' + t('uM') + '</strong></div>');
+    stats.push('<div class="cut-stat"><span>' + esc(t('waste')) + '</span><strong>' + fmt(plan.wasteMm / 1000, 2) + ' ' + t('uM') + ' (' + fmt(plan.wastePct, 1) + '%)</strong></div>');
     if (kg > 0) {
-      stats.push('<div class="cut-stat"><span>' + esc(t('buyKg')) + '</span><strong>' + fmt(plan.totalBars * stockM * kg, 1) + ' kg</strong></div>');
-      stats.push('<div class="cut-stat"><span>' + esc(t('wasteKg')) + '</span><strong>' + fmt(plan.wasteMm / 1000 * kg, 1) + ' kg</strong></div>');
+      stats.push('<div class="cut-stat"><span>' + esc(t('buyKg')) + '</span><strong>' + fmt(plan.totalBars * stockM * kg, 1) + ' ' + t('uKg') + '</strong></div>');
+      stats.push('<div class="cut-stat"><span>' + esc(t('wasteKg')) + '</span><strong>' + fmt(plan.wasteMm / 1000 * kg, 1) + ' ' + t('uKg') + '</strong></div>');
     }
     $('#summary').innerHTML = stats.join('');
     $('#patterns').innerHTML = plan.patterns.map(function (pattern) {
       return '<div class="cut-pattern"><b>' + esc(t('group').replace('{c}', pattern.count)) + '</b> <span>' + pattern.cuts.map(function (c) { return fmt(c, 2); }).join(' + ') + '</span> <small>— '
-        + esc(t('leftover')) + ' ' + fmt(pattern.wasteMm, 1) + ' mm</small></div>';
+        + esc(t('leftover')) + ' ' + fmt(pattern.wasteMm, 1) + ' ' + t('uMm') + '</small></div>';
     }).join('');
     $('#result-hint').textContent = plan.totalBars === plan.lowerBound ? t('optimal') : t('lowerBound').replace('{n}', plan.lowerBound);
     $('#result').hidden = false;
@@ -121,9 +123,9 @@
 
   function planText() {
     var plan = state.plan; if (!plan || !plan.ok) return '';
-    var lines = [(document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' — ' + t('planHeader'), t('bars') + ': ' + plan.totalBars + ' × ' + fmt(state.stockMm / 1000, 3) + ' m'];
-    plan.patterns.forEach(function (p) { lines.push(p.count + ' × [' + p.cuts.map(function (c) { return fmt(c, 2); }).join(' + ') + ']  ' + t('leftover') + ' ' + fmt(p.wasteMm, 1) + ' mm'); });
-    lines.push(t('waste') + ': ' + fmt(plan.wasteMm / 1000, 2) + ' m (' + fmt(plan.wastePct, 1) + '%)');
+    var lines = [(document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' — ' + t('planHeader'), t('bars') + ': ' + plan.totalBars + ' × ' + fmt(state.stockMm / 1000, 3) + ' ' + t('uM')];
+    plan.patterns.forEach(function (p) { lines.push(p.count + ' × [' + p.cuts.map(function (c) { return fmt(c, 2); }).join(' + ') + ']  ' + t('leftover') + ' ' + fmt(p.wasteMm, 1) + ' ' + t('uMm')); });
+    lines.push(t('waste') + ': ' + fmt(plan.wasteMm / 1000, 2) + ' ' + t('uM') + ' (' + fmt(plan.wastePct, 1) + '%)');
     return lines.join('\n');
   }
 
@@ -149,8 +151,9 @@
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' | ' + t('title');
     document.querySelectorAll('[data-copy]').forEach(function (el) { el.textContent = t(el.dataset.copy); });
+    document.querySelectorAll('[data-copy-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.copyAria)); });
+    document.querySelectorAll('option[data-unit]').forEach(function (el) { el.textContent = t(el.dataset.unit); });
     $('#profile-search').placeholder = t('search');
-    $('#language-toggle').textContent = language === 'ar' ? 'EN' : 'عربي';
     try { localStorage.setItem('steelflow-language', language); } catch (error) { console.error('Unable to save language:', error); }
     updatePicked(); renderPieces(); renderPlan();
     document.documentElement.classList.remove('i18n-pending');
@@ -173,7 +176,7 @@
     $('#copy-plan').addEventListener('click', async function () {
       try { await navigator.clipboard.writeText(planText()); toast(t('copied')); } catch (error) { console.error('Unable to copy plan:', error); toast(t('copyError')); }
     });
-    $('#language-toggle').addEventListener('click', function () { setLanguage(state.language === 'ar' ? 'en' : 'ar'); });
+    window.steelflowSetLanguage = setLanguage;
     setLanguage(state.language);
     if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./service-worker.js').catch(function (e) { console.error('Service worker registration failed:', e); });
   }

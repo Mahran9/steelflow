@@ -11,7 +11,11 @@
       vatNo: 'الرقم الضريبي', address: 'العنوان', notes: 'ملاحظات وشروط', print: 'طباعة / حفظ PDF',
       xlsx: 'تصدير Excel', addItems: 'إضافة بنود', costCol: 'التكلفة / كجم',
       warnUnpriced: '{n} بنود بلا سعر ولن تُحسب في الإجمالي. أدخل سعر التكلفة في العمود الأخير من الجدول.',
-      warnEmpty: 'لا توجد بنود في هذا المشروع. أضف بنوداً من الحاسبة أو من حاسبة التقطيع.', saveError: 'تعذر الحفظ على هذا الجهاز.'
+      warnEmpty: 'لا توجد بنود في هذا المشروع. أضف بنوداً من الحاسبة أو من حاسبة التقطيع.', saveError: 'تعذر الحفظ على هذا الجهاز.',
+      docTitle: 'عرض سعر', docQuoteNo: 'رقم العرض', docClient: 'العميل', colDesc: 'البيان', colWeight: 'الوزن (كجم)', colPrice: 'سعر الكيلو', colTotal: 'الإجمالي',
+      subtotal: 'المجموع', discountRow: 'خصم', vatRow: 'ضريبة القيمة المضافة', grand: 'الإجمالي النهائي', totalWeight: 'إجمالي الوزن', totalWeightKg: 'إجمالي الوزن (كجم)',
+      docVatNo: 'الرقم الضريبي', valid: 'هذا العرض صالح لمدة {n} يوماً من تاريخه.', validShort: 'صالح لمدة {n} يوماً', notesRow: 'ملاحظات', file: 'عرض سعر',
+      kg: 'كجم', m: 'م', mm: 'مم', sheet: 'عرض سعر'
     },
     en: {
       tagline: 'Quotation', back: 'Back to calculator', title: 'Quotation',
@@ -22,7 +26,11 @@
       vatNo: 'VAT number', address: 'Address', notes: 'Notes and terms', print: 'Print / save PDF',
       xlsx: 'Export Excel', addItems: 'Add items', costCol: 'Cost / kg',
       warnUnpriced: '{n} item(s) have no price and are not in the total. Enter the cost price in the last column of the table.',
-      warnEmpty: 'This project has no items. Add items from the calculator or the cutting calculator.', saveError: 'Unable to save on this device.'
+      warnEmpty: 'This project has no items. Add items from the calculator or the cutting calculator.', saveError: 'Unable to save on this device.',
+      docTitle: 'Quotation', docQuoteNo: 'Quote No.', docClient: 'Client', colDesc: 'Description', colWeight: 'Weight (kg)', colPrice: 'Price / kg', colTotal: 'Total',
+      subtotal: 'Subtotal', discountRow: 'Discount', vatRow: 'VAT', grand: 'Grand total', totalWeight: 'Total weight', totalWeightKg: 'Total weight (kg)',
+      docVatNo: 'VAT No.', valid: 'This quotation is valid for {n} days from its date.', validShort: 'Valid for {n} days', notesRow: 'Notes', file: 'Quotation',
+      kg: 'kg', m: 'm', mm: 'mm', sheet: 'Quotation'
     }
   };
   var categories = { plate: ['صفيحة', 'Plate'], tube: ['مقطع مجوف', 'Hollow section'], pipe: ['ماسورة', 'Pipe'],
@@ -45,20 +53,20 @@
   }
 
   function itemName(item) {
-    if (item.type === 'profile') return profiles[item.profileId] ? profiles[item.profileId].name : String(item.profileId || '');
-    var c = categories[item.type];
-    var mat = { stainless: ' (ستانلس / Stainless)', aluminum: ' (ألمنيوم / Aluminium)', copper: ' (نحاس / Copper)', brass: ' (براص / Brass)', bronze: ' (برونز / Bronze)' }[item.material] || '';
-    return (c ? c[0] + ' / ' + c[1] : item.type) + mat;
+    if (item.type === 'profile') return profiles[item.profileId] ? window.steelProfileName(profiles[item.profileId].name, state.language) : String(item.profileId || '');
+    var c = categories[item.type], ar = state.language === 'ar';
+    var m = { stainless: ['ستانلس', 'Stainless'], aluminum: ['ألمنيوم', 'Aluminium'], copper: ['نحاس', 'Copper'], brass: ['براص', 'Brass'], bronze: ['برونز', 'Bronze'] }[item.material];
+    return (c ? c[ar ? 0 : 1] : item.type) + (m ? ' (' + m[ar ? 0 : 1] + ')' : '');
   }
   function describe(item) {
-    var run = n(item.lengthM) + ' m × ' + n(item.quantity);
+    var mm = ' ' + t('mm'), run = n(item.lengthM) + ' ' + t('m') + ' × ' + n(item.quantity);
     switch (item.type) {
-      case 'plate': return n(item.widthMm) + '×' + n(item.lengthMm) + '×' + n(item.thicknessMm) + ' mm × ' + n(item.quantity);
-      case 'tube': return n(item.widthMm) + '×' + n(item.heightMm) + '×' + n(item.thicknessMm) + ' mm · ' + run;
-      case 'pipe': return 'Ø' + n(item.diameterMm) + '×' + n(item.thicknessMm) + ' mm · ' + run;
-      case 'roundBar': return 'Ø' + n(item.diameterMm) + ' mm · ' + run;
-      case 'angle': return n(item.legAMm) + '×' + n(item.legBMm) + '×' + n(item.thicknessMm) + ' mm · ' + run;
-      case 'channel': return n(item.heightMm) + '×' + n(item.widthMm) + '×' + n(item.webThicknessMm) + '/' + n(item.flangeThicknessMm) + ' mm · ' + run;
+      case 'plate': return n(item.widthMm) + '×' + n(item.lengthMm) + '×' + n(item.thicknessMm) + mm + ' × ' + n(item.quantity);
+      case 'tube': return n(item.widthMm) + '×' + n(item.heightMm) + '×' + n(item.thicknessMm) + mm + ' · ' + run;
+      case 'pipe': return 'Ø' + n(item.diameterMm) + '×' + n(item.thicknessMm) + mm + ' · ' + run;
+      case 'roundBar': return 'Ø' + n(item.diameterMm) + mm + ' · ' + run;
+      case 'angle': return n(item.legAMm) + '×' + n(item.legBMm) + '×' + n(item.thicknessMm) + mm + ' · ' + run;
+      case 'channel': return n(item.heightMm) + '×' + n(item.widthMm) + '×' + n(item.webThicknessMm) + '/' + n(item.flangeThicknessMm) + mm + ' · ' + run;
       default: return run;
     }
   }
@@ -91,11 +99,11 @@
       row.querySelector('[data-total]').textContent = line.priced ? fmt(line.total, 2) : '—';
     });
     document.querySelectorAll('.cur-code').forEach(function (el) { el.textContent = p.currency; });
-    var rows = [row('المجموع / Subtotal', q.subtotal)];
-    if (p.discount > 0) rows.push(row('خصم / Discount (' + n(p.discount) + '%)', -q.discount));
-    if (p.vat > 0) rows.push(row('ضريبة القيمة المضافة / VAT (' + n(p.vat) + '%)', q.vat));
-    rows.push(row('الإجمالي النهائي / Grand total', q.grand, 'grand'));
-    rows.push('<tr><td colspan="4" class="label">إجمالي الوزن / Total weight</td><td class="num">' + fmt(q.totalKg, 1) + ' kg</td><td class="no-print"></td></tr>');
+    var rows = [row(t('subtotal'), q.subtotal)];
+    if (p.discount > 0) rows.push(row(t('discountRow') + ' (' + n(p.discount) + '%)', -q.discount));
+    if (p.vat > 0) rows.push(row(t('vatRow') + ' (' + n(p.vat) + '%)', q.vat));
+    rows.push(row(t('grand'), q.grand, 'grand'));
+    rows.push('<tr><td colspan="4" class="label">' + esc(t('totalWeight')) + '</td><td class="num">' + fmt(q.totalKg, 1) + ' ' + esc(t('kg')) + '</td><td class="no-print"></td></tr>');
     $('#d-totals').innerHTML = rows.join('');
     function row(label, value, cls) {
       return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td colspan="4" class="label">' + label + '</td><td class="num">' + fmt(value, 2) + ' ' + p.currency + '</td><td class="no-print"></td></tr>';
@@ -108,12 +116,12 @@
   function refreshHeader() {
     var p = project(), c = state.company;
     $('#d-company').textContent = c.name;
-    $('#d-contact').textContent = [c.address, [c.phone, c.email].filter(Boolean).join('  ·  '), c.vatNo ? 'الرقم الضريبي / VAT No.: ' + c.vatNo : ''].filter(Boolean).join('\n');
+    $('#d-contact').textContent = [c.address, [c.phone, c.email].filter(Boolean).join('  ·  '), c.vatNo ? t('docVatNo') + ': ' + c.vatNo : ''].filter(Boolean).join('\n');
     $('#d-quoteNo').textContent = p.quoteNo;
     $('#d-date').textContent = p.quoteDate;
     $('#d-client').textContent = p.client || '—';
     $('#d-project').textContent = p.name;
-    $('#d-valid').textContent = p.validDays ? 'هذا العرض صالح لمدة ' + p.validDays + ' يوماً من تاريخه · This quotation is valid for ' + p.validDays + ' days from its date.' : '';
+    $('#d-valid').textContent = p.validDays ? t('valid').replace('{n}', p.validDays) : '';
     $('#d-notes').hidden = !p.notes;
     $('#d-notes').textContent = p.notes;
   }
@@ -146,27 +154,27 @@
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' | ' + t('title');
     document.querySelectorAll('[data-copy]').forEach(function (el) { el.textContent = t(el.dataset.copy); });
-    $('#language-toggle').textContent = language === 'ar' ? 'EN' : 'عربي';
+    document.querySelectorAll('[data-copy-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.copyAria)); });
     try { localStorage.setItem('steelflow-language', language); } catch (error) { console.error('Unable to save language:', error); }
-    refresh();
+    if (state.store) { refreshHeader(); buildTable(); }
     document.documentElement.classList.remove('i18n-pending');
   }
 
   function fileBase() {
     var name = (project().client || project().name).replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'SteelFlow';
-    return 'عرض سعر ' + name;
+    return t('file') + ' ' + name;
   }
 
   function exportXlsx() {
     var p = project(), c = state.company, q = SteelStore.computeQuote(p), cur = p.currency, rows = [], merges = [];
-    var contact = [c.address, c.phone, c.email, c.vatNo ? 'VAT No.: ' + c.vatNo : ''].filter(Boolean).join('  |  ');
+    var contact = [c.address, c.phone, c.email, c.vatNo ? t('docVatNo') + ': ' + c.vatNo : ''].filter(Boolean).join('  |  ');
     rows.push([{ v: c.name || 'SteelFlow', s: 7 }]);
     if (contact) { rows.push([contact]); merges.push('A' + rows.length + ':E' + rows.length); }
-    rows.push([{ v: 'عرض سعر / Quotation', s: 1 }]);
-    rows.push([{ v: 'رقم العرض / Quote No.', s: 8 }, { v: p.quoteNo, s: 6 }, { v: 'التاريخ / Date', s: 8 }, { v: p.quoteDate, s: 6 }]);
-    rows.push([{ v: 'العميل / Client', s: 8 }, { v: p.client || '-', s: 6 }, { v: 'المشروع / Project', s: 8 }, { v: p.name, s: 6 }]);
-    rows.push([{ v: '#', s: 2 }, { v: 'البيان / Description', s: 2 }, { v: 'الوزن (كجم) / Weight (kg)', s: 2 },
-      { v: 'سعر الكيلو / Price per kg (' + cur + ')', s: 2 }, { v: 'الإجمالي / Total (' + cur + ')', s: 2 }]);
+    rows.push([{ v: t('docTitle'), s: 1 }]);
+    rows.push([{ v: t('docQuoteNo'), s: 8 }, { v: p.quoteNo, s: 6 }, { v: t('date'), s: 8 }, { v: p.quoteDate, s: 6 }]);
+    rows.push([{ v: t('docClient'), s: 8 }, { v: p.client || '-', s: 6 }, { v: t('project'), s: 8 }, { v: p.name, s: 6 }]);
+    rows.push([{ v: '#', s: 2 }, { v: t('colDesc'), s: 2 }, { v: t('colWeight'), s: 2 },
+      { v: t('colPrice') + ' (' + cur + ')', s: 2 }, { v: t('colTotal') + ' (' + cur + ')', s: 2 }]);
     var first = rows.length + 1;
     q.lines.forEach(function (line, index) {
       var r = rows.length + 1;
@@ -176,15 +184,15 @@
     var last = rows.length;
     function label(text) { return [{ v: text, s: 8 }, { v: '', s: 8 }, { v: '', s: 8 }, { v: '', s: 8 }]; }
     function addTotal(text, cell) { rows.push(label(text).concat([cell])); merges.push('A' + rows.length + ':D' + rows.length); return rows.length; }
-    rows.push([{ v: '', s: 6 }, { v: 'إجمالي الوزن / Total weight (kg)', s: 8 }, { v: q.totalKg, f: 'SUM(C' + first + ':C' + last + ')', s: 5 }, { v: '', s: 6 }, { v: '', s: 6 }]);
-    var sub = addTotal('المجموع / Subtotal', { v: q.subtotal, f: 'SUM(E' + first + ':E' + last + ')', s: 4 });
+    rows.push([{ v: '', s: 6 }, { v: t('totalWeightKg'), s: 8 }, { v: q.totalKg, f: 'SUM(C' + first + ':C' + last + ')', s: 5 }, { v: '', s: 6 }, { v: '', s: 6 }]);
+    var sub = addTotal(t('subtotal'), { v: q.subtotal, f: 'SUM(E' + first + ':E' + last + ')', s: 4 });
     var disc = 0, vat = 0;
-    if (p.discount > 0) disc = addTotal('خصم / Discount (' + n(p.discount) + '%)', { v: q.discount, f: 'ROUND(E' + sub + '*' + p.discount + '/100,2)', s: 3 });
-    if (p.vat > 0) vat = addTotal('ضريبة القيمة المضافة / VAT (' + n(p.vat) + '%)', { v: q.vat, f: 'ROUND((E' + sub + (disc ? '-E' + disc : '') + ')*' + p.vat + '/100,2)', s: 3 });
-    addTotal('الإجمالي النهائي / Grand total (' + cur + ')', { v: q.grand, f: 'E' + sub + (disc ? '-E' + disc : '') + (vat ? '+E' + vat : ''), s: 4 });
-    if (p.validDays) { rows.push([{ v: 'صالح لمدة ' + p.validDays + ' يوماً / Valid for ' + p.validDays + ' days' }]); merges.push('A' + rows.length + ':E' + rows.length); }
-    if (p.notes) { rows.push([{ v: 'ملاحظات / Notes: ' + p.notes, s: 6 }]); merges.push('A' + rows.length + ':E' + rows.length); }
-    var bytes = SteelXlsx.build(rows, { sheetName: 'Quotation', rtl: true, widths: [6, 48, 18, 22, 20], merges: merges });
+    if (p.discount > 0) disc = addTotal(t('discountRow') + ' (' + n(p.discount) + '%)', { v: q.discount, f: 'ROUND(E' + sub + '*' + p.discount + '/100,2)', s: 3 });
+    if (p.vat > 0) vat = addTotal(t('vatRow') + ' (' + n(p.vat) + '%)', { v: q.vat, f: 'ROUND((E' + sub + (disc ? '-E' + disc : '') + ')*' + p.vat + '/100,2)', s: 3 });
+    addTotal(t('grand') + ' (' + cur + ')', { v: q.grand, f: 'E' + sub + (disc ? '-E' + disc : '') + (vat ? '+E' + vat : ''), s: 4 });
+    if (p.validDays) { rows.push([{ v: t('validShort').replace('{n}', p.validDays) }]); merges.push('A' + rows.length + ':E' + rows.length); }
+    if (p.notes) { rows.push([{ v: t('notesRow') + ': ' + p.notes, s: 6 }]); merges.push('A' + rows.length + ':E' + rows.length); }
+    var bytes = SteelXlsx.build(rows, { sheetName: t('sheet'), rtl: state.language === 'ar', widths: [6, 48, 18, 22, 20], merges: merges });
     var link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
     // Browsers drop non-ASCII download names (the file would lose its .xlsx extension), so use a Latin name.
@@ -231,7 +239,7 @@
       window.print();
     });
     $('#export-xlsx').addEventListener('click', exportXlsx);
-    $('#language-toggle').addEventListener('click', function () { setLanguage(state.language === 'ar' ? 'en' : 'ar'); });
+    window.steelflowSetLanguage = setLanguage;
     setLanguage(state.language);
     if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./service-worker.js').catch(function (e) { console.error('Service worker registration failed:', e); });
   }

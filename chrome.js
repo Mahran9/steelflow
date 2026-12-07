@@ -20,6 +20,9 @@
   function applyBrand() {
     var name = lang() === 'en' ? 'Metals Calculator' : 'حاسبة المعادن';
     Array.prototype.forEach.call(document.querySelectorAll('[data-brand]'), function (el) { el.textContent = name; });
+    Array.prototype.forEach.call(document.querySelectorAll('a.brand'), function (el) { el.setAttribute('aria-label', name); });
+    var appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (appTitle) appTitle.setAttribute('content', name);
   }
   document.addEventListener('DOMContentLoaded', applyBrand);
   if (document.readyState !== 'loading') applyBrand();
@@ -102,8 +105,78 @@
       new MutationObserver(labelBanner).observe(root, { attributes: true, attributeFilter: ['lang'] });
     });
   }
+  // Language: a globe button in the top bar opens a menu of the available languages (English is the default).
+  // Choosing one calls the page's own setLanguage (registered as window.steelflowSetLanguage), so the page switches
+  // in place without reloading or losing what was typed; a page without one only switches language and direction.
+  var LANGUAGES = [['en', 'English'], ['ar', 'العربية']];
+  var globe = document.getElementById('language-toggle');
+  if (!globe && actions) {
+    globe = document.createElement('button');
+    globe.type = 'button';
+    globe.id = 'language-toggle';
+    globe.className = 'text-button';
+    actions.appendChild(globe);
+  }
+  var langMenu = null;
+  function setLanguage(code) {
+    if (typeof window.steelflowSetLanguage === 'function') { window.steelflowSetLanguage(code); return; }
+    root.lang = code;
+    root.dir = code === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('steelflow-language', code); } catch (error) { /* ignore */ }
+  }
+  function closeLangMenu() {
+    if (!langMenu || langMenu.hidden) return;
+    langMenu.hidden = true;
+    globe.setAttribute('aria-expanded', 'false');
+  }
+  function labelGlobe() {
+    if (!globe) return;
+    var name = lang() === 'ar' ? 'اللغة' : 'Language';
+    globe.setAttribute('aria-label', name);
+    globe.title = name;
+    if (langMenu) Array.prototype.forEach.call(langMenu.querySelectorAll('[data-lang]'), function (item) {
+      item.setAttribute('aria-checked', String(item.dataset.lang === lang()));
+    });
+  }
+  if (globe) {
+    globe.innerHTML = '<svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/>'
+      + '<path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9M12 3c-2.4 2.6-3.7 5.6-3.7 9s1.3 6.4 3.7 9"/></svg>';
+    globe.setAttribute('aria-haspopup', 'menu');
+    globe.setAttribute('aria-expanded', 'false');
+    var picker = document.createElement('span');
+    picker.className = 'lang-picker';
+    globe.parentNode.insertBefore(picker, globe);
+    picker.appendChild(globe);
+    langMenu = document.createElement('div');
+    langMenu.className = 'lang-menu';
+    langMenu.setAttribute('role', 'menu');
+    langMenu.hidden = true;
+    langMenu.innerHTML = LANGUAGES.map(function (l) {
+      return '<button type="button" role="menuitemradio" data-lang="' + l[0] + '" lang="' + l[0] + '" dir="' + (l[0] === 'ar' ? 'rtl' : 'ltr') + '">' + l[1] + '</button>';
+    }).join('');
+    picker.appendChild(langMenu);
+    globe.addEventListener('click', function (event) {
+      event.stopPropagation();
+      if (!langMenu.hidden) { closeLangMenu(); return; }
+      langMenu.hidden = false;
+      globe.setAttribute('aria-expanded', 'true');
+      var active = langMenu.querySelector('[aria-checked="true"]') || langMenu.querySelector('button');
+      if (active) active.focus();
+    });
+    langMenu.addEventListener('click', function (event) {
+      var item = event.target.closest('[data-lang]');
+      if (!item) return;
+      closeLangMenu();
+      if (item.dataset.lang !== lang()) setLanguage(item.dataset.lang);
+      globe.focus();
+    });
+    document.addEventListener('click', function (event) { if (!picker.contains(event.target)) closeLangMenu(); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeLangMenu(); });
+  }
+
   relabel();
-  new MutationObserver(relabel).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  labelGlobe();
+  new MutationObserver(function () { relabel(); labelGlobe(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
   // Reveal blocks as they scroll into view (content stays visible without IntersectionObserver or with reduced motion).
   (function () {
@@ -119,4 +192,42 @@
     });
     setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.js-reveal:not(.is-in)'), function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add('is-in'); }); }, 1500);
   })();
+
+  // Numbers are always written with Latin digits 0-9, left to right, in both languages. A browser set to Arabic shows
+  // the digits of a type="number" field as ٠-٩ whatever the page language, so number fields become text fields with
+  // the numeric keyboard (inputmode), and digits typed as ٠-٩ / ۰-۹ are turned into 0-9 as they are typed.
+  var INDIC = /[٠-٩۰-۹٫٬]/;
+  function latinDigits(text) {
+    return text.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/٫/g, '.').replace(/٬/g, '');
+  }
+  function numberField(input) {
+    if (input.type !== 'number') return;
+    var value = input.value;
+    input.type = 'text';
+    if (!input.hasAttribute('inputmode')) input.setAttribute('inputmode', 'decimal');
+    input.setAttribute('dir', 'ltr');
+    input.setAttribute('autocomplete', 'off');
+    input.spellcheck = false;
+    input.classList.add('num-field');
+    input.value = value;
+  }
+  function numberFields(root) {
+    if (root.nodeType !== 1) return;
+    if (root.matches('input[type="number"]')) numberField(root);
+    Array.prototype.forEach.call(root.querySelectorAll('input[type="number"]'), numberField);
+  }
+  numberFields(document.body);
+  new MutationObserver(function (records) {
+    records.forEach(function (record) { Array.prototype.forEach.call(record.addedNodes, numberFields); });
+  }).observe(document.body, { childList: true, subtree: true });
+  // Capture phase: runs before the page's own input handlers, so they always read Latin digits.
+  document.addEventListener('input', function (event) {
+    var el = event.target;
+    if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') || !INDIC.test(el.value)) return;
+    var at = el.selectionStart;
+    el.value = latinDigits(el.value);
+    try { if (at !== null) el.setSelectionRange(at, at); } catch (error) { /* not a text field */ }
+  }, true);
 })();

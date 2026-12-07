@@ -176,7 +176,7 @@
 
   function number(value, digits) {
     if (!Number.isFinite(value)) return '—';
-    return new Intl.NumberFormat(state.language === 'ar' ? 'ar-SA' : 'en-US', {
+    return new Intl.NumberFormat('en-US', {
       maximumFractionDigits: digits === undefined ? 2 : digits
     }).format(value);
   }
@@ -291,7 +291,7 @@
 
   function quickChip(id, isFav) {
     return '<button type="button" class="chip' + (isFav ? ' is-fav' : '') + '" data-quick="' + escapeHtml(id) + '"><span aria-hidden="true">'
-      + (isFav ? '★' : '↺') + '</span>' + escapeHtml(profileById[id].name) + '</button>';
+      + (isFav ? '★' : '↺') + '</span>' + escapeHtml(window.steelProfileName(profileById[id].name, state.language)) + '</button>';
   }
 
   function renderCatalog() {
@@ -313,10 +313,10 @@
     }).join('');
     $('#catalog-count').textContent = number(profiles.length, 0) + ' ' + t('sectionCount');
     $('#profile-list').innerHTML = profiles.length ? profiles.map(function (profile) {
-      return '<article class="profile-row"><div class="profile-details"><strong>' + escapeHtml(profile.name)
+      return '<article class="profile-row"><div class="profile-details"><strong>' + escapeHtml(window.steelProfileName(profile.name, state.language))
         + '</strong>' + statusBadge(profile) + '<small>' + escapeHtml(massLabel(profile))
-        + (profile.dimensions ? ' · ' + escapeHtml(profile.dimensions) + ' mm' : '')
-        + ' · ' + escapeHtml(profile.standard) + '</small></div>'
+        + (profile.dimensions ? ' · ' + escapeHtml(profile.dimensions) + ' ' + t('mm') : '')
+        + ' · ' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + '</small></div>'
         + '<div class="row-actions">' + favButton(profile.id)
         + '<button type="button" class="select-profile" data-profile="' + escapeHtml(profile.id) + '">'
         + escapeHtml(t('choose')) + '<span aria-hidden="true">›</span></button></div></article>';
@@ -331,7 +331,7 @@
   }
 
   function standardForProfile(profile) {
-    return profile.standard === 'AISC Shapes Database v16.0' ? 'AISC Shapes Database v16.0' : profile.standard;
+    return window.steelStandardLabel(profile.standard, state.language);
   }
 
   function defaultDraft(type) {
@@ -413,7 +413,7 @@
   var manualPriceKey = 'steelflow-manual-prices-v1';
 
   function money(value, currency, digits) {
-    return new Intl.NumberFormat(state.language === 'ar' ? 'ar-SA' : 'en-US', {
+    return new Intl.NumberFormat('en-US', {
       style: 'currency', currency: currency, maximumFractionDigits: digits === undefined ? 2 : digits
     }).format(value);
   }
@@ -510,7 +510,7 @@
         rows.push([t('dSheetArea'), fmt(areaM2, 3) + u('m2')]);
         rows.push([t('dKgM2'), fmt(sh.t * (profile.density || S.DENSITY) / 1000, 2) + ' ' + t('kg')]);
         rows.push([t('dSheetFaces'), fmt(2 * areaM2 + 2 * (sh.w + sh.l) * sh.t / 1e6, 2) + u('m2')]);
-        rows.push([t('dSource'), profile.standard]);
+        rows.push([t('dSource'), window.steelStandardLabel(profile.standard, state.language)]);
         rows.push([t('dStatus'), t('statusTheory')]);
         return rows;
       }
@@ -526,8 +526,8 @@
         if (result.valid) rows.push([t('dSurfaceTotal'), fmt(d.surfaceM2PerM * lengthM * qty, 2) + u('m2')]);
       }
       if (d.dims && d.props) {
-        rows.push([t('dDims'), d.dims.h + ' × ' + d.dims.b + ' × ' + d.dims.tw + ' × ' + d.dims.tf + ' mm']);
-        rows.push([t('dRadius'), d.dims.r + ' mm']);
+        rows.push([t('dDims'), d.dims.h + ' × ' + d.dims.b + ' × ' + d.dims.tw + ' × ' + d.dims.tf + ' ' + t('mm')]);
+        rows.push([t('dRadius'), d.dims.r + ' ' + t('mm')]);
         rows.push([t('dIx'), fmt(d.props.ixCm4, 1) + u('cm4')]);
         rows.push([t('dIy'), fmt(d.props.iyCm4, 1) + u('cm4')]);
         rows.push([t('dWx'), fmt(d.props.wxCm3, 1) + u('cm3')]);
@@ -535,9 +535,9 @@
         rows.push([t('dRx'), fmt(d.props.rxCm, 2) + u('cm')]);
         rows.push([t('dRy'), fmt(d.props.ryCm, 2) + u('cm')]);
       } else if (d.dims && !d.props && d.surfaceBasis === 'approx') {
-        rows.push([t('dDims'), d.dims.h + ' × ' + d.dims.b + ' × ' + d.dims.tw + ' × ' + d.dims.tf + ' mm']);
+        rows.push([t('dDims'), d.dims.h + ' × ' + d.dims.b + ' × ' + d.dims.tw + ' × ' + d.dims.tf + ' ' + t('mm')]);
       }
-      rows.push([t('dSource'), profile.standard]);
+      rows.push([t('dSource'), window.steelStandardLabel(profile.standard, state.language)]);
       rows.push([t('dStatus'), t({ table: 'statusTable', theory: 'statusTheory', review: 'statusReview' }[d.status])]);
       return rows;
     }
@@ -586,7 +586,7 @@
     var selected = state.selected;
     if (!selected || !state.draft) return;
     var profile = selected.type === 'profile' ? profileById[selected.profileId] : null;
-    var name = profile ? profile.name : t(categoryNames[selected.type]);
+    var name = profile ? window.steelProfileName(profile.name, state.language) : t(categoryNames[selected.type]);
     var basis = profile ? standardForProfile(profile) + ' · ' + massLabel(profile) : t('theoretical');
     $('#selected-name').textContent = name;
     $('#selected-mass').textContent = basis;
@@ -661,7 +661,7 @@
     }
     $('#results-list').innerHTML = state.results.map(function (result) {
       var name = result.profileId && profileById[result.profileId]
-        ? profileById[result.profileId].name
+        ? window.steelProfileName(profileById[result.profileId].name, state.language)
         : t(categoryNames[result.type] || 'customChannel');
       return '<article class="result-row"><div><strong>' + escapeHtml(name) + '</strong><small>'
         + escapeHtml(resultDescription(result)) + '</small>'
@@ -778,7 +778,7 @@
     ctx.fillText(state.language === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator', edge, 110);
     ctx.fillStyle = '#9fb8cc'; ctx.font = '400 30px ' + font;
     ctx.fillText(activeProject().name, edge, 165);
-    ctx.fillText(new Date().toLocaleDateString(rtl ? 'ar-SA' : 'en-GB'), edge, 210);
+    ctx.fillText(new Date().toLocaleDateString(rtl ? 'ar-SA-u-nu-latn' : 'en-GB'), edge, 210);
     rows.forEach(function (result, i) {
       var y = top + i * rowH;
       ctx.fillStyle = i % 2 ? '#ffffff0d' : '#ffffff18';
@@ -847,8 +847,6 @@
     $$('[data-i18n-aria-label]').forEach(function (element) {
       element.setAttribute('aria-label', copy[language][element.dataset.i18nAriaLabel]);
     });
-    $('#language-toggle').textContent = language === 'ar' ? 'EN' : 'عربي';
-    $('#language-toggle').setAttribute('aria-label', t('languageLabel'));
     document.title = language === 'ar' ? 'حاسبة المعادن | حساب أوزان المعادن' : 'Metals Calculator | Metal weight calculator';
     try { localStorage.setItem('steelflow-language', language); }
     catch (error) { console.error('Unable to save language preference:', error); }
@@ -1081,9 +1079,7 @@
       renderResults();
       renderCatalog();
     });
-    $('#language-toggle').addEventListener('click', function () {
-      setLanguage(state.language === 'ar' ? 'en' : 'ar');
-    });
+    window.steelflowSetLanguage = setLanguage;
     var supportEmail = window.STEELFLOW_CONFIG && window.STEELFLOW_CONFIG.supportEmail;
     if (supportEmail) {
       $('#support-link').href = 'mailto:' + supportEmail;

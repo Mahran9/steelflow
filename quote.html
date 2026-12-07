@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="theme-color" content="#0f2230">
-  <title>حاسبة المعادن | عرض السعر</title>
+  <title>Metals Calculator | Quotation</title>
   <script src="./lang-init.js"></script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
@@ -21,9 +21,9 @@
 </head>
 <body data-no-nav>
   <header class="topbar no-print">
-    <a class="brand" href="./index.html" aria-label="حاسبة المعادن">
+    <a class="brand" href="./index.html" aria-label="Metals Calculator">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong data-brand>حاسبة المعادن</strong><small data-copy="tagline">عرض السعر</small></span>
+      <span><strong data-brand>Metals Calculator</strong><small data-copy="tagline">عرض السعر</small></span>
     </a>
     <div class="top-actions">
       <button class="text-button" id="language-toggle" type="button">EN</button>
@@ -65,24 +65,24 @@
       </div>
     </section>
 
-    <article class="quote-doc" id="quote-doc" aria-label="Quotation">
+    <article class="quote-doc" id="quote-doc" data-copy-aria="docTitle" aria-label="Quotation">
       <header class="doc-head">
         <div>
           <h2 id="d-company"></h2>
           <p id="d-contact"></p>
         </div>
-        <div class="doc-title"><strong>عرض سعر</strong><span>Quotation</span></div>
+        <div class="doc-title"><strong data-copy="docTitle">Quotation</strong></div>
       </header>
       <div class="doc-meta">
-        <div><span>رقم العرض / Quote No.</span><strong id="d-quoteNo"></strong></div>
-        <div><span>التاريخ / Date</span><strong id="d-date"></strong></div>
-        <div><span>العميل / Client</span><strong id="d-client"></strong></div>
-        <div><span>المشروع / Project</span><strong id="d-project"></strong></div>
+        <div><span data-copy="docQuoteNo">Quote No.</span><strong id="d-quoteNo"></strong></div>
+        <div><span data-copy="date">Date</span><strong id="d-date"></strong></div>
+        <div><span data-copy="docClient">Client</span><strong id="d-client"></strong></div>
+        <div><span data-copy="project">Project</span><strong id="d-project"></strong></div>
       </div>
       <table class="doc-table">
         <thead><tr>
-          <th>#</th><th>البيان<br>Description</th><th>الوزن (كجم)<br>Weight (kg)</th>
-          <th>سعر الكيلو<br>Price / kg<br><span class="cur-code"></span></th><th>الإجمالي<br>Total<br><span class="cur-code"></span></th><th class="no-print" data-copy="costCol">التكلفة / كجم</th>
+          <th>#</th><th data-copy="colDesc">Description</th><th data-copy="colWeight">Weight (kg)</th>
+          <th><span data-copy="colPrice">Price / kg</span><br><span class="cur-code"></span></th><th><span data-copy="colTotal">Total</span><br><span class="cur-code"></span></th><th class="no-print" data-copy="costCol">التكلفة / كجم</th>
         </tr></thead>
         <tbody id="d-lines"></tbody>
         <tfoot id="d-totals"></tfoot>

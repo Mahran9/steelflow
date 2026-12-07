@@ -34,7 +34,10 @@
     bars.forEach(function (bar) {
       var used = bar.cuts.reduce(function (s, c) { return s + c; }, 0);
       bar.usedMm = used;
-      bar.wasteMm = Math.max(0, stock - used - kerf * (bar.cuts.length - 1));
+      // The leftover (offcut) of this bar. Separating it from the last piece takes one more cut, so a remainder no
+      // wider than the saw is only sawdust. Total waste below still counts every millimetre not in a piece.
+      var rest = stock - used - kerf * (bar.cuts.length - 1);
+      bar.wasteMm = rest > kerf ? rest - kerf : 0;
       var key = bar.cuts.join('+');
       if (!groups[key]) groups[key] = { cuts: bar.cuts.slice(), count: 0, wasteMm: bar.wasteMm };
       groups[key].count++;

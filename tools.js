@@ -5,14 +5,16 @@
   var $ = function (s) { return document.querySelector(s); };
   var copy = {
     ar: {
+      uKg: 'كجم', uKgm: 'كجم/م', uM: 'م', uMm: 'مم', uT: 'طن', 
       tagline: 'أدوات', eyebrow: 'أدوات حسابية مساندة', title: 'الأدوات', lead: 'حوّل الوحدات، واعرف كم متر أو كم قضيب في وزن معيّن.',
       w2lTitle: 'من الوزن إلى الطول والعدد', w2lHint: 'اختر مقطعًا (أو اكتب كجم/م) وأدخل الوزن لتعرف الطول وعدد القضبان.',
-      section: 'المقطع', sectionPh: 'مثل IPE 200 أو Ø16 mm', kgm: 'كجم لكل متر', weight: 'الوزن', unit: 'الوحدة', pieceLen: 'طول القطعة (م)',
+      section: 'المقطع', sectionPh: 'مثل IPE 200 أو Ø16 مم', kgm: 'كجم لكل متر', weight: 'الوزن', unit: 'الوحدة', pieceLen: 'طول القطعة (م)',
       convTitle: 'تحويل الوحدات', convHint: 'اكتب القيمة فتظهر كل التحويلات فورًا.', quantity: 'الكمية', value: 'القيمة', from: 'من',
       idTitle: 'تعرّف على مقطع مجهول', idHint: 'أدخل الكجم/م، أو وزن عينة وطولها، وبُعدًا رئيسيًا إن عرفته (مثل الارتفاع أو القطر).', idKgm: 'كجم لكل متر', idSample: 'أو وزن العينة (كجم)', idSampleLen: 'طول العينة (م)', idDim: 'بُعد معروف (مم)', idNone: 'لا يوجد صنف مطابق ضمن هذا التفاوت. جرّب رفع التفاوت.', idNeed: 'أدخل كجم/م أو وزن العينة وطولها.', idDimHit: 'يطابق البُعد', boqTitle: 'استيراد جدول كميات', boqHint: 'الصق جدول Excel أو ارفع ملف PDF / Excel، ويحسب التطبيق الوزن الكلي تلقائيًا.', rcvTitle: 'تحقق من الاستلام', rcvHint: 'قارن وزن الميزان الفعلي بالوزن النظري واعرف إن كان ضمن التفاوت.', rcvPieces: 'عدد القطع', rcvLength: 'طول القطعة (م)', rcvMeasured: 'الوزن على الميزان', rcvTol: 'التفاوت المسموح %', rcvTheory: 'الوزن النظري', rcvDiff: 'الفرق', rcvPerPiece: 'متوسط القطعة', rcvOk: 'ضمن التفاوت المسموح', rcvOut: 'خارج التفاوت — راجع المورّد', rcvNeed: 'أدخل كجم/م وعدد القطع وطولها والوزن المقاس.', rLength: 'الطول الكلي', rBars6: 'قضبان 6 م', rBars12: 'قضبان 12 م', rPieces: 'قطع بالطول المحدد', rLeft: 'الباقي من آخر قطعة', rNeed: 'أدخل مقطعًا صالحًا أو كجم/م ووزنًا موجبًا.',
       full: 'كاملة', cat_weight: 'الوزن', cat_length: 'الطول', cat_linear: 'الوزن الخطي', cat_area: 'المساحة', cat_density: 'الكثافة', m: 'م', ft: 'قدم'
     },
     en: {
+      uKg: 'kg', uKgm: 'kg/m', uM: 'm', uMm: 'mm', uT: 't', 
       tagline: 'Tools', eyebrow: 'Supporting calculation tools', title: 'Tools', lead: 'Convert units, and find how many metres or bars a given weight makes.',
       w2lTitle: 'Weight to length and count', w2lHint: 'Pick a section (or type kg/m) and enter a weight to get the length and bar count.',
       section: 'Section', sectionPh: 'e.g. IPE 200 or Ø16 mm', kgm: 'kg per metre', weight: 'Weight', unit: 'Unit', pieceLen: 'Piece length (m)',
@@ -29,9 +31,13 @@
     density: { 'kg/m³': 1, 'g/cm³': 1000, 'lb/ft³': 16.01846337 }
   };
   var state = { lang: document.documentElement.lang === 'en' ? 'en' : 'ar' };
+  var UNIT_AR = { kg: 'كجم', g: 'جم', t: 'طن', lb: 'رطل', oz: 'أونصة', mm: 'مم', cm: 'سم', m: 'م', in: 'بوصة', ft: 'قدم', yd: 'ياردة',
+    'kg/m': 'كجم/م', 'lb/ft': 'رطل/قدم', 'lb/yd': 'رطل/ياردة', 't/m': 'طن/م', 'm²': 'م²', 'cm²': 'سم²', 'mm²': 'مم²', 'ft²': 'قدم²', 'in²': 'بوصة²',
+    'kg/m³': 'كجم/م³', 'g/cm³': 'جم/سم³', 'lb/ft³': 'رطل/قدم³' };
+  function unitLabel(u) { return state.lang === 'ar' ? UNIT_AR[u] || u : u; }
   function t(k) { return copy[state.lang][k] || k; }
   function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmt(v, d) { return Number.isFinite(v) ? new Intl.NumberFormat(state.lang === 'ar' ? 'ar-SA' : 'en-US', { maximumFractionDigits: d === undefined ? 3 : d }).format(v) : '—'; }
+  function fmt(v, d) { return Number.isFinite(v) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: d === undefined ? 3 : d }).format(v) : '—'; }
   function norm(v) { return String(v).toLowerCase().replace(/[×ø⌀]/g, function (c) { return c === '×' ? 'x' : 'ø'; }).replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim(); }
 
   function findProfile(text) {
@@ -64,9 +70,9 @@
     var theory = kgm * len * n, diff = measured - theory, pct = diff / theory * 100;
     var ok = Math.abs(pct) <= (Number.isFinite(tol) ? tol : 5);
     out.innerHTML = [
-      [t('rcvTheory'), fmt(theory, 1) + ' kg', ''],
-      [t('rcvDiff'), (diff > 0 ? '+' : '') + fmt(diff, 1) + ' kg', (pct > 0 ? '+' : '') + fmt(pct, 2) + '%'],
-      [t('rcvPerPiece'), fmt(measured / n, 2) + ' kg', fmt(kgm * len, 2) + ' kg']
+      [t('rcvTheory'), fmt(theory, 1) + ' ' + t('uKg'), ''],
+      [t('rcvDiff'), (diff > 0 ? '+' : '') + fmt(diff, 1) + ' ' + t('uKg'), (pct > 0 ? '+' : '') + fmt(pct, 2) + '%'],
+      [t('rcvPerPiece'), fmt(measured / n, 2) + ' ' + t('uKg'), fmt(kgm * len, 2) + ' ' + t('uKg')]
     ].map(function (c) { return '<div class="detail"><span>' + esc(c[0]) + '</span><strong>' + esc(c[1]) + '</strong><small>' + esc(c[2]) + '</small></div>'; }).join('')
       + '<div class="verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' + esc(t(ok ? 'rcvOk' : 'rcvOut')) + '</div>';
   }
@@ -90,7 +96,7 @@
     list.sort(function (a, b) { return Math.abs(a.pct) - Math.abs(b.pct); });
     out.innerHTML = list.length ? list.slice(0, 12).map(function (r) {
       var status = S.dataStatus(r.p);
-      return '<div class="match"><strong>' + esc(r.p.name) + '</strong><span>' + esc(fmt(r.kg, 2)) + ' kg/m</span><em class="' + (Math.abs(r.pct) < 1 ? 'up' : '') + '">'
+      return '<div class="match"><strong>' + esc(window.steelProfileName(r.p.name, state.lang)) + '</strong><span>' + esc(fmt(r.kg, 2) + ' ' + t('uKgm')) + '</span><em class="' + (Math.abs(r.pct) < 1 ? 'up' : '') + '">'
         + (r.pct > 0 ? '+' : '') + esc(fmt(r.pct, 1)) + '%</em><i class="dot dot-' + status + '"></i>' + (r.hit ? '<small>' + esc(t('idDimHit')) + ' ' + dim + '</small>' : '') + '</div>';
     }).join('') : '<p class="muted">' + esc(t('idNone')) + '</p>';
   }
@@ -99,13 +105,15 @@
     var kind = $('#c-kind').value, from = $('#c-from').value, value = Number($('#c-value').value);
     var table = units[kind];
     $('#c-out').innerHTML = Number.isFinite(value) ? Object.keys(table).filter(function (u) { return u !== from; }).map(function (u) {
-      return '<div class="detail"><span>' + esc(u) + '</span><strong>' + esc(fmt(value * table[from] / table[u], 6)) + '</strong></div>';
+      return '<div class="detail"><span>' + esc(unitLabel(u)) + '</span><strong>' + esc(fmt(value * table[from] / table[u], 6)) + '</strong></div>';
     }).join('') : '';
   }
 
   function fillFrom() {
     var kind = $('#c-kind').value;
-    $('#c-from').innerHTML = Object.keys(units[kind]).map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('');
+    var keep = $('#c-from').value;
+    $('#c-from').innerHTML = Object.keys(units[kind]).map(function (u) { return '<option value="' + esc(u) + '">' + esc(unitLabel(u)) + '</option>'; }).join('');
+    if (units[kind][keep] !== undefined) $('#c-from').value = keep;
     renderConv();
   }
 
@@ -117,10 +125,11 @@
     document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' | ' + t('tagline');
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) { el.textContent = t(el.dataset.copy); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-placeholder]'), function (el) { el.placeholder = t(el.dataset.copyPlaceholder); });
-    $('#language-toggle').textContent = lang === 'ar' ? 'EN' : 'عربي';
     var kind = $('#c-kind').value || 'weight';
     $('#c-kind').innerHTML = Object.keys(units).map(function (k) { return '<option value="' + k + '">' + esc(t('cat_' + k)) + '</option>'; }).join('');
     $('#c-kind').value = kind;
+    Array.prototype.forEach.call(document.querySelectorAll('option[data-unit]'), function (o) { o.textContent = unitLabel(o.dataset.unit); });
+    if ($('#c-from').options.length) fillFrom();
     renderW2L(); renderRcv(); renderId(); renderConv();
     document.documentElement.classList.remove('i18n-pending');
   }
@@ -140,7 +149,7 @@
   $('#c-kind').addEventListener('change', fillFrom);
   $('#c-from').addEventListener('change', renderConv);
   $('#c-value').addEventListener('input', renderConv);
-  $('#language-toggle').addEventListener('click', function () { setLanguage(state.lang === 'ar' ? 'en' : 'ar'); });
+  window.steelflowSetLanguage = setLanguage;
 
   var preset = new URLSearchParams(location.search).get('s');
   var profile = preset && profiles.find(function (p) { return p.id === preset; });

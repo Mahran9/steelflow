@@ -1,54 +1,24 @@
+// Copies the web app into www/ for publishing. The file list is the one the service worker caches for offline use
+// (service-worker.js APP_FILES), so the published site and the offline cache can never disagree.
 const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'www');
-const files = [
-  'index.html',
-  'prices.html',
-  'reference.html',
-  'reference.css',
-  'reference.js',
-  'privacy.html',
-  'quote.html',
-  'quote.css',
-  'quote.js',
-  'cutting.html',
-  'cutting.css',
-  'cutting.js',
-  'cutting-core.js',
-  'store.js',
-  'xlsx.js',
-  'styles.css',
-  'prices.css',
-  'catalog.js',
-  'calculator.js',
-  'app.js',
-  'price-config.js',
-  'app-config.js',
-  'lang-init.js',
-  'privacy.js',
-  '_headers',
-  'prices.js',
-  'manifest.webmanifest',
-  'service-worker.js'
-];
-const icons = [
-  'app-icon.svg',
-  'app-icon-180.png',
-  'app-icon-192.png',
-  'app-icon-512.png',
-  'app-icon-maskable-192.png',
-  'app-icon-maskable-512.png'
-];
+const worker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+const listed = Array.from(worker.matchAll(/'\.\/([^']+)'/g), function (m) { return m[1]; }).filter(function (f) { return f && !f.endsWith('/'); });
+const files = Array.from(new Set(listed.concat(['service-worker.js', '_headers'])));
+
+const missing = files.filter(function (file) { return !fs.existsSync(path.join(root, file)); });
+if (missing.length) {
+  console.error('Missing files listed by the service worker: ' + missing.join(', '));
+  process.exit(1);
+}
 
 fs.rmSync(output, { recursive: true, force: true });
-fs.mkdirSync(output, { recursive: true });
 files.forEach(function (file) {
-  fs.copyFileSync(path.join(root, file), path.join(output, file));
+  const target = path.join(output, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(path.join(root, file), target);
 });
-fs.mkdirSync(path.join(output, 'icons'), { recursive: true });
-icons.forEach(function (file) {
-  fs.copyFileSync(path.join(root, 'icons', file), path.join(output, 'icons', file));
-});
-console.log('Copied Metal Calculator web assets to www/.');
+console.log('Copied ' + files.length + ' Metals Calculator web files to www/.');

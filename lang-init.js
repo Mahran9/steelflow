@@ -1,11 +1,11 @@
 // Runs before first paint: sets language and direction so the page never flashes the wrong one.
 (function () {
-  var lang = 'ar';
+  // English is the default; the user's own choice (globe menu) is remembered and wins.
+  var lang = 'en';
   try {
     var saved = localStorage.getItem('steelflow-language');
     if (saved === 'ar' || saved === 'en') lang = saved;
-    else if (!/^ar/i.test(navigator.language || '')) lang = 'en';
-  } catch (error) { /* storage unavailable: fall back to the device language */ }
+  } catch (error) { /* storage unavailable: English */ }
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   var theme = 'light';

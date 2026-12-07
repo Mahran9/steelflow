@@ -454,3 +454,18 @@ button:not(:disabled):active { transform: scale(.97); }
   .intro::after, .price-hero::after, .drop-zone .dz-icon, .progress i, .bottom-nav, .boq-table tbody tr { animation: none !important; }
 }
 @media print { .js-reveal { opacity: 1 !important; transform: none !important; } }
+
+/* Language picker: globe button in the top bar (same button style as the others) and its menu. */
+.lang-picker { position: relative; display: inline-flex; }
+#language-toggle { display: inline-flex; align-items: center; justify-content: center; }
+.globe-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lang-menu { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 60; min-width: 150px; padding: 4px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.lang-menu[hidden] { display: none; }
+.lang-menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: .9rem; text-align: start; cursor: pointer; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: var(--accent-soft); outline: none; }
+.lang-menu button[aria-checked="true"] { font-weight: 700; color: var(--accent-text); }
+.lang-menu button[aria-checked="true"]::after { content: "✓"; }
+
+/* Number fields keep Latin digits written left to right; in Arabic they stay aligned to the right as before. */
+.num-field { direction: ltr; }
+[dir="rtl"] .num-field { text-align: right; }

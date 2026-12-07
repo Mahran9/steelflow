@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="theme-color" content="#0f2230">
-  <title>حاسبة المعادن | سياسة الخصوصية · Privacy Policy</title>
+  <title>Metals Calculator | Privacy Policy</title>
+  <script src="./lang-init.js"></script>
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./theme.css">
@@ -15,11 +16,11 @@
 </head>
 <body data-no-nav>
   <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="حاسبة المعادن">
+    <a class="brand" href="./index.html" aria-label="Metals Calculator">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong data-brand>حاسبة المعادن</strong><small>Privacy · الخصوصية</small></span>
+      <span><strong data-brand>Metals Calculator</strong><small data-privacy="tag">Privacy</small></span>
     </a>
-    <div class="top-actions"><a class="back-link" href="./index.html">← حاسبة المعادن</a></div>
+    <div class="top-actions"><a class="back-link" href="./index.html" data-privacy="back">← Metals Calculator</a></div>
   </header>
   <main class="legal">
     <section lang="ar" dir="rtl">
@@ -40,7 +41,7 @@
       <h2>التواصل</h2>
       <p>لأي استفسار عن الخصوصية: <a data-contact href="#" hidden></a></p>
     </section>
-    <hr>
+    <hr data-privacy="rule">
     <section lang="en" dir="ltr">
       <h1>Privacy Policy</h1>
       <p>Last updated: 15 November 2026.</p>
