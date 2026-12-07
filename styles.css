@@ -1,5 +1,7 @@
 
 :root {
+  /* Phone status bar height: Capacitor's Android app sets --safe-area-inset-top, browsers give env(). */
+  --status-bar: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   color-scheme: light;
   --ink: #142c38;
   --muted: #687981;
@@ -38,8 +40,10 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   position: sticky;
   top: 0;
   z-index: 30;
-  min-height: 72px;
+  min-height: calc(72px + var(--status-bar));
   padding: 12px clamp(18px, 5vw, 76px);
+  /* The installed Android app draws under the phone's status bar: keep the bar's content below it. */
+  padding-top: calc(12px + var(--status-bar));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -188,7 +192,7 @@ h1, h2, p { margin-top: 0; }
 
 @media (max-width: 640px) {
   main { padding-inline: 15px; }
-  .topbar { min-height: 64px; padding-inline: 14px; }
+  .topbar { min-height: calc(64px + var(--status-bar)); padding-inline: 14px; }
   .offline-label { display: none; }
   .top-actions { gap: 5px; }
   .intro { min-height: 0; padding-block: 34px 23px; display: block; }

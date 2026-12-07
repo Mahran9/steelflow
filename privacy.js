@@ -11,8 +11,8 @@
   // One language at a time: the policy section, header and title follow the language picked in the globe menu.
   var root = document.documentElement;
   var copy = {
-    en: { tag: 'Privacy', back: '← Metals Calculator', title: 'Metals Calculator | Privacy Policy' },
-    ar: { tag: 'الخصوصية', back: '← حاسبة المعادن', title: 'حاسبة المعادن | سياسة الخصوصية' }
+    en: { tag: 'Privacy', back: '← Metals Calculator', title: 'Metals Calculator' },
+    ar: { tag: 'الخصوصية', back: '← حاسبة المعادن', title: 'حاسبة المعادن' }
   };
   function apply() {
     var lang = root.lang === 'ar' ? 'ar' : 'en';

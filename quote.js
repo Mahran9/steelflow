@@ -152,7 +152,7 @@
     state.language = language;
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' | ' + t('title');
+    document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن');
     document.querySelectorAll('[data-copy]').forEach(function (el) { el.textContent = t(el.dataset.copy); });
     document.querySelectorAll('[data-copy-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.copyAria)); });
     try { localStorage.setItem('steelflow-language', language); } catch (error) { console.error('Unable to save language:', error); }

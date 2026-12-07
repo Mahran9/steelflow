@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "حاسبة المعادن | Metals Calculator",
-  "short_name": "حاسبة المعادن",
-  "description": "حاسبة أوزان المعادن (حديد وستانلس وألمنيوم ونحاس وغيرها) ومقارنة أسعار الموردين · Metal weight calculator and supplier price comparison.",
-  "lang": "ar",
+  "name": "Metals Calculator",
+  "short_name": "Metals Calculator",
+  "description": "Metal weight calculator for steel, stainless steel, aluminium, copper and more, with section tables, cutting and waste plans, quotations and supplier price comparison. Arabic and English.",
+  "lang": "en",
   "dir": "auto",
   "start_url": "./",
   "scope": "./",

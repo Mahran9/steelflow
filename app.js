@@ -847,7 +847,7 @@
     $$('[data-i18n-aria-label]').forEach(function (element) {
       element.setAttribute('aria-label', copy[language][element.dataset.i18nAriaLabel]);
     });
-    document.title = language === 'ar' ? 'حاسبة المعادن | حساب أوزان المعادن' : 'Metals Calculator | Metal weight calculator';
+    document.title = language === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator';
     try { localStorage.setItem('steelflow-language', language); }
     catch (error) { console.error('Unable to save language preference:', error); }
     renderCategories();

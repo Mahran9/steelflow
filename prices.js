@@ -302,7 +302,7 @@
     state.language = language;
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    document.title = language === 'ar' ? 'حاسبة المعادن | مقارنة الأسعار' : 'Metals Calculator | Price Comparison';
+    document.title = language === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator';
     document.querySelectorAll('[data-copy]').forEach(function (element) {
       element.textContent = t(element.dataset.copy);
     });

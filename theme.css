@@ -216,8 +216,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .muted { color: var(--muted); font-size: .78rem; }
 
 /* ---- bottom navigation */
-body.has-nav { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
-.bottom-nav { position: fixed; z-index: 40; inset-inline: 0; bottom: max(10px, env(safe-area-inset-bottom)); margin-inline: auto; width: min(94vw, 460px); padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; border: 1px solid #ffffff22; border-radius: 22px; background: color-mix(in srgb, var(--steel-900) 88%, transparent); backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 16px 40px rgba(0, 0, 0, .38); animation: rise .6s .2s var(--ease) both; }
+body.has-nav { padding-bottom: calc(86px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
+.bottom-nav { position: fixed; z-index: 40; inset-inline: 0; bottom: max(10px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); margin-inline: auto; width: min(94vw, 460px); padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; border: 1px solid #ffffff22; border-radius: 22px; background: color-mix(in srgb, var(--steel-900) 88%, transparent); backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 16px 40px rgba(0, 0, 0, .38); animation: rise .6s .2s var(--ease) both; }
 .bottom-nav a { padding: 7px 2px 6px; display: grid; justify-items: center; gap: 3px; border-radius: 16px; color: #9db4c6; font-size: .62rem; font-weight: 600; text-decoration: none; transition: color .2s, background .25s, transform .2s var(--ease); }
 .bottom-nav a:hover { color: #fff; transform: translateY(-2px); }
 .bottom-nav a:active { transform: scale(.94); }
