@@ -7,6 +7,10 @@ on:
   push:
     branches: [main]
 
+# contents: write lets the run publish the APK as a GitHub release (a direct download link, no sign-in).
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -32,3 +36,15 @@ jobs:
         with:
           name: SteelFlow-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      # Each build becomes the latest release, so the phone can always download it from
+      # https://github.com/Mahran9/steelflow/releases/latest/download/SteelFlow.apk
+      - name: Publish APK as a release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk SteelFlow.apk
+          gh release create "apk-${{ github.run_number }}" SteelFlow.apk \
+            --target "${{ github.sha }}" --latest \
+            --title "SteelFlow APK #${{ github.run_number }}" \
+            --notes "Android test build (debug) of commit ${{ github.sha }}. Install SteelFlow.apk on the phone."
