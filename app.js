@@ -17,7 +17,7 @@
       catalogTitle: 'اختر المقطع', calculatorTitle: 'أدخل بيانات القطعة',
       searchPlaceholder: 'ابحث باسم المقطع، مثل HEA 200', noResults: 'لا توجد مقاطع مطابقة.',
       sectionCount: 'مقطع', choose: 'اختيار', addCustom: 'حساب حسب الأبعاد',
-      beams: 'الجسور ومقاطع I / H', beamsHint: 'IPE / HEA / HEB الأوروبية، وUB / UC البريطانية، وW الأمريكية، وHW / HM / HN الصينية',
+      beams: 'الجسور ومقاطع I / H', beamsHint: 'IPE / HEA / HEB الأوروبية، وUB / UC البريطانية، وW الأمريكية، وHW / HM / HN الصينية، وJIS اليابانية',
       channels: 'القنوات والمقاطع U', channelsHint: 'UPN وقنوات C وZ للبرلنات وقنوات U، أو احسب بالأبعاد',
       hollow: 'القطاعات المجوفة والأنابيب', hollowHint: 'مربع ومستطيل ودائري، أنابيب SCH وGI، وستانلس وألمنيوم',
       plates: 'الصفائح والبليت', platesHint: 'ألواح وشرائح من الحديد والستانلس والألمنيوم، أو احسب بالأبعاد',
@@ -66,7 +66,7 @@
       catalogTitle: 'Choose a section', calculatorTitle: 'Enter piece details',
       searchPlaceholder: 'Search a section, e.g. HEA 200', noResults: 'No matching sections.',
       sectionCount: 'sections', choose: 'Select', addCustom: 'Calculate by dimensions',
-      beams: 'Beams and I / H sections', beamsHint: 'European IPE / HEA / HEB, British UB / UC, American W and Chinese HW / HM / HN',
+      beams: 'Beams and I / H sections', beamsHint: 'European IPE / HEA / HEB, British UB / UC, American W, Chinese HW / HM / HN and Japanese JIS',
       channels: 'Channels and U sections', channelsHint: 'UPN, C / Z purlins and cold-formed U, or calculate by dimensions',
       hollow: 'Hollow sections and pipes', hollowHint: 'Square, rectangular, round, SCH and GI pipes, stainless and aluminium',
       plates: 'Plates', platesHint: 'Steel, stainless and aluminium sheets and flat bars, or calculate by dimensions',
@@ -107,7 +107,7 @@
     }
   };
   var categories = [
-    { id: 'beams', icon: 'I', families: ['HEA', 'HEB', 'IPE', 'IPE AA', 'IPN', 'UB', 'UC', 'W', 'HW', 'HM', 'HN'], custom: [] },
+    { id: 'beams', icon: 'I', families: ['HEA', 'HEB', 'IPE', 'IPE AA', 'IPN', 'UB', 'UC', 'W', 'HW', 'HM', 'HN', 'JIS'], custom: [] },
     { id: 'channels', icon: 'U', families: ['UPN', 'UPE', 'PFC', 'C-US', 'C', 'Z', 'CU'], custom: ['channel'] },
     { id: 'hollow', icon: '▣', families: ['SHS', 'RHS', 'CHS', 'Tube', 'SCH10', 'SCH40', 'SCH80', 'GI-M', 'GI-H'], custom: ['tube', 'pipe'] },
     { id: 'plates', icon: '▤', families: ['Sheet', 'FB'], custom: ['plate'] },

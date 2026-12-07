@@ -71,6 +71,19 @@
     closeTo(hn.kgPerM, 9.54, 0.000001);
   });
 
+  test('Japanese JIS H sections retain their JIS G 3192 masses', function () {
+    var small = SteelCalculator.calculateItem({
+      type: 'profile', profileId: 'jis-200x200x8x12', lengthM: 6, quantity: 1
+    }, profiles);
+    var deep = SteelCalculator.calculateItem({
+      type: 'profile', profileId: 'jis-298x149x5-5x8', lengthM: 12, quantity: 1
+    }, profiles);
+    closeTo(small.kgPerM, 49.9, 0.000001);
+    closeTo(small.kilograms, 299.4, 0.000001);
+    closeTo(deep.kgPerM, 32.0, 0.000001);
+    closeTo(deep.kilograms, 384, 0.000001);
+  });
+
   test('plate theoretical mass at 7,850 kg/m³', function () {
     var result = SteelCalculator.calculateItem({
       type: 'plate', widthMm: 1000, lengthMm: 1000, thicknessMm: 10, quantity: 1
