@@ -16,6 +16,9 @@ Metal Calculator is an offline-friendly metal section weight calculator and a su
 
 See [RELEASE.md](RELEASE.md) for the step-by-step web, Google Play and App Store release guide.
 
+The web app deploys automatically: every push to `main` runs Cloudflare Workers Builds (`npm run build`, then
+`npx wrangler deploy` with `wrangler.jsonc`) and publishes `www/` to https://shiny-lab-9d4e.steelflow.workers.dev.
+
 ## Price comparison status
 
 Prices you enter yourself (saved on the device, exportable as CSV) work without any server and are always labelled as your own entries. The comparison interface and a Cloudflare Worker API for live feeds are also included, but **no live supplier is connected yet**. No real-time supplier prices are available until each source is verified, an allowed machine-readable feed is configured, and the API is deployed. The app deliberately shows no invented/demo prices.
