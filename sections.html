@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="theme-color" content="#0f2230">
   <meta name="description" content="Steel section tables: weight, area, moments of inertia, section modulus and surface area, with side-by-side comparison.">
-  <title>Metals Calculator</title>
+  <title>SteelFlow</title>
   <script src="./lang-init.js"></script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
@@ -21,9 +21,9 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="Metals Calculator">
+    <a class="brand" href="./index.html" aria-label="SteelFlow">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong data-brand>Metals Calculator</strong><small data-copy="tagline"></small></span>
+      <span><strong data-brand>SteelFlow</strong><small data-copy="tagline"></small></span>
     </a>
     <div class="top-actions">
       <button class="text-button" id="language-toggle" type="button">EN</button>
@@ -38,14 +38,14 @@
     <section class="price-panel">
       <div id="family-chips" class="chip-row" role="tablist"></div>
       <label class="search-box table-search">
-        <span aria-hidden="true">⌕</span>
+        <span aria-hidden="true">âŒ•</span>
         <input id="table-search" type="search" autocomplete="off" data-copy-placeholder="search">
       </label>
       <p id="table-hint" class="table-hint"></p>
       <div class="table-wrap"><table class="data-table" id="data-table"><thead></thead><tbody></tbody></table></div>
     </section>
     <section id="compare-panel" class="price-panel compare-panel" hidden>
-      <div class="section-heading"><span class="step-number">⇄</span><div><h2 data-copy="compareTitle"></h2><p data-copy="compareHint"></p></div>
+      <div class="section-heading"><span class="step-number">â‡„</span><div><h2 data-copy="compareTitle"></h2><p data-copy="compareHint"></p></div>
         <button class="text-button clear-button" id="compare-clear" type="button" data-copy="clear"></button></div>
       <div class="table-wrap"><table class="data-table compare-table" id="compare-table"></table></div>
     </section>
@@ -53,3 +53,4 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+

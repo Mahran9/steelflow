@@ -1,21 +1,21 @@
-(function () {
+﻿(function () {
   'use strict';
   var $ = function (selector) { return document.querySelector(selector); };
   var copy = {
     ar: {
-      tagline: 'عرض السعر', back: 'رجوع للحاسبة', title: 'عرض سعر',
-      hint: 'الهامش يُدمج في سعر الكيلو ولا يظهر للعميل. عدّل أسعار التكلفة في عمود "التكلفة" ثم اطبع أو صدّر.',
-      project: 'المشروع', client: 'اسم العميل', quoteNo: 'رقم العرض', date: 'التاريخ', validDays: 'صلاحية العرض (يوم)',
-      currency: 'العملة', margin: 'هامش الربح %', discount: 'خصم %', vat: 'ضريبة القيمة المضافة %',
-      company: 'بيانات شركتك (تظهر أعلى العرض)', companyName: 'اسم الشركة', phone: 'الهاتف', email: 'البريد',
-      vatNo: 'الرقم الضريبي', address: 'العنوان', notes: 'ملاحظات وشروط', print: 'طباعة / حفظ PDF',
-      xlsx: 'تصدير Excel', addItems: 'إضافة بنود', costCol: 'التكلفة / كجم',
-      warnUnpriced: '{n} بنود بلا سعر ولن تُحسب في الإجمالي. أدخل سعر التكلفة في العمود الأخير من الجدول.',
-      warnEmpty: 'لا توجد بنود في هذا المشروع. أضف بنوداً من الحاسبة أو من حاسبة التقطيع.', saveError: 'تعذر الحفظ على هذا الجهاز.',
-      docTitle: 'عرض سعر', docQuoteNo: 'رقم العرض', docClient: 'العميل', colDesc: 'البيان', colWeight: 'الوزن (كجم)', colPrice: 'سعر الكيلو', colTotal: 'الإجمالي',
-      subtotal: 'المجموع', discountRow: 'خصم', vatRow: 'ضريبة القيمة المضافة', grand: 'الإجمالي النهائي', totalWeight: 'إجمالي الوزن', totalWeightKg: 'إجمالي الوزن (كجم)',
-      docVatNo: 'الرقم الضريبي', valid: 'هذا العرض صالح لمدة {n} يوماً من تاريخه.', validShort: 'صالح لمدة {n} يوماً', notesRow: 'ملاحظات', file: 'عرض سعر',
-      kg: 'كجم', m: 'م', mm: 'مم', sheet: 'عرض سعر'
+      tagline: 'ط¹ط±ط¶ ط§ظ„ط³ط¹ط±', back: 'ط±ط¬ظˆط¹ ظ„ظ„ط­ط§ط³ط¨ط©', title: 'ط¹ط±ط¶ ط³ط¹ط±',
+      hint: 'ط§ظ„ظ‡ط§ظ…ط´ ظٹظڈط¯ظ…ط¬ ظپظٹ ط³ط¹ط± ط§ظ„ظƒظٹظ„ظˆ ظˆظ„ط§ ظٹط¸ظ‡ط± ظ„ظ„ط¹ظ…ظٹظ„. ط¹ط¯ظ‘ظ„ ط£ط³ط¹ط§ط± ط§ظ„طھظƒظ„ظپط© ظپظٹ ط¹ظ…ظˆط¯ "ط§ظ„طھظƒظ„ظپط©" ط«ظ… ط§ط·ط¨ط¹ ط£ظˆ طµط¯ظ‘ط±.',
+      project: 'ط§ظ„ظ…ط´ط±ظˆط¹', client: 'ط§ط³ظ… ط§ظ„ط¹ظ…ظٹظ„', quoteNo: 'ط±ظ‚ظ… ط§ظ„ط¹ط±ط¶', date: 'ط§ظ„طھط§ط±ظٹط®', validDays: 'طµظ„ط§ط­ظٹط© ط§ظ„ط¹ط±ط¶ (ظٹظˆظ…)',
+      currency: 'ط§ظ„ط¹ظ…ظ„ط©', margin: 'ظ‡ط§ظ…ط´ ط§ظ„ط±ط¨ط­ %', discount: 'ط®طµظ… %', vat: 'ط¶ط±ظٹط¨ط© ط§ظ„ظ‚ظٹظ…ط© ط§ظ„ظ…ط¶ط§ظپط© %',
+      company: 'ط¨ظٹط§ظ†ط§طھ ط´ط±ظƒطھظƒ (طھط¸ظ‡ط± ط£ط¹ظ„ظ‰ ط§ظ„ط¹ط±ط¶)', companyName: 'ط§ط³ظ… ط§ظ„ط´ط±ظƒط©', phone: 'ط§ظ„ظ‡ط§طھظپ', email: 'ط§ظ„ط¨ط±ظٹط¯',
+      vatNo: 'ط§ظ„ط±ظ‚ظ… ط§ظ„ط¶ط±ظٹط¨ظٹ', address: 'ط§ظ„ط¹ظ†ظˆط§ظ†', notes: 'ظ…ظ„ط§ط­ط¸ط§طھ ظˆط´ط±ظˆط·', print: 'ط·ط¨ط§ط¹ط© / ط­ظپط¸ PDF',
+      xlsx: 'طھطµط¯ظٹط± Excel', addItems: 'ط¥ط¶ط§ظپط© ط¨ظ†ظˆط¯', costCol: 'ط§ظ„طھظƒظ„ظپط© / ظƒط¬ظ…',
+      warnUnpriced: '{n} ط¨ظ†ظˆط¯ ط¨ظ„ط§ ط³ط¹ط± ظˆظ„ظ† طھظڈط­ط³ط¨ ظپظٹ ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ. ط£ط¯ط®ظ„ ط³ط¹ط± ط§ظ„طھظƒظ„ظپط© ظپظٹ ط§ظ„ط¹ظ…ظˆط¯ ط§ظ„ط£ط®ظٹط± ظ…ظ† ط§ظ„ط¬ط¯ظˆظ„.',
+      warnEmpty: 'ظ„ط§ طھظˆط¬ط¯ ط¨ظ†ظˆط¯ ظپظٹ ظ‡ط°ط§ ط§ظ„ظ…ط´ط±ظˆط¹. ط£ط¶ظپ ط¨ظ†ظˆط¯ط§ظ‹ ظ…ظ† ط§ظ„ط­ط§ط³ط¨ط© ط£ظˆ ظ…ظ† ط­ط§ط³ط¨ط© ط§ظ„طھظ‚ط·ظٹط¹.', saveError: 'طھط¹ط°ط± ط§ظ„ط­ظپط¸ ط¹ظ„ظ‰ ظ‡ط°ط§ ط§ظ„ط¬ظ‡ط§ط².',
+      docTitle: 'ط¹ط±ط¶ ط³ط¹ط±', docQuoteNo: 'ط±ظ‚ظ… ط§ظ„ط¹ط±ط¶', docClient: 'ط§ظ„ط¹ظ…ظٹظ„', colDesc: 'ط§ظ„ط¨ظٹط§ظ†', colWeight: 'ط§ظ„ظˆط²ظ† (ظƒط¬ظ…)', colPrice: 'ط³ط¹ط± ط§ظ„ظƒظٹظ„ظˆ', colTotal: 'ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ',
+      subtotal: 'ط§ظ„ظ…ط¬ظ…ظˆط¹', discountRow: 'ط®طµظ…', vatRow: 'ط¶ط±ظٹط¨ط© ط§ظ„ظ‚ظٹظ…ط© ط§ظ„ظ…ط¶ط§ظپط©', grand: 'ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ظ†ظ‡ط§ط¦ظٹ', totalWeight: 'ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ظˆط²ظ†', totalWeightKg: 'ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ظˆط²ظ† (ظƒط¬ظ…)',
+      docVatNo: 'ط§ظ„ط±ظ‚ظ… ط§ظ„ط¶ط±ظٹط¨ظٹ', valid: 'ظ‡ط°ط§ ط§ظ„ط¹ط±ط¶ طµط§ظ„ط­ ظ„ظ…ط¯ط© {n} ظٹظˆظ…ط§ظ‹ ظ…ظ† طھط§ط±ظٹط®ظ‡.', validShort: 'طµط§ظ„ط­ ظ„ظ…ط¯ط© {n} ظٹظˆظ…ط§ظ‹', notesRow: 'ظ…ظ„ط§ط­ط¸ط§طھ', file: 'ط¹ط±ط¶ ط³ط¹ط±',
+      kg: 'ظƒط¬ظ…', m: 'ظ…', mm: 'ظ…ظ…', sheet: 'ط¹ط±ط¶ ط³ط¹ط±'
     },
     en: {
       tagline: 'Quotation', back: 'Back to calculator', title: 'Quotation',
@@ -33,8 +33,8 @@
       kg: 'kg', m: 'm', mm: 'mm', sheet: 'Quotation'
     }
   };
-  var categories = { plate: ['صفيحة', 'Plate'], tube: ['مقطع مجوف', 'Hollow section'], pipe: ['ماسورة', 'Pipe'],
-    roundBar: ['سيخ دائري', 'Round bar'], angle: ['زاوية', 'Angle'], channel: ['قناة', 'Channel'] };
+  var categories = { plate: ['طµظپظٹط­ط©', 'Plate'], tube: ['ظ…ظ‚ط·ط¹ ظ…ط¬ظˆظپ', 'Hollow section'], pipe: ['ظ…ط§ط³ظˆط±ط©', 'Pipe'],
+    roundBar: ['ط³ظٹط® ط¯ط§ط¦ط±ظٹ', 'Round bar'], angle: ['ط²ط§ظˆظٹط©', 'Angle'], channel: ['ظ‚ظ†ط§ط©', 'Channel'] };
   var profiles = Object.create(null);
   (window.STEEL_PROFILES || []).forEach(function (profile) { profiles[profile.id] = profile; });
   var state = { language: document.documentElement.lang === 'en' ? 'en' : 'ar', store: null, company: null };
@@ -55,18 +55,18 @@
   function itemName(item) {
     if (item.type === 'profile') return profiles[item.profileId] ? window.steelProfileName(profiles[item.profileId].name, state.language) : String(item.profileId || '');
     var c = categories[item.type], ar = state.language === 'ar';
-    var m = { stainless: ['ستانلس', 'Stainless'], aluminum: ['ألمنيوم', 'Aluminium'], copper: ['نحاس', 'Copper'], brass: ['براص', 'Brass'], bronze: ['برونز', 'Bronze'] }[item.material];
+    var m = { stainless: ['ط³طھط§ظ†ظ„ط³', 'Stainless'], aluminum: ['ط£ظ„ظ…ظ†ظٹظˆظ…', 'Aluminium'], copper: ['ظ†ط­ط§ط³', 'Copper'], brass: ['ط¨ط±ط§طµ', 'Brass'], bronze: ['ط¨ط±ظˆظ†ط²', 'Bronze'] }[item.material];
     return (c ? c[ar ? 0 : 1] : item.type) + (m ? ' (' + m[ar ? 0 : 1] + ')' : '');
   }
   function describe(item) {
-    var mm = ' ' + t('mm'), run = n(item.lengthM) + ' ' + t('m') + ' × ' + n(item.quantity);
+    var mm = ' ' + t('mm'), run = n(item.lengthM) + ' ' + t('m') + ' أ— ' + n(item.quantity);
     switch (item.type) {
-      case 'plate': return n(item.widthMm) + '×' + n(item.lengthMm) + '×' + n(item.thicknessMm) + mm + ' × ' + n(item.quantity);
-      case 'tube': return n(item.widthMm) + '×' + n(item.heightMm) + '×' + n(item.thicknessMm) + mm + ' · ' + run;
-      case 'pipe': return 'Ø' + n(item.diameterMm) + '×' + n(item.thicknessMm) + mm + ' · ' + run;
-      case 'roundBar': return 'Ø' + n(item.diameterMm) + mm + ' · ' + run;
-      case 'angle': return n(item.legAMm) + '×' + n(item.legBMm) + '×' + n(item.thicknessMm) + mm + ' · ' + run;
-      case 'channel': return n(item.heightMm) + '×' + n(item.widthMm) + '×' + n(item.webThicknessMm) + '/' + n(item.flangeThicknessMm) + mm + ' · ' + run;
+      case 'plate': return n(item.widthMm) + 'أ—' + n(item.lengthMm) + 'أ—' + n(item.thicknessMm) + mm + ' أ— ' + n(item.quantity);
+      case 'tube': return n(item.widthMm) + 'أ—' + n(item.heightMm) + 'أ—' + n(item.thicknessMm) + mm + ' آ· ' + run;
+      case 'pipe': return 'أک' + n(item.diameterMm) + 'أ—' + n(item.thicknessMm) + mm + ' آ· ' + run;
+      case 'roundBar': return 'أک' + n(item.diameterMm) + mm + ' آ· ' + run;
+      case 'angle': return n(item.legAMm) + 'أ—' + n(item.legBMm) + 'أ—' + n(item.thicknessMm) + mm + ' آ· ' + run;
+      case 'channel': return n(item.heightMm) + 'أ—' + n(item.widthMm) + 'أ—' + n(item.webThicknessMm) + '/' + n(item.flangeThicknessMm) + mm + ' آ· ' + run;
       default: return run;
     }
   }
@@ -95,8 +95,8 @@
       var row = $('#d-lines').querySelector('tr[data-id="' + CSS.escape(line.item.id) + '"]');
       if (!row) return;
       row.classList.toggle('unpriced', !line.priced);
-      row.querySelector('[data-sell]').textContent = line.priced ? fmt(line.sellUnit, 3) : '—';
-      row.querySelector('[data-total]').textContent = line.priced ? fmt(line.total, 2) : '—';
+      row.querySelector('[data-sell]').textContent = line.priced ? fmt(line.sellUnit, 3) : 'â€”';
+      row.querySelector('[data-total]').textContent = line.priced ? fmt(line.total, 2) : 'â€”';
     });
     document.querySelectorAll('.cur-code').forEach(function (el) { el.textContent = p.currency; });
     var rows = [row(t('subtotal'), q.subtotal)];
@@ -116,10 +116,10 @@
   function refreshHeader() {
     var p = project(), c = state.company;
     $('#d-company').textContent = c.name;
-    $('#d-contact').textContent = [c.address, [c.phone, c.email].filter(Boolean).join('  ·  '), c.vatNo ? t('docVatNo') + ': ' + c.vatNo : ''].filter(Boolean).join('\n');
+    $('#d-contact').textContent = [c.address, [c.phone, c.email].filter(Boolean).join('  آ·  '), c.vatNo ? t('docVatNo') + ': ' + c.vatNo : ''].filter(Boolean).join('\n');
     $('#d-quoteNo').textContent = p.quoteNo;
     $('#d-date').textContent = p.quoteDate;
-    $('#d-client').textContent = p.client || '—';
+    $('#d-client').textContent = p.client || 'â€”';
     $('#d-project').textContent = p.name;
     $('#d-valid').textContent = p.validDays ? t('valid').replace('{n}', p.validDays) : '';
     $('#d-notes').hidden = !p.notes;
@@ -152,7 +152,7 @@
     state.language = language;
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن');
+    document.title = (document.documentElement.lang === 'en' ? 'SteelFlow' : 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†');
     document.querySelectorAll('[data-copy]').forEach(function (el) { el.textContent = t(el.dataset.copy); });
     document.querySelectorAll('[data-copy-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.copyAria)); });
     try { localStorage.setItem('steelflow-language', language); } catch (error) { console.error('Unable to save language:', error); }
@@ -178,7 +178,7 @@
     var first = rows.length + 1;
     q.lines.forEach(function (line, index) {
       var r = rows.length + 1;
-      rows.push([{ v: index + 1, s: 6 }, { v: itemName(line.item) + ' — ' + describe(line.item), s: 6 }, { v: line.kg, s: 5 }, { v: line.sellUnit, s: 5 },
+      rows.push([{ v: index + 1, s: 6 }, { v: itemName(line.item) + ' â€” ' + describe(line.item), s: 6 }, { v: line.kg, s: 5 }, { v: line.sellUnit, s: 5 },
         { v: line.total, f: 'ROUND(C' + r + '*D' + r + ',2)', s: 3 }]);
     });
     var last = rows.length;
@@ -246,3 +246,4 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize); else initialize();
 })();
+

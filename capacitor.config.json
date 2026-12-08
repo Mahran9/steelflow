@@ -1,8 +1,9 @@
-{
-  "appId": "com.metalcalculator.app",
-  "appName": "حاسبة المعادن",
+﻿{
+  "appId": "com.steelflow.app",
+  "appName": "SteelFlow",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
   }
 }
+

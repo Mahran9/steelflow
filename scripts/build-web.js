@@ -1,4 +1,4 @@
-// Copies the web app into www/ for publishing. The file list is the one the service worker caches for offline use
+﻿// Copies the web app into www/ for publishing. The file list is the one the service worker caches for offline use
 // (service-worker.js APP_FILES), so the published site and the offline cache can never disagree.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -21,4 +21,5 @@ files.forEach(function (file) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(path.join(root, file), target);
 });
-console.log('Copied ' + files.length + ' Metals Calculator web files to www/.');
+console.log('Copied ' + files.length + ' SteelFlow web files to www/.');
+

@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
   var B = window.SteelBoq, C = window.SteelCalculator, S = window.SteelStore;
   var profiles = window.STEEL_PROFILES;
@@ -9,46 +9,46 @@
 
   var copy = {
     ar: {
-      uKg: 'كجم', uKgm: 'كجم/م', uM: 'م', uMm: 'مم', uT: 'طن', 
-      tagline: 'استيراد جدول كميات', eyebrow: 'من Excel أو نص منسوخ', title: 'استيراد جدول الكميات',
-      lead: 'الصق جدول كميات أو ارفع ملف PDF / Excel / CSV، ويطابق التطبيق الأصناف تلقائيًا ويحسب الوزن الكلي. صحّح أي سطر لم يُتعرَّف عليه.',
-      inTitle: 'أدخل الجدول', inHint: 'انسخ الأعمدة من Excel والصقها هنا، أو اختر ملف PDF أو Excel. يكفي عمود الوصف وعمود الكمية، والطول اختياري.',
-      pastePh: 'مثال:\nالبند\tالكمية\tالطول\nIPE 200\t10\t6\nSHS 50x50x3\t25\t6\nسيخ حديد 16 مم\t100\t12', dropTitle: 'اسحب الملف إلى هنا أو اضغط للاختيار', dropHint: 'يقرأ التطبيق الجداول من ملفات PDF وExcel ويطابق الأصناف تلقائيًا', sample: 'تجربة بمثال', clear: 'مسح',
-      resTitle: 'النتيجة', resHint: 'راجع المطابقة، وعدّل الاسم أو الكمية أو الطول، وألغِ تحديد ما لا تريده.',
-      colDesc: 'عمود الوصف', colQty: 'عمود الكمية', colLen: 'عمود الطول (اختياري)', hasHeader: 'الصف الأول عناوين', none: '— لا يوجد —', colLabel: 'عمود',
-      thRow: 'السطر', thText: 'الوصف الأصلي', thMatch: 'الصنف المطابق', thQty: 'العدد', thLen: 'الطول م', thKg: 'الوزن كجم', thUse: 'إضافة',
-      stExact: 'مطابقة', stDims: 'مطابقة بالأبعاد', stAmb: 'تحقق من الصنف', stPlate: 'لوح بالأبعاد', stNone: 'غير معروف', maybe: 'هل تقصد:',
-      plateName: 'لوح مخصص', total: 'الإجمالي', items: 'بند', unmatched: 'غير مطابق', ton: 'طن', kg: 'كجم',
-      addToProject: 'أضف إلى المشروع الحالي', copy: 'نسخ الملخص', openCalc: 'فتح الحاسبة', added: 'تمت إضافة البنود إلى المشروع الحالي.', nothing: 'لا توجد بنود محددة للإضافة.',
-      saveError: 'تعذر الحفظ. قد يكون التخزين ممتلئًا.', badFile: 'تعذر قراءة الملف. استخدم .xlsx أو .pdf أو .csv أو الصق النص.', copied: 'تم نسخ الملخص.', empty: 'لم أجد صفوفًا في المدخل.',
-      exportXlsx: 'تصدير جدول كميات Excel', pdfBusy: 'جارٍ قراءة ملف PDF…', pdfNoText: 'لا يوجد نص قابل للقراءة في هذا الـ PDF (قد يكون صورة ممسوحة ضوئيًا). جرّب نسخ الجدول يدويًا أو استخدم ملف Excel.', ocrStart: 'الملف ممسوح ضوئيًا، جارٍ تجهيز القراءة الضوئية (OCR)…', ocrPage: 'قراءة ضوئية: صفحة', ocrOf: 'من', ocrDone: 'تمت القراءة الضوئية. الأرقام والأبعاد قد تحتاج مراجعة دقيقة:', ocrMissing: 'هذا الملف صورة ممسوحة، والقراءة الضوئية غير مثبّتة في هذه النسخة. شغّل الأمر npm run setup:ocr قبل الرفع، أو استخدم PDF نصيًا أو Excel.', pdfOk: 'تمت قراءة PDF:', pdfPages: 'صفحة', sheetItem: 'البند', sheetOrig: 'الوصف الأصلي', sheetQty: 'الكمية', sheetLen: 'الطول (م)', sheetKgm: 'وزن المتر (كجم/م)', sheetKg: 'الوزن الكلي (كجم)', sheetNo: 'م', sheetTitle: 'جدول كميات الأوزان', sheetTotal: 'الإجمالي (كجم)', sheetTon: 'الإجمالي (طن)', sheetPlate: 'لوح', oldXls: 'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx أو .csv.'
+      uKg: 'ظƒط¬ظ…', uKgm: 'ظƒط¬ظ…/ظ…', uM: 'ظ…', uMm: 'ظ…ظ…', uT: 'ط·ظ†', 
+      tagline: 'ط§ط³طھظٹط±ط§ط¯ ط¬ط¯ظˆظ„ ظƒظ…ظٹط§طھ', eyebrow: 'ظ…ظ† Excel ط£ظˆ ظ†طµ ظ…ظ†ط³ظˆط®', title: 'ط§ط³طھظٹط±ط§ط¯ ط¬ط¯ظˆظ„ ط§ظ„ظƒظ…ظٹط§طھ',
+      lead: 'ط§ظ„طµظ‚ ط¬ط¯ظˆظ„ ظƒظ…ظٹط§طھ ط£ظˆ ط§ط±ظپط¹ ظ…ظ„ظپ PDF / Excel / CSVطŒ ظˆظٹط·ط§ط¨ظ‚ ط§ظ„طھط·ط¨ظٹظ‚ ط§ظ„ط£طµظ†ط§ظپ طھظ„ظ‚ط§ط¦ظٹظ‹ط§ ظˆظٹط­ط³ط¨ ط§ظ„ظˆط²ظ† ط§ظ„ظƒظ„ظٹ. طµط­ظ‘ط­ ط£ظٹ ط³ط·ط± ظ„ظ… ظٹظڈطھط¹ط±ظژظ‘ظپ ط¹ظ„ظٹظ‡.',
+      inTitle: 'ط£ط¯ط®ظ„ ط§ظ„ط¬ط¯ظˆظ„', inHint: 'ط§ظ†ط³ط® ط§ظ„ط£ط¹ظ…ط¯ط© ظ…ظ† Excel ظˆط§ظ„طµظ‚ظ‡ط§ ظ‡ظ†ط§طŒ ط£ظˆ ط§ط®طھط± ظ…ظ„ظپ PDF ط£ظˆ Excel. ظٹظƒظپظٹ ط¹ظ…ظˆط¯ ط§ظ„ظˆطµظپ ظˆط¹ظ…ظˆط¯ ط§ظ„ظƒظ…ظٹط©طŒ ظˆط§ظ„ط·ظˆظ„ ط§ط®طھظٹط§ط±ظٹ.',
+      pastePh: 'ظ…ط«ط§ظ„:\nط§ظ„ط¨ظ†ط¯\tط§ظ„ظƒظ…ظٹط©\tط§ظ„ط·ظˆظ„\nIPE 200\t10\t6\nSHS 50x50x3\t25\t6\nط³ظٹط® ط­ط¯ظٹط¯ 16 ظ…ظ…\t100\t12', dropTitle: 'ط§ط³ط­ط¨ ط§ظ„ظ…ظ„ظپ ط¥ظ„ظ‰ ظ‡ظ†ط§ ط£ظˆ ط§ط¶ط؛ط· ظ„ظ„ط§ط®طھظٹط§ط±', dropHint: 'ظٹظ‚ط±ط£ ط§ظ„طھط·ط¨ظٹظ‚ ط§ظ„ط¬ط¯ط§ظˆظ„ ظ…ظ† ظ…ظ„ظپط§طھ PDF ظˆExcel ظˆظٹط·ط§ط¨ظ‚ ط§ظ„ط£طµظ†ط§ظپ طھظ„ظ‚ط§ط¦ظٹظ‹ط§', sample: 'طھط¬ط±ط¨ط© ط¨ظ…ط«ط§ظ„', clear: 'ظ…ط³ط­',
+      resTitle: 'ط§ظ„ظ†طھظٹط¬ط©', resHint: 'ط±ط§ط¬ط¹ ط§ظ„ظ…ط·ط§ط¨ظ‚ط©طŒ ظˆط¹ط¯ظ‘ظ„ ط§ظ„ط§ط³ظ… ط£ظˆ ط§ظ„ظƒظ…ظٹط© ط£ظˆ ط§ظ„ط·ظˆظ„طŒ ظˆط£ظ„ط؛ظگ طھط­ط¯ظٹط¯ ظ…ط§ ظ„ط§ طھط±ظٹط¯ظ‡.',
+      colDesc: 'ط¹ظ…ظˆط¯ ط§ظ„ظˆطµظپ', colQty: 'ط¹ظ…ظˆط¯ ط§ظ„ظƒظ…ظٹط©', colLen: 'ط¹ظ…ظˆط¯ ط§ظ„ط·ظˆظ„ (ط§ط®طھظٹط§ط±ظٹ)', hasHeader: 'ط§ظ„طµظپ ط§ظ„ط£ظˆظ„ ط¹ظ†ط§ظˆظٹظ†', none: 'â€” ظ„ط§ ظٹظˆط¬ط¯ â€”', colLabel: 'ط¹ظ…ظˆط¯',
+      thRow: 'ط§ظ„ط³ط·ط±', thText: 'ط§ظ„ظˆطµظپ ط§ظ„ط£طµظ„ظٹ', thMatch: 'ط§ظ„طµظ†ظپ ط§ظ„ظ…ط·ط§ط¨ظ‚', thQty: 'ط§ظ„ط¹ط¯ط¯', thLen: 'ط§ظ„ط·ظˆظ„ ظ…', thKg: 'ط§ظ„ظˆط²ظ† ظƒط¬ظ…', thUse: 'ط¥ط¶ط§ظپط©',
+      stExact: 'ظ…ط·ط§ط¨ظ‚ط©', stDims: 'ظ…ط·ط§ط¨ظ‚ط© ط¨ط§ظ„ط£ط¨ط¹ط§ط¯', stAmb: 'طھط­ظ‚ظ‚ ظ…ظ† ط§ظ„طµظ†ظپ', stPlate: 'ظ„ظˆط­ ط¨ط§ظ„ط£ط¨ط¹ط§ط¯', stNone: 'ط؛ظٹط± ظ…ط¹ط±ظˆظپ', maybe: 'ظ‡ظ„ طھظ‚طµط¯:',
+      plateName: 'ظ„ظˆط­ ظ…ط®طµطµ', total: 'ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ', items: 'ط¨ظ†ط¯', unmatched: 'ط؛ظٹط± ظ…ط·ط§ط¨ظ‚', ton: 'ط·ظ†', kg: 'ظƒط¬ظ…',
+      addToProject: 'ط£ط¶ظپ ط¥ظ„ظ‰ ط§ظ„ظ…ط´ط±ظˆط¹ ط§ظ„ط­ط§ظ„ظٹ', copy: 'ظ†ط³ط® ط§ظ„ظ…ظ„ط®طµ', openCalc: 'ظپطھط­ ط§ظ„ط­ط§ط³ط¨ط©', added: 'طھظ…طھ ط¥ط¶ط§ظپط© ط§ظ„ط¨ظ†ظˆط¯ ط¥ظ„ظ‰ ط§ظ„ظ…ط´ط±ظˆط¹ ط§ظ„ط­ط§ظ„ظٹ.', nothing: 'ظ„ط§ طھظˆط¬ط¯ ط¨ظ†ظˆط¯ ظ…ط­ط¯ط¯ط© ظ„ظ„ط¥ط¶ط§ظپط©.',
+      saveError: 'طھط¹ط°ط± ط§ظ„ط­ظپط¸. ظ‚ط¯ ظٹظƒظˆظ† ط§ظ„طھط®ط²ظٹظ† ظ…ظ…طھظ„ط¦ظ‹ط§.', badFile: 'طھط¹ط°ط± ظ‚ط±ط§ط،ط© ط§ظ„ظ…ظ„ظپ. ط§ط³طھط®ط¯ظ… .xlsx ط£ظˆ .pdf ط£ظˆ .csv ط£ظˆ ط§ظ„طµظ‚ ط§ظ„ظ†طµ.', copied: 'طھظ… ظ†ط³ط® ط§ظ„ظ…ظ„ط®طµ.', empty: 'ظ„ظ… ط£ط¬ط¯ طµظپظˆظپظ‹ط§ ظپظٹ ط§ظ„ظ…ط¯ط®ظ„.',
+      exportXlsx: 'طھطµط¯ظٹط± ط¬ط¯ظˆظ„ ظƒظ…ظٹط§طھ Excel', pdfBusy: 'ط¬ط§ط±ظچ ظ‚ط±ط§ط،ط© ظ…ظ„ظپ PDFâ€¦', pdfNoText: 'ظ„ط§ ظٹظˆط¬ط¯ ظ†طµ ظ‚ط§ط¨ظ„ ظ„ظ„ظ‚ط±ط§ط،ط© ظپظٹ ظ‡ط°ط§ ط§ظ„ظ€ PDF (ظ‚ط¯ ظٹظƒظˆظ† طµظˆط±ط© ظ…ظ…ط³ظˆط­ط© ط¶ظˆط¦ظٹظ‹ط§). ط¬ط±ظ‘ط¨ ظ†ط³ط® ط§ظ„ط¬ط¯ظˆظ„ ظٹط¯ظˆظٹظ‹ط§ ط£ظˆ ط§ط³طھط®ط¯ظ… ظ…ظ„ظپ Excel.', ocrStart: 'ط§ظ„ظ…ظ„ظپ ظ…ظ…ط³ظˆط­ ط¶ظˆط¦ظٹظ‹ط§طŒ ط¬ط§ط±ظچ طھط¬ظ‡ظٹط² ط§ظ„ظ‚ط±ط§ط،ط© ط§ظ„ط¶ظˆط¦ظٹط© (OCR)â€¦', ocrPage: 'ظ‚ط±ط§ط،ط© ط¶ظˆط¦ظٹط©: طµظپط­ط©', ocrOf: 'ظ…ظ†', ocrDone: 'طھظ…طھ ط§ظ„ظ‚ط±ط§ط،ط© ط§ظ„ط¶ظˆط¦ظٹط©. ط§ظ„ط£ط±ظ‚ط§ظ… ظˆط§ظ„ط£ط¨ط¹ط§ط¯ ظ‚ط¯ طھط­طھط§ط¬ ظ…ط±ط§ط¬ط¹ط© ط¯ظ‚ظٹظ‚ط©:', ocrMissing: 'ظ‡ط°ط§ ط§ظ„ظ…ظ„ظپ طµظˆط±ط© ظ…ظ…ط³ظˆط­ط©طŒ ظˆط§ظ„ظ‚ط±ط§ط،ط© ط§ظ„ط¶ظˆط¦ظٹط© ط؛ظٹط± ظ…ط«ط¨ظ‘طھط© ظپظٹ ظ‡ط°ظ‡ ط§ظ„ظ†ط³ط®ط©. ط´ط؛ظ‘ظ„ ط§ظ„ط£ظ…ط± npm run setup:ocr ظ‚ط¨ظ„ ط§ظ„ط±ظپط¹طŒ ط£ظˆ ط§ط³طھط®ط¯ظ… PDF ظ†طµظٹظ‹ط§ ط£ظˆ Excel.', pdfOk: 'طھظ…طھ ظ‚ط±ط§ط،ط© PDF:', pdfPages: 'طµظپط­ط©', sheetItem: 'ط§ظ„ط¨ظ†ط¯', sheetOrig: 'ط§ظ„ظˆطµظپ ط§ظ„ط£طµظ„ظٹ', sheetQty: 'ط§ظ„ظƒظ…ظٹط©', sheetLen: 'ط§ظ„ط·ظˆظ„ (ظ…)', sheetKgm: 'ظˆط²ظ† ط§ظ„ظ…طھط± (ظƒط¬ظ…/ظ…)', sheetKg: 'ط§ظ„ظˆط²ظ† ط§ظ„ظƒظ„ظٹ (ظƒط¬ظ…)', sheetNo: 'ظ…', sheetTitle: 'ط¬ط¯ظˆظ„ ظƒظ…ظٹط§طھ ط§ظ„ط£ظˆط²ط§ظ†', sheetTotal: 'ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ (ظƒط¬ظ…)', sheetTon: 'ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ (ط·ظ†)', sheetPlate: 'ظ„ظˆط­', oldXls: 'طµظٹط؛ط© .xls ط§ظ„ظ‚ط¯ظٹظ…ط© ط؛ظٹط± ظ…ط¯ط¹ظˆظ…ط©. ط§ط­ظپط¸ ط§ظ„ظ…ظ„ظپ ط¨طµظٹط؛ط© .xlsx ط£ظˆ .csv.'
     },
     en: {
       uKg: 'kg', uKgm: 'kg/m', uM: 'm', uMm: 'mm', uT: 't', 
       tagline: 'Import quantities', eyebrow: 'From Excel or pasted text', title: 'Import a bill of quantities',
-      lead: 'Paste a quantity table or upload a PDF / Excel / CSV file. Metals Calculator matches the sections automatically and totals the weight. Fix any row it does not recognise.',
+      lead: 'Paste a quantity table or upload a PDF / Excel / CSV file. SteelFlow matches the sections automatically and totals the weight. Fix any row it does not recognise.',
       inTitle: 'Enter the table', inHint: 'Copy the columns from Excel and paste them here, or choose a PDF / Excel file. A description column and a quantity column are enough; length is optional.',
-      pastePh: 'Example:\nItem\tQty\tLength\nIPE 200\t10\t6\nSHS 50x50x3\t25\t6\nRebar 16 mm\t100\t12', dropTitle: 'Drop a file here or tap to choose', dropHint: 'Metals Calculator reads tables from PDF and Excel files and matches the sections automatically', sample: 'Try an example', clear: 'Clear',
+      pastePh: 'Example:\nItem\tQty\tLength\nIPE 200\t10\t6\nSHS 50x50x3\t25\t6\nRebar 16 mm\t100\t12', dropTitle: 'Drop a file here or tap to choose', dropHint: 'SteelFlow reads tables from PDF and Excel files and matches the sections automatically', sample: 'Try an example', clear: 'Clear',
       resTitle: 'Result', resHint: 'Review the matches, edit the name, quantity or length, and untick rows you do not want.',
-      colDesc: 'Description column', colQty: 'Quantity column', colLen: 'Length column (optional)', hasHeader: 'First row is a header', none: '— none —', colLabel: 'Column',
+      colDesc: 'Description column', colQty: 'Quantity column', colLen: 'Length column (optional)', hasHeader: 'First row is a header', none: 'â€” none â€”', colLabel: 'Column',
       thRow: 'Row', thText: 'Original text', thMatch: 'Matched section', thQty: 'Qty', thLen: 'Length m', thKg: 'Weight kg', thUse: 'Add',
       stExact: 'Matched', stDims: 'Matched by size', stAmb: 'Check section', stPlate: 'Plate by size', stNone: 'Unknown', maybe: 'Did you mean:',
       plateName: 'Custom plate', total: 'Total', items: 'items', unmatched: 'unmatched', ton: 't', kg: 'kg',
       addToProject: 'Add to current project', copy: 'Copy summary', openCalc: 'Open calculator', added: 'Items were added to the current project.', nothing: 'No selected items to add.',
       saveError: 'Unable to save. Storage may be full.', badFile: 'Unable to read the file. Use .xlsx, .pdf or .csv, or paste the text.', copied: 'Summary copied.', empty: 'No rows found in the input.',
-      exportXlsx: 'Export quantity table to Excel', pdfBusy: 'Reading the PDF…', pdfNoText: 'This PDF has no readable text (it may be a scanned image). Copy the table manually or use an Excel file.', ocrStart: 'Scanned file, preparing optical text recognition (OCR)…', ocrPage: 'OCR: page', ocrOf: 'of', ocrDone: 'OCR finished. Numbers and dimensions may need careful review:', ocrMissing: 'This file is a scanned image and OCR is not installed in this build. Run npm run setup:ocr before deploying, or use a text PDF or Excel.', pdfOk: 'PDF read:', pdfPages: 'pages', sheetItem: 'Section', sheetOrig: 'Original text', sheetQty: 'Qty', sheetLen: 'Length (m)', sheetKgm: 'Weight per m (kg/m)', sheetKg: 'Total weight (kg)', sheetNo: 'No.', sheetTitle: 'Weight quantity table', sheetTotal: 'Total (kg)', sheetTon: 'Total (t)', sheetPlate: 'Plate', oldXls: 'The old .xls format is not supported. Save the file as .xlsx or .csv.'
+      exportXlsx: 'Export quantity table to Excel', pdfBusy: 'Reading the PDFâ€¦', pdfNoText: 'This PDF has no readable text (it may be a scanned image). Copy the table manually or use an Excel file.', ocrStart: 'Scanned file, preparing optical text recognition (OCR)â€¦', ocrPage: 'OCR: page', ocrOf: 'of', ocrDone: 'OCR finished. Numbers and dimensions may need careful review:', ocrMissing: 'This file is a scanned image and OCR is not installed in this build. Run npm run setup:ocr before deploying, or use a text PDF or Excel.', pdfOk: 'PDF read:', pdfPages: 'pages', sheetItem: 'Section', sheetOrig: 'Original text', sheetQty: 'Qty', sheetLen: 'Length (m)', sheetKgm: 'Weight per m (kg/m)', sheetKg: 'Total weight (kg)', sheetNo: 'No.', sheetTitle: 'Weight quantity table', sheetTotal: 'Total (kg)', sheetTon: 'Total (t)', sheetPlate: 'Plate', oldXls: 'The old .xls format is not supported. Save the file as .xlsx or .csv.'
     }
   };
   var state = { lang: document.documentElement.lang === 'en' ? 'en' : 'ar', rows: [], header: false, mapping: { desc: -1, qty: -1, len: -1 }, items: [], toastTimer: null };
   // The example table in the interface language (same items in both).
   var samples = {
-    ar: 'البند\tالكمية\tالطول\nIPE 200\t10\t6\nHEA300 x 12m\t4\nSHS 50x50x3\t25\t6\nزاوية 50x50x5\t40\t6\nماسورة 2" SCH40\t12\t6\nسيخ حديد 16 مم\t100\t12\nلوح 1250x2500x10\t5\nمربع ستانلس 40x40x2\t8\t6\nUPN 200\t6\t6\nعنصر غير معروف\t3',
+    ar: 'ط§ظ„ط¨ظ†ط¯\tط§ظ„ظƒظ…ظٹط©\tط§ظ„ط·ظˆظ„\nIPE 200\t10\t6\nHEA300 x 12m\t4\nSHS 50x50x3\t25\t6\nط²ط§ظˆظٹط© 50x50x5\t40\t6\nظ…ط§ط³ظˆط±ط© 2" SCH40\t12\t6\nط³ظٹط® ط­ط¯ظٹط¯ 16 ظ…ظ…\t100\t12\nظ„ظˆط­ 1250x2500x10\t5\nظ…ط±ط¨ط¹ ط³طھط§ظ†ظ„ط³ 40x40x2\t8\t6\nUPN 200\t6\t6\nط¹ظ†طµط± ط؛ظٹط± ظ…ط¹ط±ظˆظپ\t3',
     en: 'Item\tQty\tLength\nIPE 200\t10\t6\nHEA300 x 12m\t4\nSHS 50x50x3\t25\t6\nAngle 50x50x5\t40\t6\nPipe 2" SCH40\t12\t6\nRebar 16 mm\t100\t12\nPlate 1250x2500x10\t5\nStainless SHS 40x40x2\t8\t6\nUPN 200\t6\t6\nUnknown item\t3'
   };
 
   function t(k) { return copy[state.lang][k] || k; }
   function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmt(v, d) { return Number.isFinite(v) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: d === undefined ? 2 : d }).format(v) : '—'; }
+  function fmt(v, d) { return Number.isFinite(v) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: d === undefined ? 2 : d }).format(v) : 'â€”'; }
   function toast(message) {
     var el = $('#toast'); el.textContent = message; el.classList.add('is-visible');
     clearTimeout(state.toastTimer); state.toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 2600);
@@ -103,11 +103,11 @@
     renderTable();
   }
 
-  var statusIcon = { exact: ['✓', 'stExact', 'ok'], dims: ['✓', 'stDims', 'ok'], ambiguous: ['?', 'stAmb', 'warn'], plate: ['▤', 'stPlate', 'ok'], none: ['✕', 'stNone', 'bad'] };
+  var statusIcon = { exact: ['âœ“', 'stExact', 'ok'], dims: ['âœ“', 'stDims', 'ok'], ambiguous: ['?', 'stAmb', 'warn'], plate: ['â–¤', 'stPlate', 'ok'], none: ['âœ•', 'stNone', 'bad'] };
 
   function rowHtml(item, i) {
     var m = item.match, st = statusIcon[m.status], kg = calc(item);
-    var name = m.profile ? window.steelProfileName(m.profile.name, state.lang) : (m.plate ? t('plateName') + ' ' + m.plate.widthMm + '×' + m.plate.lengthMm + '×' + m.plate.thicknessMm : '');
+    var name = m.profile ? window.steelProfileName(m.profile.name, state.lang) : (m.plate ? t('plateName') + ' ' + m.plate.widthMm + 'أ—' + m.plate.lengthMm + 'أ—' + m.plate.thicknessMm : '');
     var chips = m.status === 'ambiguous' ? '<div class="cands"><span>' + esc(t('maybe')) + '</span>' + m.candidates.map(function (p) {
       return '<button type="button" class="chip" data-pick="' + i + '" data-name="' + esc(p.name) + '">' + esc(window.steelProfileName(p.name, state.lang)) + '</button>'; }).join('') + '</div>' : '';
     return '<tr data-i="' + i + '" class="' + (item.include ? '' : 'is-off') + '"><td class="st"><span class="pill ' + st[2] + '" title="' + esc(t(st[1])) + '">' + st[0] + '</span></td>'
@@ -115,7 +115,7 @@
       + '<td class="match-cell"><input class="m-name" list="boq-names" value="' + esc(name) + '" data-i="' + i + '" ' + (m.plate && !m.profile ? 'readonly' : '') + ' aria-label="' + esc(t('thMatch')) + '">' + chips + '</td>'
       + '<td><input class="m-qty" type="number" min="1" step="1" value="' + item.quantity + '" data-i="' + i + '"></td>'
       + '<td><input class="m-len" type="number" min="0" step="any" value="' + (m.plate && !m.profile ? '' : lengthFor(item)) + '" data-i="' + i + '" ' + (m.plate && !m.profile ? 'disabled' : '') + '></td>'
-      + '<td class="kg">' + (Number.isFinite(kg) ? fmt(kg, 1) : '—') + '</td>'
+      + '<td class="kg">' + (Number.isFinite(kg) ? fmt(kg, 1) : 'â€”') + '</td>'
       + '<td><input class="m-use" type="checkbox" data-i="' + i + '" ' + (item.include && Number.isFinite(kg) ? 'checked' : '') + ' ' + (Number.isFinite(kg) ? '' : 'disabled') + '></td></tr>';
   }
 
@@ -149,7 +149,7 @@
     var tr = $('#boq-table tbody tr[data-i="' + i + '"]');
     if (!tr) return;
     var item = state.items[i], kg = calc(item);
-    tr.querySelector('.kg').textContent = Number.isFinite(kg) ? fmt(kg, 1) : '—';
+    tr.querySelector('.kg').textContent = Number.isFinite(kg) ? fmt(kg, 1) : 'â€”';
     var use = tr.querySelector('.m-use');
     use.disabled = !Number.isFinite(kg); use.checked = item.include && Number.isFinite(kg);
     tr.classList.toggle('is-off', !use.checked);
@@ -283,7 +283,7 @@
     var first = rows.length + 1;
     sel.forEach(function (it, i) {
       var r = rows.length + 1, kg = calc(it), p = it.match.profile;
-      var name = p ? p.name : t('sheetPlate') + ' ' + it.match.plate.widthMm + '×' + it.match.plate.lengthMm + '×' + it.match.plate.thicknessMm;
+      var name = p ? p.name : t('sheetPlate') + ' ' + it.match.plate.widthMm + 'أ—' + it.match.plate.lengthMm + 'أ—' + it.match.plate.thicknessMm;
       if (p) {
         var kgm = C.profileKgPerM(p) || 0, len = lengthFor(it);
         rows.push([{ v: i + 1, s: 6 }, { v: name, s: 6 }, { v: it.text, s: 6 }, { v: it.quantity, s: 6 }, { v: len, s: 3 }, { v: Math.round(kgm * 1000) / 1000, s: 3 },
@@ -305,7 +305,7 @@
   $('#boq-export').addEventListener('click', exportXlsx);
   $('#boq-copy').addEventListener('click', function () {
     var sel = selected(), total = sel.reduce(function (a, it) { return a + calc(it); }, 0);
-    var lines = sel.map(function (it) { return (it.match.profile ? window.steelProfileName(it.match.profile.name, state.lang) : t('plateName')) + ' × ' + it.quantity + ' × ' + fmt(lengthFor(it), 2) + ' ' + t('uM') + ' = ' + fmt(calc(it), 1) + ' ' + t('uKg'); });
+    var lines = sel.map(function (it) { return (it.match.profile ? window.steelProfileName(it.match.profile.name, state.lang) : t('plateName')) + ' أ— ' + it.quantity + ' أ— ' + fmt(lengthFor(it), 2) + ' ' + t('uM') + ' = ' + fmt(calc(it), 1) + ' ' + t('uKg'); });
     lines.push(t('total') + ': ' + fmt(total, 1) + ' ' + t('uKg') + ' (' + fmt(total / 1000, 3) + ' ' + t('uT') + ')');
     var text = lines.join('\n');
     (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(t('copied')); }, function () { toast(text); });
@@ -315,7 +315,7 @@
     state.lang = lang;
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     try { localStorage.setItem('steelflow-language', lang); } catch (error) { /* ignore */ }
-    document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن');
+    document.title = (document.documentElement.lang === 'en' ? 'SteelFlow' : 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†');
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) { el.textContent = t(el.dataset.copy); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-placeholder]'), function (el) { el.placeholder = t(el.dataset.copyPlaceholder); });
     if (state.rows.length) { fillMapping(state.rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0)); renderTable(); }
@@ -330,3 +330,4 @@
     ['./vendor/pdfjs/pdf.min.mjs', './vendor/pdfjs/pdf.worker.min.mjs'].forEach(function (u) { fetch(u).catch(function () {}); });
   }, 1500);
 })();
+

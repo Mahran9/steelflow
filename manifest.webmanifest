@@ -1,7 +1,7 @@
-{
+﻿{
   "id": "./",
-  "name": "Metals Calculator",
-  "short_name": "Metals Calculator",
+  "name": "SteelFlow",
+  "short_name": "SteelFlow",
   "description": "Metal weight calculator for steel, stainless steel, aluminium, copper and more, with section tables, cutting and waste plans, quotations and supplier price comparison. Arabic and English.",
   "lang": "en",
   "dir": "auto",
@@ -48,3 +48,4 @@
     "business"
   ]
 }
+

@@ -1,24 +1,24 @@
-(function () {
+﻿(function () {
   'use strict';
   var S = window.SteelSections;
   var profiles = window.STEEL_PROFILES;
   var $ = function (s) { return document.querySelector(s); };
   var copy = {
     ar: {
-      tagline: 'جداول المقاطع', eyebrow: 'مرجع هندسي للمقاطع', title: 'جداول المقاطع والمقارنة',
-      lead: 'الوزن والمساحة وعزوم القصور ومعامل المقطع ومساحة السطح لكل مقطع، مع مقارنة مقطعين جنبًا إلى جنب.',
-      search: 'ابحث داخل العائلة، مثل 200 أو HEB', all: 'الكل', hintAll: 'اكتب في البحث لعرض نتائج من كل العائلات.', noRows: 'لا توجد مقاطع مطابقة.',
-      compareTitle: 'مقارنة مقطعين', compareHint: 'اختر مقطعين من الجدول بعلامة المقارنة.', clear: 'مسح المقارنة', pickMore: 'اختر مقطعًا آخر للمقارنة.',
-      name: 'المقطع', kg: 'كجم/م', area: 'المساحة سم²', h: 'h ملم', b: 'b ملم', tw: 'tw ملم', tf: 'tf ملم', ix: 'Ix سم⁴', iy: 'Iy سم⁴', wx: 'Wx سم³', wy: 'Wy سم³', rx: 'ix سم', ry: 'iy سم',
-      status_table: 'جدول مصنّع', status_theory: 'محسوب نظريًا', status_review: 'قيد المراجعة', surf: 'سطح م²/م', bar6: 'قضيب 6 م كجم', eff: 'Ix لكل كجم', cmp: 'قارن', diff: 'الفرق', note: 'القيم الهندسية محسوبة من الأبعاد الاسمية (EN) ولا تظهر إلا للمقاطع التي تتوفر أبعادها. للاسترشاد وليست للتصميم الإنشائي.'
+      tagline: 'ط¬ط¯ط§ظˆظ„ ط§ظ„ظ…ظ‚ط§ط·ط¹', eyebrow: 'ظ…ط±ط¬ط¹ ظ‡ظ†ط¯ط³ظٹ ظ„ظ„ظ…ظ‚ط§ط·ط¹', title: 'ط¬ط¯ط§ظˆظ„ ط§ظ„ظ…ظ‚ط§ط·ط¹ ظˆط§ظ„ظ…ظ‚ط§ط±ظ†ط©',
+      lead: 'ط§ظ„ظˆط²ظ† ظˆط§ظ„ظ…ط³ط§ط­ط© ظˆط¹ط²ظˆظ… ط§ظ„ظ‚طµظˆط± ظˆظ…ط¹ط§ظ…ظ„ ط§ظ„ظ…ظ‚ط·ط¹ ظˆظ…ط³ط§ط­ط© ط§ظ„ط³ط·ط­ ظ„ظƒظ„ ظ…ظ‚ط·ط¹طŒ ظ…ط¹ ظ…ظ‚ط§ط±ظ†ط© ظ…ظ‚ط·ط¹ظٹظ† ط¬ظ†ط¨ظ‹ط§ ط¥ظ„ظ‰ ط¬ظ†ط¨.',
+      search: 'ط§ط¨ط­ط« ط¯ط§ط®ظ„ ط§ظ„ط¹ط§ط¦ظ„ط©طŒ ظ…ط«ظ„ 200 ط£ظˆ HEB', all: 'ط§ظ„ظƒظ„', hintAll: 'ط§ظƒطھط¨ ظپظٹ ط§ظ„ط¨ط­ط« ظ„ط¹ط±ط¶ ظ†طھط§ط¦ط¬ ظ…ظ† ظƒظ„ ط§ظ„ط¹ط§ط¦ظ„ط§طھ.', noRows: 'ظ„ط§ طھظˆط¬ط¯ ظ…ظ‚ط§ط·ط¹ ظ…ط·ط§ط¨ظ‚ط©.',
+      compareTitle: 'ظ…ظ‚ط§ط±ظ†ط© ظ…ظ‚ط·ط¹ظٹظ†', compareHint: 'ط§ط®طھط± ظ…ظ‚ط·ط¹ظٹظ† ظ…ظ† ط§ظ„ط¬ط¯ظˆظ„ ط¨ط¹ظ„ط§ظ…ط© ط§ظ„ظ…ظ‚ط§ط±ظ†ط©.', clear: 'ظ…ط³ط­ ط§ظ„ظ…ظ‚ط§ط±ظ†ط©', pickMore: 'ط§ط®طھط± ظ…ظ‚ط·ط¹ظ‹ط§ ط¢ط®ط± ظ„ظ„ظ…ظ‚ط§ط±ظ†ط©.',
+      name: 'ط§ظ„ظ…ظ‚ط·ط¹', kg: 'ظƒط¬ظ…/ظ…', area: 'ط§ظ„ظ…ط³ط§ط­ط© ط³ظ…آ²', h: 'h ظ…ظ„ظ…', b: 'b ظ…ظ„ظ…', tw: 'tw ظ…ظ„ظ…', tf: 'tf ظ…ظ„ظ…', ix: 'Ix ط³ظ…âپ´', iy: 'Iy ط³ظ…âپ´', wx: 'Wx ط³ظ…آ³', wy: 'Wy ط³ظ…آ³', rx: 'ix ط³ظ…', ry: 'iy ط³ظ…',
+      status_table: 'ط¬ط¯ظˆظ„ ظ…طµظ†ظ‘ط¹', status_theory: 'ظ…ط­ط³ظˆط¨ ظ†ط¸ط±ظٹظ‹ط§', status_review: 'ظ‚ظٹط¯ ط§ظ„ظ…ط±ط§ط¬ط¹ط©', surf: 'ط³ط·ط­ ظ…آ²/ظ…', bar6: 'ظ‚ط¶ظٹط¨ 6 ظ… ظƒط¬ظ…', eff: 'Ix ظ„ظƒظ„ ظƒط¬ظ…', cmp: 'ظ‚ط§ط±ظ†', diff: 'ط§ظ„ظپط±ظ‚', note: 'ط§ظ„ظ‚ظٹظ… ط§ظ„ظ‡ظ†ط¯ط³ظٹط© ظ…ط­ط³ظˆط¨ط© ظ…ظ† ط§ظ„ط£ط¨ط¹ط§ط¯ ط§ظ„ط§ط³ظ…ظٹط© (EN) ظˆظ„ط§ طھط¸ظ‡ط± ط¥ظ„ط§ ظ„ظ„ظ…ظ‚ط§ط·ط¹ ط§ظ„طھظٹ طھطھظˆظپط± ط£ط¨ط¹ط§ط¯ظ‡ط§. ظ„ظ„ط§ط³طھط±ط´ط§ط¯ ظˆظ„ظٹط³طھ ظ„ظ„طھطµظ…ظٹظ… ط§ظ„ط¥ظ†ط´ط§ط¦ظٹ.'
     },
     en: {
       tagline: 'Section tables', eyebrow: 'Engineering section reference', title: 'Section tables & comparison',
       lead: 'Weight, area, moments of inertia, section modulus and surface area for every section, with a side-by-side comparison.',
       search: 'Search this family, e.g. 200 or HEB', all: 'All', hintAll: 'Type in the search box to see results from every family.', noRows: 'No matching sections.',
       compareTitle: 'Compare two sections', compareHint: 'Tick two sections in the table.', clear: 'Clear comparison', pickMore: 'Pick one more section to compare.',
-      name: 'Section', kg: 'kg/m', area: 'Area cm²', h: 'h mm', b: 'b mm', tw: 'tw mm', tf: 'tf mm', ix: 'Ix cm⁴', iy: 'Iy cm⁴', wx: 'Wx cm³', wy: 'Wy cm³', rx: 'ix cm', ry: 'iy cm',
-      status_table: 'Mill table', status_theory: 'Theoretical', status_review: 'Under review', surf: 'Surface m²/m', bar6: '6 m bar kg', eff: 'Ix per kg', cmp: 'Compare', diff: 'Difference', note: 'Geometric values are computed from nominal EN dimensions and appear only where dimensions are available. For guidance, not structural design.'
+      name: 'Section', kg: 'kg/m', area: 'Area cmآ²', h: 'h mm', b: 'b mm', tw: 'tw mm', tf: 'tf mm', ix: 'Ix cmâپ´', iy: 'Iy cmâپ´', wx: 'Wx cmآ³', wy: 'Wy cmآ³', rx: 'ix cm', ry: 'iy cm',
+      status_table: 'Mill table', status_theory: 'Theoretical', status_review: 'Under review', surf: 'Surface mآ²/m', bar6: '6 m bar kg', eff: 'Ix per kg', cmp: 'Compare', diff: 'Difference', note: 'Geometric values are computed from nominal EN dimensions and appear only where dimensions are available. For guidance, not structural design.'
     }
   };
   var families = ['IPE', 'IPE AA', 'HEA', 'HEB', 'IPN', 'UB', 'UC', 'T-IPE', 'T-HEA', 'T-HEB', 'UPN', 'UPE', 'PFC', 'C-US', 'C', 'Z', 'CU', 'W', 'HW', 'HM', 'HN', 'JIS', 'SHS', 'RHS', 'CHS', 'SCH10', 'SCH40', 'SCH80', 'GI-M', 'GI-H', 'Tube', 'SS-SHS', 'SS-RHS', 'SS-CHS', 'AL-SHS', 'AL-RHS', 'AL-CHS', 'L', 'AL-L', 'AL-U', 'SS-L', 'SS-U', 'Rebar', 'RebarUS', 'SQ', 'HEX', 'SS-RB', 'AL-RB', 'FB', 'Sheet', 'SS-Sheet', 'SS-FB', 'AL-Sheet', 'AL-FB', 'SS316-Sheet', 'SS316-FB', 'SS316-RB', 'SS316-SHS', 'SS316-RHS', 'SS316-CHS', 'SS316-L', 'GI-Sheet', 'CI-RB', 'CI-SQ', 'CI-FB', 'COP-RB', 'COP-FB', 'COP-Sheet', 'COP-Tube', 'BRS-RB', 'BRS-FB', 'BRS-Sheet', 'BRZ-RB'];
@@ -28,11 +28,11 @@
   function t(key) { return copy[state.lang][key] || key; }
   function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(v, digits) {
-    if (v === null || v === undefined || !Number.isFinite(v)) return '—';
+    if (v === null || v === undefined || !Number.isFinite(v)) return 'â€”';
     return new Intl.NumberFormat('en-US', { maximumFractionDigits: digits === undefined ? 2 : digits }).format(v);
   }
   function norm(v) {
-    return String(v).toLowerCase().replace(/[×]/g, 'x').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+    return String(v).toLowerCase().replace(/[أ—]/g, 'x').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
   }
 
   function rowFor(p) {
@@ -71,9 +71,9 @@
 
   // Names for the generic family codes (international designations such as IPE, HEA or SHS stay as they are);
   // same wording as the calculator page.
-  var FAMILY_AR = { SS: 'ستانلس 304', SS316: 'ستانلس 316', AL: 'ألمنيوم', CI: 'حديد زهر', COP: 'نحاس', BRS: 'براص', BRZ: 'برونز', GI: 'مجلفن' };
+  var FAMILY_AR = { SS: 'ط³طھط§ظ†ظ„ط³ 304', SS316: 'ط³طھط§ظ†ظ„ط³ 316', AL: 'ط£ظ„ظ…ظ†ظٹظˆظ…', CI: 'ط­ط¯ظٹط¯ ط²ظ‡ط±', COP: 'ظ†ط­ط§ط³', BRS: 'ط¨ط±ط§طµ', BRZ: 'ط¨ط±ظˆظ†ط²', GI: 'ظ…ط¬ظ„ظپظ†' };
   var FAMILY_EN = { SS: 'Stainless 304', SS316: 'Stainless 316', AL: 'Aluminium', CI: 'Cast iron', COP: 'Copper', BRS: 'Brass', BRZ: 'Bronze', GI: 'Galvanised' };
-  var KIND_AR = { Sheet: 'ألواح', FB: 'شرائح', RB: 'أسياخ دائرية', SQ: 'مربع مصمت', SHS: 'مربع مجوف', RHS: 'مستطيل مجوف', CHS: 'أنابيب', Tube: 'أنابيب', L: 'زوايا', U: 'قنوات', HEX: 'سداسي مصمت', Rebar: 'حديد تسليح', RebarUS: 'حديد تسليح أمريكي', M: 'متوسط', H: 'ثقيل' };
+  var KIND_AR = { Sheet: 'ط£ظ„ظˆط§ط­', FB: 'ط´ط±ط§ط¦ط­', RB: 'ط£ط³ظٹط§ط® ط¯ط§ط¦ط±ظٹط©', SQ: 'ظ…ط±ط¨ط¹ ظ…طµظ…طھ', SHS: 'ظ…ط±ط¨ط¹ ظ…ط¬ظˆظپ', RHS: 'ظ…ط³طھط·ظٹظ„ ظ…ط¬ظˆظپ', CHS: 'ط£ظ†ط§ط¨ظٹط¨', Tube: 'ط£ظ†ط§ط¨ظٹط¨', L: 'ط²ظˆط§ظٹط§', U: 'ظ‚ظ†ظˆط§طھ', HEX: 'ط³ط¯ط§ط³ظٹ ظ…طµظ…طھ', Rebar: 'ط­ط¯ظٹط¯ طھط³ظ„ظٹط­', RebarUS: 'ط­ط¯ظٹط¯ طھط³ظ„ظٹط­ ط£ظ…ط±ظٹظƒظٹ', M: 'ظ…طھظˆط³ط·', H: 'ط«ظ‚ظٹظ„' };
   var KIND_EN = { Sheet: 'Sheets', FB: 'Flat bars', RB: 'Round bars', SQ: 'Square bars', SHS: 'SHS', RHS: 'RHS', CHS: 'Pipes', Tube: 'Tubes', L: 'Angles', U: 'Channels', HEX: 'Hex bars', Rebar: 'Rebar', RebarUS: 'US rebar', M: 'medium', H: 'heavy' };
   var BARE = ['Sheet', 'FB', 'SQ', 'Tube', 'HEX', 'Rebar', 'RebarUS'];
   function familyLabel(family) {
@@ -81,7 +81,7 @@
     if (BARE.indexOf(family) !== -1) return (ar ? KIND_AR : KIND_EN)[family];
     var m = /^([A-Z0-9]+)-(.+)$/.exec(family || '');
     if (!m || !FAMILY_AR[m[1]] || !KIND_AR[m[2]]) return family;
-    return ar ? FAMILY_AR[m[1]] + ' · ' + KIND_AR[m[2]] : FAMILY_EN[m[1]] + ' · ' + KIND_EN[m[2]];
+    return ar ? FAMILY_AR[m[1]] + ' آ· ' + KIND_AR[m[2]] : FAMILY_EN[m[1]] + ' آ· ' + KIND_EN[m[2]];
   }
 
   function renderChips() {
@@ -95,7 +95,7 @@
     var rows = visibleRows();
     $('#data-table thead').innerHTML = '<tr>' + cols.map(function (c) {
       var active = state.sort === c[0];
-      return '<th><button type="button" class="sort' + (active ? ' is-sorted' : '') + '" data-sort="' + c[0] + '">' + esc(t(c[0])) + (active ? (state.dir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>';
+      return '<th><button type="button" class="sort' + (active ? ' is-sorted' : '') + '" data-sort="' + c[0] + '">' + esc(t(c[0])) + (active ? (state.dir > 0 ? ' â–²' : ' â–¼') : '') + '</button></th>';
     }).join('') + '<th>' + esc(t('cmp')) + '</th></tr>';
     $('#data-table tbody').innerHTML = rows.map(function (r) {
       var picked = state.picked.indexOf(r.p.id) !== -1;
@@ -116,10 +116,10 @@
     var a = rowFor(profiles.find(function (p) { return p.id === state.picked[0]; }));
     var bp = state.picked[1] && profiles.find(function (p) { return p.id === state.picked[1]; });
     var b = bp ? rowFor(bp) : null;
-    var html = '<thead><tr><th></th><th>' + esc(window.steelProfileName(a.name, state.lang)) + '</th><th>' + (b ? esc(window.steelProfileName(b.name, state.lang)) : '—') + '</th><th>' + esc(t('diff')) + '</th></tr></thead><tbody>';
+    var html = '<thead><tr><th></th><th>' + esc(window.steelProfileName(a.name, state.lang)) + '</th><th>' + (b ? esc(window.steelProfileName(b.name, state.lang)) : 'â€”') + '</th><th>' + esc(t('diff')) + '</th></tr></thead><tbody>';
     html += compareRows.map(function (c) {
       var x = a[c[1]], y = b ? b[c[1]] : null;
-      var diff = '—';
+      var diff = 'â€”';
       if (b && x !== null && y !== null && x !== 0) {
         var pct = (y - x) / x * 100;
         diff = '<span class="' + (pct > 0 ? 'up' : pct < 0 ? 'down' : '') + '">' + (pct > 0 ? '+' : '') + fmt(pct, 1) + '%</span>';
@@ -136,7 +136,7 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     try { localStorage.setItem('steelflow-language', lang); } catch (error) { /* ignore */ }
-    document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن');
+    document.title = (document.documentElement.lang === 'en' ? 'SteelFlow' : 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†');
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) { el.textContent = t(el.dataset.copy); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-placeholder]'), function (el) { el.placeholder = t(el.dataset.copyPlaceholder); });
     renderChips(); renderTable(); renderCompare();
@@ -169,3 +169,4 @@
   if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./service-worker.js').catch(function () {});
   setLanguage(state.lang);
 })();
+

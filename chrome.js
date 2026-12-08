@@ -1,8 +1,8 @@
-// Shared app chrome: theme toggle in the top bar and a floating bottom navigation.
+﻿// Shared app chrome: theme toggle in the top bar and a floating bottom navigation.
 (function () {
   'use strict';
   var labels = {
-    ar: { calc: 'الحاسبة', tables: 'الجداول', tools: 'الأدوات', prices: 'الأسعار', cut: 'القص', toDark: 'الوضع الليلي', toLight: 'الوضع النهاري', nav: 'التنقل الرئيسي' },
+    ar: { calc: 'ط§ظ„ط­ط§ط³ط¨ط©', tables: 'ط§ظ„ط¬ط¯ط§ظˆظ„', tools: 'ط§ظ„ط£ط¯ظˆط§طھ', prices: 'ط§ظ„ط£ط³ط¹ط§ط±', cut: 'ط§ظ„ظ‚طµ', toDark: 'ط§ظ„ظˆط¶ط¹ ط§ظ„ظ„ظٹظ„ظٹ', toLight: 'ط§ظ„ظˆط¶ط¹ ط§ظ„ظ†ظ‡ط§ط±ظٹ', nav: 'ط§ظ„طھظ†ظ‚ظ„ ط§ظ„ط±ط¦ظٹط³ظٹ' },
     en: { calc: 'Calculator', tables: 'Tables', tools: 'Tools', prices: 'Prices', cut: 'Cutting', toDark: 'Dark mode', toLight: 'Light mode', nav: 'Main navigation' }
   };
   var icons = {
@@ -18,7 +18,7 @@
 
   function lang() { return root.lang === 'en' ? 'en' : 'ar'; }
   function applyBrand() {
-    var name = lang() === 'en' ? 'Metals Calculator' : 'حاسبة المعادن';
+    var name = lang() === 'en' ? 'SteelFlow' : 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†';
     Array.prototype.forEach.call(document.querySelectorAll('[data-brand]'), function (el) { el.textContent = name; });
     Array.prototype.forEach.call(document.querySelectorAll('a.brand'), function (el) { el.setAttribute('aria-label', name); });
     var appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
@@ -51,7 +51,7 @@
 
   function labelToggle() {
     var dark = root.getAttribute('data-theme') === 'dark';
-    toggle.textContent = dark ? '☀' : '☾';
+    toggle.textContent = dark ? 'âک€' : 'âک¾';
     toggle.setAttribute('aria-label', labels[lang()][dark ? 'toLight' : 'toDark']);
     toggle.title = toggle.getAttribute('aria-label');
   }
@@ -102,8 +102,8 @@
       banner.appendChild(text); banner.appendChild(button);
       document.body.appendChild(banner);
       function labelBanner() {
-        text.textContent = lang() === 'ar' ? 'تم تحديث التطبيق إلى إصدار جديد.' : 'Metals Calculator was updated to a new version.';
-        button.textContent = lang() === 'ar' ? 'تحديث الآن' : 'Reload';
+        text.textContent = lang() === 'ar' ? 'طھظ… طھط­ط¯ظٹط« ط§ظ„طھط·ط¨ظٹظ‚ ط¥ظ„ظ‰ ط¥طµط¯ط§ط± ط¬ط¯ظٹط¯.' : 'SteelFlow was updated to a new version.';
+        button.textContent = lang() === 'ar' ? 'طھط­ط¯ظٹط« ط§ظ„ط¢ظ†' : 'Reload';
       }
       labelBanner();
       new MutationObserver(labelBanner).observe(root, { attributes: true, attributeFilter: ['lang'] });
@@ -112,7 +112,7 @@
   // Language: a globe button in the top bar opens a menu of the available languages (English is the default).
   // Choosing one calls the page's own setLanguage (registered as window.steelflowSetLanguage), so the page switches
   // in place without reloading or losing what was typed; a page without one only switches language and direction.
-  var LANGUAGES = [['en', 'English'], ['ar', 'العربية']];
+  var LANGUAGES = [['en', 'English'], ['ar', 'ط§ظ„ط¹ط±ط¨ظٹط©']];
   var globe = document.getElementById('language-toggle');
   if (!globe && actions) {
     globe = document.createElement('button');
@@ -135,7 +135,7 @@
   }
   function labelGlobe() {
     if (!globe) return;
-    var name = lang() === 'ar' ? 'اللغة' : 'Language';
+    var name = lang() === 'ar' ? 'ط§ظ„ظ„ط؛ط©' : 'Language';
     globe.setAttribute('aria-label', name);
     globe.title = name;
     if (langMenu) Array.prototype.forEach.call(langMenu.querySelectorAll('[data-lang]'), function (item) {
@@ -198,13 +198,13 @@
   })();
 
   // Numbers are always written with Latin digits 0-9, left to right, in both languages. A browser set to Arabic shows
-  // the digits of a type="number" field as ٠-٩ whatever the page language, so number fields become text fields with
-  // the numeric keyboard (inputmode), and digits typed as ٠-٩ / ۰-۹ are turned into 0-9 as they are typed.
-  var INDIC = /[٠-٩۰-۹٫٬]/;
+  // the digits of a type="number" field as ظ -ظ© whatever the page language, so number fields become text fields with
+  // the numeric keyboard (inputmode), and digits typed as ظ -ظ© / غ°-غ¹ are turned into 0-9 as they are typed.
+  var INDIC = /[ظ -ظ©غ°-غ¹ظ«ظ¬]/;
   function latinDigits(text) {
-    return text.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
-      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
-      .replace(/٫/g, '.').replace(/٬/g, '');
+    return text.replace(/[ظ -ظ©]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[غ°-غ¹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/ظ«/g, '.').replace(/ظ¬/g, '');
   }
   function numberField(input) {
     if (input.type !== 'number') return;
@@ -235,3 +235,4 @@
     try { if (at !== null) el.setSelectionRange(at, at); } catch (error) { /* not a text field */ }
   }, true);
 })();
+

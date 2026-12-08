@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SteelFlow</string>
+    <string name="title_activity_main">SteelFlow</string>
+    <string name="package_name">com.steelflow.app</string>
+    <string name="custom_url_scheme">com.steelflow.app</string>
+</resources>
