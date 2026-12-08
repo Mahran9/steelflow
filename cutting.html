@@ -1,11 +1,11 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="theme-color" content="#0f2230">
-  <title>SteelFlow</title>
+  <title>Metals Calculator</title>
   <script src="./lang-init.js"></script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
@@ -24,29 +24,29 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="SteelFlow">
+    <a class="brand" href="./index.html" aria-label="Metals Calculator">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong data-brand>SteelFlow</strong><small data-copy="tagline">ط§ظ„طھظ‚ط·ظٹط¹ ظˆط§ظ„ظ‡ط§ظ„ظƒ</small></span>
+      <span><strong data-brand>Metals Calculator</strong><small data-copy="tagline">التقطيع والهالك</small></span>
     </a>
     <div class="top-actions">
       <button class="text-button" id="language-toggle" type="button">EN</button>
-      <a class="back-link" href="./index.html" data-copy="back">ط±ط¬ظˆط¹ ظ„ظ„ط­ط§ط³ط¨ط©</a>
+      <a class="back-link" href="./index.html" data-copy="back">رجوع للحاسبة</a>
     </div>
   </header>
 
   <main class="price-main cut-main">
     <section class="price-hero">
-      <h1 data-copy="title">ط­ط§ط³ط¨ط© ط§ظ„طھظ‚ط·ظٹط¹ ظˆط§ظ„ظ‡ط§ظ„ظƒ</h1>
-      <p class="price-lead" data-copy="lead">ط£ط¯ط®ظ„ ط§ظ„ط£ط·ظˆط§ظ„ ط§ظ„ظ…ط·ظ„ظˆط¨ط© ظˆط·ظˆظ„ ط§ظ„ظ‚ط¶ظٹط¨ ط§ظ„ظ…طھط§ط­طŒ ظپظٹط­ط³ط¨ ظ„ظƒ ط¹ط¯ط¯ ط§ظ„ظ‚ط¶ط¨ط§ظ† ط§ظ„ظ…ط·ظ„ظˆط¨ ط´ط±ط§ط¤ظ‡ط§ ظˆظƒظٹظپ طھظڈظ‚ط·ط¹ ظˆظƒظ… ط§ظ„ظ‡ط§ظ„ظƒ.</p>
+      <h1 data-copy="title">حاسبة التقطيع والهالك</h1>
+      <p class="price-lead" data-copy="lead">أدخل الأطوال المطلوبة وطول القضيب المتاح، فيحسب لك عدد القضبان المطلوب شراؤها وكيف تُقطع وكم الهالك.</p>
     </section>
 
     <section class="price-panel">
       <div class="section-heading"><span class="step-number">01</span>
-        <div><h2 data-copy="sectionTitle">ظ…ط§ط°ط§ طھظ‚ط·ط¹طں</h2><p data-copy="sectionHint">ط§ط®طھط± ظ…ظ‚ط·ط¹ط§ظ‹ ظ…ظ† ط§ظ„ظƒطھط§ظ„ظˆط¬ ط£ظˆ ط³ظٹط® طھط³ظ„ظٹط­ ظ„طھط­ط³ط¨ ظˆط²ظ† ط§ظ„ظ…ط´طھط±ظٹط§طھ. ظٹظ…ظƒظ†ظƒ ط§ظ„طھظ‚ط·ظٹط¹ ط¯ظˆظ† ط§ط®طھظٹط§ط±.</p></div></div>
+        <div><h2 data-copy="sectionTitle">ماذا تقطع؟</h2><p data-copy="sectionHint">اختر مقطعاً من الكتالوج أو سيخ تسليح لتحسب وزن المشتريات. يمكنك التقطيع دون اختيار.</p></div></div>
       <div class="cut-grid">
-        <label><span data-copy="kind">ط§ظ„ظ†ظˆط¹</span>
-          <select id="kind"><option value="catalog" data-copy="kindCatalog">ظ…ظ‚ط·ط¹ ظ…ظ† ط§ظ„ظƒطھط§ظ„ظˆط¬</option><option value="rebar" data-copy="kindRebar">ط³ظٹط® ط¯ط§ط¦ط±ظٹ / طھط³ظ„ظٹط­</option><option value="none" data-copy="kindNone">ط¨ط¯ظˆظ† ظˆط²ظ†</option></select></label>
-        <label id="rebar-box" hidden><span data-copy="diameter">ط§ظ„ظ‚ط·ط± (ظ…ظ…)</span>
+        <label><span data-copy="kind">النوع</span>
+          <select id="kind"><option value="catalog" data-copy="kindCatalog">مقطع من الكتالوج</option><option value="rebar" data-copy="kindRebar">سيخ دائري / تسليح</option><option value="none" data-copy="kindNone">بدون وزن</option></select></label>
+        <label id="rebar-box" hidden><span data-copy="diameter">القطر (مم)</span>
           <select id="rebar-diameter"><option>6</option><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>22</option><option>25</option><option>28</option><option>32</option><option>36</option><option>40</option></select></label>
       </div>
       <div id="catalog-box">
@@ -58,35 +58,34 @@
 
     <section class="price-panel">
       <div class="section-heading"><span class="step-number">02</span>
-        <div><h2 data-copy="partsTitle">ط§ظ„ط£ط·ظˆط§ظ„ ط§ظ„ظ…ط·ظ„ظˆط¨ط©</h2><p data-copy="partsHint">ط£ط¯ط®ظ„ ظƒظ„ ط·ظˆظ„ ظˆط¹ط¯ط¯ ط§ظ„ظ‚ط·ط¹ ظ…ظ†ظ‡.</p></div></div>
+        <div><h2 data-copy="partsTitle">الأطوال المطلوبة</h2><p data-copy="partsHint">أدخل كل طول وعدد القطع منه.</p></div></div>
       <div class="cut-grid">
-        <label><span data-copy="stock">ط·ظˆظ„ ط§ظ„ظ‚ط¶ظٹط¨ ط§ظ„ظ…طھط§ط­ (ظ…)</span><input id="stock" type="number" min="0.1" step="any" value="12" inputmode="decimal"></label>
-        <label><span data-copy="kerf">ط³ظ…ط§ظƒط© ط§ظ„ظ‚طµ (ظ…ظ…)</span><input id="kerf" type="number" min="0" step="any" value="3" inputmode="decimal"></label>
-        <label><span data-copy="unit">ظˆط­ط¯ط© ط§ظ„ط£ط·ظˆط§ظ„</span>
+        <label><span data-copy="stock">طول القضيب المتاح (م)</span><input id="stock" type="number" min="0.1" step="any" value="12" inputmode="decimal"></label>
+        <label><span data-copy="kerf">سماكة القص (مم)</span><input id="kerf" type="number" min="0" step="any" value="3" inputmode="decimal"></label>
+        <label><span data-copy="unit">وحدة الأطوال</span>
           <select id="unit"><option value="1" data-unit="uMm">mm</option><option value="10" data-unit="uCm">cm</option><option value="1000" data-unit="uM">m</option></select></label>
       </div>
       <div class="cut-add">
-        <label><span data-copy="pieceLength">ط§ظ„ط·ظˆظ„</span><input id="p-length" type="number" min="0" step="any" inputmode="decimal"></label>
-        <label><span data-copy="pieceQty">ط§ظ„ط¹ط¯ط¯</span><input id="p-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
-        <button class="add-section" id="add-piece" type="button" data-copy="addPiece">ط£ط¶ظپ ط§ظ„ط·ظˆظ„</button>
+        <label><span data-copy="pieceLength">الطول</span><input id="p-length" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label><span data-copy="pieceQty">العدد</span><input id="p-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+        <button class="add-section" id="add-piece" type="button" data-copy="addPiece">أضف الطول</button>
       </div>
       <div id="piece-list" class="cut-pieces"></div>
-      <button class="compare-button" id="calculate" type="button" data-copy="calculate">ط§ط­ط³ط¨ ط§ظ„طھظ‚ط·ظٹط¹</button>
+      <button class="compare-button" id="calculate" type="button" data-copy="calculate">احسب التقطيع</button>
       <div id="status" class="price-status" role="status" aria-live="polite"></div>
     </section>
 
     <section id="result" class="price-results-section" hidden>
       <div class="section-heading"><span class="step-number">03</span>
-        <div><h2 data-copy="resultTitle">ط®ط·ط© ط§ظ„طھظ‚ط·ظٹط¹</h2><p id="result-hint"></p></div></div>
+        <div><h2 data-copy="resultTitle">خطة التقطيع</h2><p id="result-hint"></p></div></div>
       <div id="summary" class="cut-summary"></div>
       <div id="patterns" class="cut-patterns"></div>
       <div class="manual-actions">
-        <button class="save-result" id="add-to-project" type="button" data-copy="addToProject">ط£ط¶ظپ ط§ظ„ظ‚ط¶ط¨ط§ظ† ظ„ظ„ظ…ط´ط±ظˆط¹</button>
-        <button class="text-button manual-button" id="copy-plan" type="button" data-copy="copyPlan">ظ†ط³ط® ط§ظ„ط®ط·ط©</button>
+        <button class="save-result" id="add-to-project" type="button" data-copy="addToProject">أضف القضبان للمشروع</button>
+        <button class="text-button manual-button" id="copy-plan" type="button" data-copy="copyPlan">نسخ الخطة</button>
       </div>
     </section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
-

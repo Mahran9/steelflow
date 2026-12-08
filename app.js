@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
 
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
@@ -8,60 +8,60 @@
   var preferenceKey = 'steelflow-weight-preferences-v1';
   var copy = {
     ar: {
-      brandTag: 'أوزان الحديد والستانلس والألمنيوم وغيرها', ready: 'جاهز للحساب', install: 'تثبيت التطبيق',
-      languageLabel: 'تبديل اللغة',
-      eyebrow: 'مرجع هندسي لأوزان المعادن', headline: 'أوزان المعادن<br>بدقة هندسية.',
-      introText: 'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.',
-      unitsLabel: 'نظام الوحدات', metric: 'متري · مم / م / كجم', imperial: 'إمبريالي · بوصة / قدم / رطل',
-      categoriesTitle: 'ما المعدن الذي تحسبه؟', categoriesHint: 'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.',
-      catalogTitle: 'اختر المقطع', calculatorTitle: 'أدخل بيانات القطعة',
-      searchPlaceholder: 'ابحث باسم المقطع، مثل HEA 200', noResults: 'لا توجد مقاطع مطابقة.',
-      sectionCount: 'مقطع', choose: 'اختيار', addCustom: 'حساب حسب الأبعاد',
-      beams: 'الجسور ومقاطع I / H', beamsHint: 'IPE / HEA / HEB الأوروبية، وUB / UC البريطانية، وW الأمريكية، وHW / HM / HN الصينية، وJIS اليابانية',
-      channels: 'القنوات والمقاطع U', channelsHint: 'UPN وقنوات C وZ للبرلنات وقنوات U، أو احسب بالأبعاد',
-      hollow: 'القطاعات المجوفة والأنابيب', hollowHint: 'مربع ومستطيل ودائري، أنابيب SCH وGI، وستانلس وألمنيوم',
-      plates: 'الصفائح والبليت', platesHint: 'ألواح وشرائح من الحديد والستانلس والألمنيوم، أو احسب بالأبعاد',
-      stainless: 'ستانلس ستيل', stainlessHint: 'درجتا 304 و316: ألواح وشرائح وأسياخ ومواسير ومجوف وزوايا وقنوات',
-      aluminium: 'ألمنيوم', aluminiumHint: 'ألواح وشرائح وأسياخ ومواسير ومجوف وزوايا وقنوات من الألمنيوم',
-      othermetals: 'معادن أخرى', othermetalsHint: 'مجلفن وحديد زهر ونحاس وبراص وبرونز: ألواح وأسياخ وشرائح وأنابيب',
-      bars: 'القضبان الدائرية وحديد التسليح', barsHint: 'حديد تسليح، ومربع وسداسي، وأسياخ ستانلس وألمنيوم، أو أي قطر',
-      angles: 'زوايا L وT', anglesHint: 'زوايا فولاذ وألمنيوم، وقطاعات T من IPE وHEA وHEB، أو احسب بالأبعاد',
-      unitWeight: 'وزن المتر الطولي', unitWeightImperial: 'وزن القدم الطولي', plateWeight: 'وزن اللوح الواحد',
-      totalWeight: 'الوزن الكلي لهذه القطع', saveResult: 'أضف النتيجة للسجل',
-      resultsTitle: 'نتائجك', resultsHint: 'احتفظ بعدة حسابات واجمع أوزانها عند الحاجة.',
-      clearResults: 'مسح السجل', shareResults: 'نسخ / مشاركة', copied: 'تم نسخ السجل.', copyError: 'تعذر النسخ أو المشاركة.', combinedWeight: 'مجموع الأوزان', pricePerKg: 'سعر الكيلو', priceCurrency: 'العملة', unitCost: 'تكلفة المتر الواحد', pieceCost: 'تكلفة القطعة الواحدة', totalCost: 'التكلفة الإجمالية', combinedCost: 'مجموع التكلفة', fromMyPrices: 'من أسعاري المحفوظة: {s}', backupExport: 'نسخة احتياطية', backupImport: 'استعادة', backupDone: 'تم تنزيل النسخة الاحتياطية.', backupBad: 'الملف ليس نسخة احتياطية صالحة.', backupConfirm: 'سيتم استبدال مشاريعك وأسعارك الحالية بمحتوى الملف. متابعة؟', statusTable: 'جدول مصنّع', statusTheory: 'محسوب نظريًا', statusReview: 'قيد المراجعة', dStatus: 'حالة البيانات', reportIssue: 'أبلغ عن خطأ في هذا الصنف', perSheet: 'كجم / لوح', dSheetArea: 'مساحة اللوح', dKgM2: 'الوزن لكل م²', dSheetFaces: 'مساحة الوجهين لكل لوح', allFamilies: 'الكل', fav: 'المفضلة', recent: 'الأخيرة', favAdd: 'إضافة للمفضلة', favRemove: 'إزالة من المفضلة', detailsTitle: 'خصائص المقطع', dArea: 'مساحة المقطع', dBar6: 'وزن قضيب 6 م', dBar12: 'وزن قضيب 12 م', dPerTonne: 'الأمتار في الطن', dSurface: 'مساحة السطح الخارجي', dSurfaceTonne: 'مساحة السطح لكل طن', dSurfaceTotal: 'مساحة سطح القطع المحسوبة', dDims: 'الأبعاد h × b × tw × tf', dRadius: 'نصف قطر الجذر', dIx: 'عزم القصور Ix', dIy: 'عزم القصور Iy', dWx: 'معامل المقطع Wx', dWy: 'معامل المقطع Wy', dRx: 'نصف قطر التدوير ix', dRy: 'نصف قطر التدوير iy', dSource: 'المصدر', basisTable: 'جدول المصنّع الاسمي', basisTheory: 'نظري من الأبعاد', basisApprox: 'تقريبي (بدون أنصاف أقطار الجذر)', basisOuter: 'الوجه الخارجي فقط', toleranceNote: 'الوزن الفعلي من المصنع قد يختلف عن النظري بنحو ±5٪ بحسب التفاوتات المسموحة.', toolsLink: 'حوّل وزنًا إلى طول أو عدد قضبان', edit: 'تعديل', updateResult: 'تحديث البند', cancelEdit: 'إلغاء التعديل', resultUpdated: 'تم تحديث البند.', shareImage: 'صورة', imageError: 'تعذر إنشاء الصورة.', cm2: 'سم²', cm3: 'سم³', cm4: 'سم⁴', cm: 'سم', m2: 'م²', m2m: 'م²/م', m2t: 'م²/طن', material: 'المادة', matSteel: 'حديد', matStainless: 'ستانلس ستيل 304', matAluminum: 'ألمنيوم', matCopper: 'نحاس', matBrass: 'براص (نحاس أصفر)', matBronze: 'برونز', matStainless316: 'ستانلس ستيل 316', matGalvanized: 'حديد مجلفن', matCastIron: 'حديد زهر (رمادي)', matDuctile: 'حديد زهر مطيل', matZinc: 'زنك', matLead: 'رصاص', matTitanium: 'تيتانيوم', matNickel: 'نيكل', matTin: 'قصدير', matMagnesium: 'مغنيسيوم', density: 'الكثافة', project: 'المشروع', projectNew: 'جديد', projectRename: 'إعادة تسمية', projectDuplicate: 'تكرار', projectDelete: 'حذف', makeQuote: 'عرض السعر', projectNamePrompt: 'اسم المشروع:', projectDeleteConfirm: 'حذف هذا المشروع وكل بنوده؟', copySuffix: ' (نسخة)', cuttingLink: 'حاسبة التقطيع والهالك',
-      qty: 'العدد', length: 'الطول', width: 'العرض', height: 'الارتفاع',
-      thickness: 'السماكة', diameter: 'القطر الخارجي', legA: 'ضلع الزاوية الأول',
-      legB: 'ضلع الزاوية الثاني', webThickness: 'سماكة الجسد', flangeThickness: 'سماكة الجناح',
-      selectFirst: 'اختر مقطعًا أو شكلًا لبدء الحساب.',
-      dimensionError: 'تحقق من الأبعاد؛ يجب أن تكون أرقامًا موجبة وبسماكات منطقية.',
-      entryError: 'أدخل طولًا وعددًا صحيحين أكبر من صفر.',
-      profileDescription: 'كتلة اسمية من جدول المقطع. أدخل طول القطعة وعددها.',
-      customDescription: 'أدخل الأبعاد الفعلية للحصول على وزن هندسي تقريبي.',
-      source: 'المصدر', theoretical: 'وزن نظري حسب الأبعاد · كثافة 7,850 كجم/م³',
-      remove: 'حذف النتيجة', resultAdded: 'أضيفت النتيجة إلى سجلك.',
-      emptyResults: 'ستظهر حساباتك هنا بعد إضافتها للسجل.',
-      enSource: 'مقاطع أوروبية · EN 10365', aiscSource: 'مقاطع W مختارة · AISC v16.0',
-      chinaSource: 'مقاطع صينية HW / HM / HN · GB/T 11263',
-      privacyLink: 'سياسة الخصوصية', supportLink: 'تواصل معنا',
-      densityNote: 'كجم/م³ · كثافة الصلب النظرية',
-      disclaimer: 'الأوزان القياسية اسمية وقد تختلف حسب المصنع. الأشكال المحسوبة من الأبعاد تقديرية ولا تشمل تفاوتات التصنيع. المقاطع المجوفة تحتسب أنصاف أقطار الزوايا القياسية (EN 10219) أما الزوايا والقنوات فلا تشملها، وهي للاسترشاد وليست للتصميم الإنشائي.',
-      footerLabel: '· حاسبة أوزان المعادن', aiscLink: 'مصدر مقاطع AISC W',
-      comparePrices: 'مقارنة أسعار الموردين',
-      installHelp: 'للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق». على iPhone/iPad اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».',
-      saveError: 'تعذر حفظ البيانات على هذا الجهاز.', clearConfirm: 'هل تريد مسح سجل النتائج؟',
-      allSearch: 'ابحث في هذه الفئة', standard: 'قياسي', familyBeam: 'جسور',
-      customPlate: 'صفيحة', customTube: 'تيوب مربع / مستطيل', customPipe: 'أنبوب دائري',
-      customBar: 'قضيب دائري', customAngle: 'زاوية L', customChannel: 'قناة U',
-      kgm: 'كجم/م', lbft: 'رطل/قدم', kg: 'كجم', tonne: 'طن', lb: 'رطل', meter: 'م', foot: 'قدم',
-      mm: 'مم', inch: 'بوصة'
+      brandTag: 'ط£ظˆط²ط§ظ† ط§ظ„ط­ط¯ظٹط¯ ظˆط§ظ„ط³طھط§ظ†ظ„ط³ ظˆط§ظ„ط£ظ„ظ…ظ†ظٹظˆظ… ظˆط؛ظٹط±ظ‡ط§', ready: 'ط¬ط§ظ‡ط² ظ„ظ„ط­ط³ط§ط¨', install: 'طھط«ط¨ظٹطھ ط§ظ„طھط·ط¨ظٹظ‚',
+      languageLabel: 'طھط¨ط¯ظٹظ„ ط§ظ„ظ„ط؛ط©',
+      eyebrow: 'ظ…ط±ط¬ط¹ ظ‡ظ†ط¯ط³ظٹ ظ„ط£ظˆط²ط§ظ† ط§ظ„ظ…ط¹ط§ط¯ظ†', headline: 'ط£ظˆط²ط§ظ† ط§ظ„ظ…ط¹ط§ط¯ظ†<br>ط¨ط¯ظ‚ط© ظ‡ظ†ط¯ط³ظٹط©.',
+      introText: 'ط­ط¯ظٹط¯ ظˆط³طھط§ظ†ظ„ط³ ظˆط£ظ„ظ…ظ†ظٹظˆظ… ظˆظ†ط­ط§ط³ ظˆط؛ظٹط±ظ‡ط§: ط§ط®طھط± ط§ظ„ظ…ط¹ط¯ظ† ظˆط§ظ„ظ…ظ‚ط·ط¹طŒ ط£ط¯ط®ظ„ ط§ظ„ط·ظˆظ„ ظˆط§ظ„ط¹ط¯ط¯طŒ ظˆط§ط­طµظ„ ط¹ظ„ظ‰ ط§ظ„ظˆط²ظ† ظˆط§ظ„طھظƒظ„ظپط© ظپظˆط±ظ‹ط§ ظ…ظ† ط¬ط¯ط§ظˆظ„ ظ…ط±ط¬ط¹ظٹط©.',
+      unitsLabel: 'ظ†ط¸ط§ظ… ط§ظ„ظˆط­ط¯ط§طھ', metric: 'ظ…طھط±ظٹ آ· ظ…ظ… / ظ… / ظƒط¬ظ…', imperial: 'ط¥ظ…ط¨ط±ظٹط§ظ„ظٹ آ· ط¨ظˆطµط© / ظ‚ط¯ظ… / ط±ط·ظ„',
+      categoriesTitle: 'ظ…ط§ ط§ظ„ظ…ط¹ط¯ظ† ط§ظ„ط°ظٹ طھط­ط³ط¨ظ‡طں', categoriesHint: 'ط§ط®طھط± ط§ظ„ظپط¦ط© ظ„ظ„ظˆطµظˆظ„ ط¥ظ„ظ‰ ط§ظ„ظ…ظ‚ط·ط¹ ظˆط§ظ„ظ…ظ‚ط§ط³ ط§ظ„ظ…ظ†ط§ط³ط¨ظٹظ†.',
+      catalogTitle: 'ط§ط®طھط± ط§ظ„ظ…ظ‚ط·ط¹', calculatorTitle: 'ط£ط¯ط®ظ„ ط¨ظٹط§ظ†ط§طھ ط§ظ„ظ‚ط·ط¹ط©',
+      searchPlaceholder: 'ط§ط¨ط­ط« ط¨ط§ط³ظ… ط§ظ„ظ…ظ‚ط·ط¹طŒ ظ…ط«ظ„ HEA 200', noResults: 'ظ„ط§ طھظˆط¬ط¯ ظ…ظ‚ط§ط·ط¹ ظ…ط·ط§ط¨ظ‚ط©.',
+      sectionCount: 'ظ…ظ‚ط·ط¹', choose: 'ط§ط®طھظٹط§ط±', addCustom: 'ط­ط³ط§ط¨ ط­ط³ط¨ ط§ظ„ط£ط¨ط¹ط§ط¯',
+      beams: 'ط§ظ„ط¬ط³ظˆط± ظˆظ…ظ‚ط§ط·ط¹ I / H', beamsHint: 'IPE / HEA / HEB ط§ظ„ط£ظˆط±ظˆط¨ظٹط©طŒ ظˆUB / UC ط§ظ„ط¨ط±ظٹط·ط§ظ†ظٹط©طŒ ظˆW ط§ظ„ط£ظ…ط±ظٹظƒظٹط©طŒ ظˆHW / HM / HN ط§ظ„طµظٹظ†ظٹط©طŒ ظˆJIS ط§ظ„ظٹط§ط¨ط§ظ†ظٹط©',
+      channels: 'ط§ظ„ظ‚ظ†ظˆط§طھ ظˆط§ظ„ظ…ظ‚ط§ط·ط¹ U', channelsHint: 'UPN ظˆظ‚ظ†ظˆط§طھ C ظˆZ ظ„ظ„ط¨ط±ظ„ظ†ط§طھ ظˆظ‚ظ†ظˆط§طھ UطŒ ط£ظˆ ط§ط­ط³ط¨ ط¨ط§ظ„ط£ط¨ط¹ط§ط¯',
+      hollow: 'ط§ظ„ظ‚ط·ط§ط¹ط§طھ ط§ظ„ظ…ط¬ظˆظپط© ظˆط§ظ„ط£ظ†ط§ط¨ظٹط¨', hollowHint: 'ظ…ط±ط¨ط¹ ظˆظ…ط³طھط·ظٹظ„ ظˆط¯ط§ط¦ط±ظٹطŒ ط£ظ†ط§ط¨ظٹط¨ SCH ظˆGIطŒ ظˆط³طھط§ظ†ظ„ط³ ظˆط£ظ„ظ…ظ†ظٹظˆظ…',
+      plates: 'ط§ظ„طµظپط§ط¦ط­ ظˆط§ظ„ط¨ظ„ظٹطھ', platesHint: 'ط£ظ„ظˆط§ط­ ظˆط´ط±ط§ط¦ط­ ظ…ظ† ط§ظ„ط­ط¯ظٹط¯ ظˆط§ظ„ط³طھط§ظ†ظ„ط³ ظˆط§ظ„ط£ظ„ظ…ظ†ظٹظˆظ…طŒ ط£ظˆ ط§ط­ط³ط¨ ط¨ط§ظ„ط£ط¨ط¹ط§ط¯',
+      stainless: 'ط³طھط§ظ†ظ„ط³ ط³طھظٹظ„', stainlessHint: 'ط¯ط±ط¬طھط§ 304 ظˆ316: ط£ظ„ظˆط§ط­ ظˆط´ط±ط§ط¦ط­ ظˆط£ط³ظٹط§ط® ظˆظ…ظˆط§ط³ظٹط± ظˆظ…ط¬ظˆظپ ظˆط²ظˆط§ظٹط§ ظˆظ‚ظ†ظˆط§طھ',
+      aluminium: 'ط£ظ„ظ…ظ†ظٹظˆظ…', aluminiumHint: 'ط£ظ„ظˆط§ط­ ظˆط´ط±ط§ط¦ط­ ظˆط£ط³ظٹط§ط® ظˆظ…ظˆط§ط³ظٹط± ظˆظ…ط¬ظˆظپ ظˆط²ظˆط§ظٹط§ ظˆظ‚ظ†ظˆط§طھ ظ…ظ† ط§ظ„ط£ظ„ظ…ظ†ظٹظˆظ…',
+      othermetals: 'ظ…ط¹ط§ط¯ظ† ط£ط®ط±ظ‰', othermetalsHint: 'ظ…ط¬ظ„ظپظ† ظˆط­ط¯ظٹط¯ ط²ظ‡ط± ظˆظ†ط­ط§ط³ ظˆط¨ط±ط§طµ ظˆط¨ط±ظˆظ†ط²: ط£ظ„ظˆط§ط­ ظˆط£ط³ظٹط§ط® ظˆط´ط±ط§ط¦ط­ ظˆط£ظ†ط§ط¨ظٹط¨',
+      bars: 'ط§ظ„ظ‚ط¶ط¨ط§ظ† ط§ظ„ط¯ط§ط¦ط±ظٹط© ظˆط­ط¯ظٹط¯ ط§ظ„طھط³ظ„ظٹط­', barsHint: 'ط­ط¯ظٹط¯ طھط³ظ„ظٹط­طŒ ظˆظ…ط±ط¨ط¹ ظˆط³ط¯ط§ط³ظٹطŒ ظˆط£ط³ظٹط§ط® ط³طھط§ظ†ظ„ط³ ظˆط£ظ„ظ…ظ†ظٹظˆظ…طŒ ط£ظˆ ط£ظٹ ظ‚ط·ط±',
+      angles: 'ط²ظˆط§ظٹط§ L ظˆT', anglesHint: 'ط²ظˆط§ظٹط§ ظپظˆظ„ط§ط° ظˆط£ظ„ظ…ظ†ظٹظˆظ…طŒ ظˆظ‚ط·ط§ط¹ط§طھ T ظ…ظ† IPE ظˆHEA ظˆHEBطŒ ط£ظˆ ط§ط­ط³ط¨ ط¨ط§ظ„ط£ط¨ط¹ط§ط¯',
+      unitWeight: 'ظˆط²ظ† ط§ظ„ظ…طھط± ط§ظ„ط·ظˆظ„ظٹ', unitWeightImperial: 'ظˆط²ظ† ط§ظ„ظ‚ط¯ظ… ط§ظ„ط·ظˆظ„ظٹ', plateWeight: 'ظˆط²ظ† ط§ظ„ظ„ظˆط­ ط§ظ„ظˆط§ط­ط¯',
+      totalWeight: 'ط§ظ„ظˆط²ظ† ط§ظ„ظƒظ„ظٹ ظ„ظ‡ط°ظ‡ ط§ظ„ظ‚ط·ط¹', saveResult: 'ط£ط¶ظپ ط§ظ„ظ†طھظٹط¬ط© ظ„ظ„ط³ط¬ظ„',
+      resultsTitle: 'ظ†طھط§ط¦ط¬ظƒ', resultsHint: 'ط§ط­طھظپط¸ ط¨ط¹ط¯ط© ط­ط³ط§ط¨ط§طھ ظˆط§ط¬ظ…ط¹ ط£ظˆط²ط§ظ†ظ‡ط§ ط¹ظ†ط¯ ط§ظ„ط­ط§ط¬ط©.',
+      clearResults: 'ظ…ط³ط­ ط§ظ„ط³ط¬ظ„', shareResults: 'ظ†ط³ط® / ظ…ط´ط§ط±ظƒط©', copied: 'طھظ… ظ†ط³ط® ط§ظ„ط³ط¬ظ„.', copyError: 'طھط¹ط°ط± ط§ظ„ظ†ط³ط® ط£ظˆ ط§ظ„ظ…ط´ط§ط±ظƒط©.', combinedWeight: 'ظ…ط¬ظ…ظˆط¹ ط§ظ„ط£ظˆط²ط§ظ†', pricePerKg: 'ط³ط¹ط± ط§ظ„ظƒظٹظ„ظˆ', priceCurrency: 'ط§ظ„ط¹ظ…ظ„ط©', unitCost: 'طھظƒظ„ظپط© ط§ظ„ظ…طھط± ط§ظ„ظˆط§ط­ط¯', pieceCost: 'طھظƒظ„ظپط© ط§ظ„ظ‚ط·ط¹ط© ط§ظ„ظˆط§ط­ط¯ط©', totalCost: 'ط§ظ„طھظƒظ„ظپط© ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹط©', combinedCost: 'ظ…ط¬ظ…ظˆط¹ ط§ظ„طھظƒظ„ظپط©', fromMyPrices: 'ظ…ظ† ط£ط³ط¹ط§ط±ظٹ ط§ظ„ظ…ط­ظپظˆط¸ط©: {s}', backupExport: 'ظ†ط³ط®ط© ط§ط­طھظٹط§ط·ظٹط©', backupImport: 'ط§ط³طھط¹ط§ط¯ط©', backupDone: 'طھظ… طھظ†ط²ظٹظ„ ط§ظ„ظ†ط³ط®ط© ط§ظ„ط§ط­طھظٹط§ط·ظٹط©.', backupBad: 'ط§ظ„ظ…ظ„ظپ ظ„ظٹط³ ظ†ط³ط®ط© ط§ط­طھظٹط§ط·ظٹط© طµط§ظ„ط­ط©.', backupConfirm: 'ط³ظٹطھظ… ط§ط³طھط¨ط¯ط§ظ„ ظ…ط´ط§ط±ظٹط¹ظƒ ظˆط£ط³ط¹ط§ط±ظƒ ط§ظ„ط­ط§ظ„ظٹط© ط¨ظ…ط­طھظˆظ‰ ط§ظ„ظ…ظ„ظپ. ظ…طھط§ط¨ط¹ط©طں', statusTable: 'ط¬ط¯ظˆظ„ ظ…طµظ†ظ‘ط¹', statusTheory: 'ظ…ط­ط³ظˆط¨ ظ†ط¸ط±ظٹظ‹ط§', statusReview: 'ظ‚ظٹط¯ ط§ظ„ظ…ط±ط§ط¬ط¹ط©', dStatus: 'ط­ط§ظ„ط© ط§ظ„ط¨ظٹط§ظ†ط§طھ', reportIssue: 'ط£ط¨ظ„ط؛ ط¹ظ† ط®ط·ط£ ظپظٹ ظ‡ط°ط§ ط§ظ„طµظ†ظپ', perSheet: 'ظƒط¬ظ… / ظ„ظˆط­', dSheetArea: 'ظ…ط³ط§ط­ط© ط§ظ„ظ„ظˆط­', dKgM2: 'ط§ظ„ظˆط²ظ† ظ„ظƒظ„ ظ…آ²', dSheetFaces: 'ظ…ط³ط§ط­ط© ط§ظ„ظˆط¬ظ‡ظٹظ† ظ„ظƒظ„ ظ„ظˆط­', allFamilies: 'ط§ظ„ظƒظ„', fav: 'ط§ظ„ظ…ظپط¶ظ„ط©', recent: 'ط§ظ„ط£ط®ظٹط±ط©', favAdd: 'ط¥ط¶ط§ظپط© ظ„ظ„ظ…ظپط¶ظ„ط©', favRemove: 'ط¥ط²ط§ظ„ط© ظ…ظ† ط§ظ„ظ…ظپط¶ظ„ط©', detailsTitle: 'ط®طµط§ط¦طµ ط§ظ„ظ…ظ‚ط·ط¹', dArea: 'ظ…ط³ط§ط­ط© ط§ظ„ظ…ظ‚ط·ط¹', dBar6: 'ظˆط²ظ† ظ‚ط¶ظٹط¨ 6 ظ…', dBar12: 'ظˆط²ظ† ظ‚ط¶ظٹط¨ 12 ظ…', dPerTonne: 'ط§ظ„ط£ظ…طھط§ط± ظپظٹ ط§ظ„ط·ظ†', dSurface: 'ظ…ط³ط§ط­ط© ط§ظ„ط³ط·ط­ ط§ظ„ط®ط§ط±ط¬ظٹ', dSurfaceTonne: 'ظ…ط³ط§ط­ط© ط§ظ„ط³ط·ط­ ظ„ظƒظ„ ط·ظ†', dSurfaceTotal: 'ظ…ط³ط§ط­ط© ط³ط·ط­ ط§ظ„ظ‚ط·ط¹ ط§ظ„ظ…ط­ط³ظˆط¨ط©', dDims: 'ط§ظ„ط£ط¨ط¹ط§ط¯ h أ— b أ— tw أ— tf', dRadius: 'ظ†طµظپ ظ‚ط·ط± ط§ظ„ط¬ط°ط±', dIx: 'ط¹ط²ظ… ط§ظ„ظ‚طµظˆط± Ix', dIy: 'ط¹ط²ظ… ط§ظ„ظ‚طµظˆط± Iy', dWx: 'ظ…ط¹ط§ظ…ظ„ ط§ظ„ظ…ظ‚ط·ط¹ Wx', dWy: 'ظ…ط¹ط§ظ…ظ„ ط§ظ„ظ…ظ‚ط·ط¹ Wy', dRx: 'ظ†طµظپ ظ‚ط·ط± ط§ظ„طھط¯ظˆظٹط± ix', dRy: 'ظ†طµظپ ظ‚ط·ط± ط§ظ„طھط¯ظˆظٹط± iy', dSource: 'ط§ظ„ظ…طµط¯ط±', basisTable: 'ط¬ط¯ظˆظ„ ط§ظ„ظ…طµظ†ظ‘ط¹ ط§ظ„ط§ط³ظ…ظٹ', basisTheory: 'ظ†ط¸ط±ظٹ ظ…ظ† ط§ظ„ط£ط¨ط¹ط§ط¯', basisApprox: 'طھظ‚ط±ظٹط¨ظٹ (ط¨ط¯ظˆظ† ط£ظ†طµط§ظپ ط£ظ‚ط·ط§ط± ط§ظ„ط¬ط°ط±)', basisOuter: 'ط§ظ„ظˆط¬ظ‡ ط§ظ„ط®ط§ط±ط¬ظٹ ظپظ‚ط·', toleranceNote: 'ط§ظ„ظˆط²ظ† ط§ظ„ظپط¹ظ„ظٹ ظ…ظ† ط§ظ„ظ…طµظ†ط¹ ظ‚ط¯ ظٹط®طھظ„ظپ ط¹ظ† ط§ظ„ظ†ط¸ط±ظٹ ط¨ظ†ط­ظˆ آ±5ظھ ط¨ط­ط³ط¨ ط§ظ„طھظپط§ظˆطھط§طھ ط§ظ„ظ…ط³ظ…ظˆط­ط©.', toolsLink: 'ط­ظˆظ‘ظ„ ظˆط²ظ†ظ‹ط§ ط¥ظ„ظ‰ ط·ظˆظ„ ط£ظˆ ط¹ط¯ط¯ ظ‚ط¶ط¨ط§ظ†', edit: 'طھط¹ط¯ظٹظ„', updateResult: 'طھط­ط¯ظٹط« ط§ظ„ط¨ظ†ط¯', cancelEdit: 'ط¥ظ„ط؛ط§ط، ط§ظ„طھط¹ط¯ظٹظ„', resultUpdated: 'طھظ… طھط­ط¯ظٹط« ط§ظ„ط¨ظ†ط¯.', shareImage: 'طµظˆط±ط©', imageError: 'طھط¹ط°ط± ط¥ظ†ط´ط§ط، ط§ظ„طµظˆط±ط©.', cm2: 'ط³ظ…آ²', cm3: 'ط³ظ…آ³', cm4: 'ط³ظ…âپ´', cm: 'ط³ظ…', m2: 'ظ…آ²', m2m: 'ظ…آ²/ظ…', m2t: 'ظ…آ²/ط·ظ†', material: 'ط§ظ„ظ…ط§ط¯ط©', matSteel: 'ط­ط¯ظٹط¯', matStainless: 'ط³طھط§ظ†ظ„ط³ ط³طھظٹظ„ 304', matAluminum: 'ط£ظ„ظ…ظ†ظٹظˆظ…', matCopper: 'ظ†ط­ط§ط³', matBrass: 'ط¨ط±ط§طµ (ظ†ط­ط§ط³ ط£طµظپط±)', matBronze: 'ط¨ط±ظˆظ†ط²', matStainless316: 'ط³طھط§ظ†ظ„ط³ ط³طھظٹظ„ 316', matGalvanized: 'ط­ط¯ظٹط¯ ظ…ط¬ظ„ظپظ†', matCastIron: 'ط­ط¯ظٹط¯ ط²ظ‡ط± (ط±ظ…ط§ط¯ظٹ)', matDuctile: 'ط­ط¯ظٹط¯ ط²ظ‡ط± ظ…ط·ظٹظ„', matZinc: 'ط²ظ†ظƒ', matLead: 'ط±طµط§طµ', matTitanium: 'طھظٹطھط§ظ†ظٹظˆظ…', matNickel: 'ظ†ظٹظƒظ„', matTin: 'ظ‚طµط¯ظٹط±', matMagnesium: 'ظ…ط؛ظ†ظٹط³ظٹظˆظ…', density: 'ط§ظ„ظƒط«ط§ظپط©', project: 'ط§ظ„ظ…ط´ط±ظˆط¹', projectNew: 'ط¬ط¯ظٹط¯', projectRename: 'ط¥ط¹ط§ط¯ط© طھط³ظ…ظٹط©', projectDuplicate: 'طھظƒط±ط§ط±', projectDelete: 'ط­ط°ظپ', makeQuote: 'ط¹ط±ط¶ ط§ظ„ط³ط¹ط±', projectNamePrompt: 'ط§ط³ظ… ط§ظ„ظ…ط´ط±ظˆط¹:', projectDeleteConfirm: 'ط­ط°ظپ ظ‡ط°ط§ ط§ظ„ظ…ط´ط±ظˆط¹ ظˆظƒظ„ ط¨ظ†ظˆط¯ظ‡طں', copySuffix: ' (ظ†ط³ط®ط©)', cuttingLink: 'ط­ط§ط³ط¨ط© ط§ظ„طھظ‚ط·ظٹط¹ ظˆط§ظ„ظ‡ط§ظ„ظƒ',
+      qty: 'ط§ظ„ط¹ط¯ط¯', length: 'ط§ظ„ط·ظˆظ„', width: 'ط§ظ„ط¹ط±ط¶', height: 'ط§ظ„ط§ط±طھظپط§ط¹',
+      thickness: 'ط§ظ„ط³ظ…ط§ظƒط©', diameter: 'ط§ظ„ظ‚ط·ط± ط§ظ„ط®ط§ط±ط¬ظٹ', legA: 'ط¶ظ„ط¹ ط§ظ„ط²ط§ظˆظٹط© ط§ظ„ط£ظˆظ„',
+      legB: 'ط¶ظ„ط¹ ط§ظ„ط²ط§ظˆظٹط© ط§ظ„ط«ط§ظ†ظٹ', webThickness: 'ط³ظ…ط§ظƒط© ط§ظ„ط¬ط³ط¯', flangeThickness: 'ط³ظ…ط§ظƒط© ط§ظ„ط¬ظ†ط§ط­',
+      selectFirst: 'ط§ط®طھط± ظ…ظ‚ط·ط¹ظ‹ط§ ط£ظˆ ط´ظƒظ„ظ‹ط§ ظ„ط¨ط¯ط، ط§ظ„ط­ط³ط§ط¨.',
+      dimensionError: 'طھط­ظ‚ظ‚ ظ…ظ† ط§ظ„ط£ط¨ط¹ط§ط¯ط› ظٹط¬ط¨ ط£ظ† طھظƒظˆظ† ط£ط±ظ‚ط§ظ…ظ‹ط§ ظ…ظˆط¬ط¨ط© ظˆط¨ط³ظ…ط§ظƒط§طھ ظ…ظ†ط·ظ‚ظٹط©.',
+      entryError: 'ط£ط¯ط®ظ„ ط·ظˆظ„ظ‹ط§ ظˆط¹ط¯ط¯ظ‹ط§ طµط­ظٹط­ظٹظ† ط£ظƒط¨ط± ظ…ظ† طµظپط±.',
+      profileDescription: 'ظƒطھظ„ط© ط§ط³ظ…ظٹط© ظ…ظ† ط¬ط¯ظˆظ„ ط§ظ„ظ…ظ‚ط·ط¹. ط£ط¯ط®ظ„ ط·ظˆظ„ ط§ظ„ظ‚ط·ط¹ط© ظˆط¹ط¯ط¯ظ‡ط§.',
+      customDescription: 'ط£ط¯ط®ظ„ ط§ظ„ط£ط¨ط¹ط§ط¯ ط§ظ„ظپط¹ظ„ظٹط© ظ„ظ„ط­طµظˆظ„ ط¹ظ„ظ‰ ظˆط²ظ† ظ‡ظ†ط¯ط³ظٹ طھظ‚ط±ظٹط¨ظٹ.',
+      source: 'ط§ظ„ظ…طµط¯ط±', theoretical: 'ظˆط²ظ† ظ†ط¸ط±ظٹ ط­ط³ط¨ ط§ظ„ط£ط¨ط¹ط§ط¯ آ· ظƒط«ط§ظپط© 7,850 ظƒط¬ظ…/ظ…آ³',
+      remove: 'ط­ط°ظپ ط§ظ„ظ†طھظٹط¬ط©', resultAdded: 'ط£ط¶ظٹظپطھ ط§ظ„ظ†طھظٹط¬ط© ط¥ظ„ظ‰ ط³ط¬ظ„ظƒ.',
+      emptyResults: 'ط³طھط¸ظ‡ط± ط­ط³ط§ط¨ط§طھظƒ ظ‡ظ†ط§ ط¨ط¹ط¯ ط¥ط¶ط§ظپطھظ‡ط§ ظ„ظ„ط³ط¬ظ„.',
+      enSource: 'ظ…ظ‚ط§ط·ط¹ ط£ظˆط±ظˆط¨ظٹط© آ· EN 10365', aiscSource: 'ظ…ظ‚ط§ط·ط¹ W ظ…ط®طھط§ط±ط© آ· AISC v16.0',
+      chinaSource: 'ظ…ظ‚ط§ط·ط¹ طµظٹظ†ظٹط© HW / HM / HN آ· GB/T 11263',
+      privacyLink: 'ط³ظٹط§ط³ط© ط§ظ„ط®طµظˆطµظٹط©', supportLink: 'طھظˆط§طµظ„ ظ…ط¹ظ†ط§',
+      densityNote: 'ظƒط¬ظ…/ظ…آ³ آ· ظƒط«ط§ظپط© ط§ظ„طµظ„ط¨ ط§ظ„ظ†ط¸ط±ظٹط©',
+      disclaimer: 'ط§ظ„ط£ظˆط²ط§ظ† ط§ظ„ظ‚ظٹط§ط³ظٹط© ط§ط³ظ…ظٹط© ظˆظ‚ط¯ طھط®طھظ„ظپ ط­ط³ط¨ ط§ظ„ظ…طµظ†ط¹. ط§ظ„ط£ط´ظƒط§ظ„ ط§ظ„ظ…ط­ط³ظˆط¨ط© ظ…ظ† ط§ظ„ط£ط¨ط¹ط§ط¯ طھظ‚ط¯ظٹط±ظٹط© ظˆظ„ط§ طھط´ظ…ظ„ طھظپط§ظˆطھط§طھ ط§ظ„طھطµظ†ظٹط¹. ط§ظ„ظ…ظ‚ط§ط·ط¹ ط§ظ„ظ…ط¬ظˆظپط© طھط­طھط³ط¨ ط£ظ†طµط§ظپ ط£ظ‚ط·ط§ط± ط§ظ„ط²ظˆط§ظٹط§ ط§ظ„ظ‚ظٹط§ط³ظٹط© (EN 10219) ط£ظ…ط§ ط§ظ„ط²ظˆط§ظٹط§ ظˆط§ظ„ظ‚ظ†ظˆط§طھ ظپظ„ط§ طھط´ظ…ظ„ظ‡ط§طŒ ظˆظ‡ظٹ ظ„ظ„ط§ط³طھط±ط´ط§ط¯ ظˆظ„ظٹط³طھ ظ„ظ„طھطµظ…ظٹظ… ط§ظ„ط¥ظ†ط´ط§ط¦ظٹ.',
+      footerLabel: 'آ· ط­ط§ط³ط¨ط© ط£ظˆط²ط§ظ† ط§ظ„ظ…ط¹ط§ط¯ظ†', aiscLink: 'ظ…طµط¯ط± ظ…ظ‚ط§ط·ط¹ AISC W',
+      comparePrices: 'ظ…ظ‚ط§ط±ظ†ط© ط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط±ط¯ظٹظ†',
+      installHelp: 'ظ„ظ„طھط«ط¨ظٹطھ: ط§ظپطھط­ ظ‚ط§ط¦ظ…ط© ط§ظ„ظ…طھطµظپط­ ظˆط§ط®طھط± آ«طھط«ط¨ظٹطھ ط§ظ„طھط·ط¨ظٹظ‚آ». ط¹ظ„ظ‰ iPhone/iPad ط§ط¶ط؛ط· آ«ظ…ط´ط§ط±ظƒط©آ» ط«ظ… آ«ط¥ط¶ط§ظپط© ط¥ظ„ظ‰ ط§ظ„ط´ط§ط´ط© ط§ظ„ط±ط¦ظٹط³ظٹط©آ».',
+      saveError: 'طھط¹ط°ط± ط­ظپط¸ ط§ظ„ط¨ظٹط§ظ†ط§طھ ط¹ظ„ظ‰ ظ‡ط°ط§ ط§ظ„ط¬ظ‡ط§ط².', clearConfirm: 'ظ‡ظ„ طھط±ظٹط¯ ظ…ط³ط­ ط³ط¬ظ„ ط§ظ„ظ†طھط§ط¦ط¬طں',
+      allSearch: 'ط§ط¨ط­ط« ظپظٹ ظ‡ط°ظ‡ ط§ظ„ظپط¦ط©', standard: 'ظ‚ظٹط§ط³ظٹ', familyBeam: 'ط¬ط³ظˆط±',
+      customPlate: 'طµظپظٹط­ط©', customTube: 'طھظٹظˆط¨ ظ…ط±ط¨ط¹ / ظ…ط³طھط·ظٹظ„', customPipe: 'ط£ظ†ط¨ظˆط¨ ط¯ط§ط¦ط±ظٹ',
+      customBar: 'ظ‚ط¶ظٹط¨ ط¯ط§ط¦ط±ظٹ', customAngle: 'ط²ط§ظˆظٹط© L', customChannel: 'ظ‚ظ†ط§ط© U',
+      kgm: 'ظƒط¬ظ…/ظ…', lbft: 'ط±ط·ظ„/ظ‚ط¯ظ…', kg: 'ظƒط¬ظ…', tonne: 'ط·ظ†', lb: 'ط±ط·ظ„', meter: 'ظ…', foot: 'ظ‚ط¯ظ…',
+      mm: 'ظ…ظ…', inch: 'ط¨ظˆطµط©'
     },
     en: {
       brandTag: 'Steel, stainless, aluminium and more', ready: 'Ready to calculate', install: 'Install app',
       languageLabel: 'Switch language',
       eyebrow: 'Engineering reference for metal weights', headline: 'Metal weights,<br>engineered with precision.',
       introText: 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
-      unitsLabel: 'Measurement system', metric: 'Metric · mm / m / kg', imperial: 'Imperial · in / ft / lb',
+      unitsLabel: 'Measurement system', metric: 'Metric آ· mm / m / kg', imperial: 'Imperial آ· in / ft / lb',
       categoriesTitle: 'Which metal are you calculating?', categoriesHint: 'Choose a category to reach the right section and size.',
       catalogTitle: 'Choose a section', calculatorTitle: 'Enter piece details',
       searchPlaceholder: 'Search a section, e.g. HEA 200', noResults: 'No matching sections.',
@@ -78,7 +78,7 @@
       unitWeight: 'Weight per metre', unitWeightImperial: 'Weight per foot', plateWeight: 'Weight per plate',
       totalWeight: 'Total weight for these pieces', saveResult: 'Add result to list',
       resultsTitle: 'Your results', resultsHint: 'Keep multiple calculations and combine their weights.',
-      clearResults: 'Clear list', shareResults: 'Copy / share', copied: 'Results copied.', copyError: 'Unable to copy or share.', combinedWeight: 'Combined weight', pricePerKg: 'Price per kg', priceCurrency: 'Currency', unitCost: 'Cost per metre', pieceCost: 'Cost per piece', totalCost: 'Total cost', combinedCost: 'Combined cost', fromMyPrices: 'From your saved prices: {s}', backupExport: 'Backup', backupImport: 'Restore', backupDone: 'Backup downloaded.', backupBad: 'This file is not a valid backup.', backupConfirm: 'Your current projects and prices will be replaced by the file content. Continue?', statusTable: 'Mill table', statusTheory: 'Theoretical', statusReview: 'Under review', dStatus: 'Data status', reportIssue: 'Report an error in this section', perSheet: 'kg / sheet', dSheetArea: 'Sheet area', dKgM2: 'Mass per m²', dSheetFaces: 'Both faces per sheet', allFamilies: 'All', fav: 'Favourites', recent: 'Recent', favAdd: 'Add to favourites', favRemove: 'Remove from favourites', detailsTitle: 'Section properties', dArea: 'Cross-section area', dBar6: '6 m bar weight', dBar12: '12 m bar weight', dPerTonne: 'Metres per tonne', dSurface: 'Outer surface area', dSurfaceTonne: 'Surface area per tonne', dSurfaceTotal: 'Surface area of these pieces', dDims: 'Dimensions h × b × tw × tf', dRadius: 'Root radius', dIx: 'Second moment Ix', dIy: 'Second moment Iy', dWx: 'Section modulus Wx', dWy: 'Section modulus Wy', dRx: 'Radius of gyration ix', dRy: 'Radius of gyration iy', dSource: 'Source', basisTable: 'Nominal manufacturer table', basisTheory: 'Theoretical from dimensions', basisApprox: 'Approximate (no root radii)', basisOuter: 'Outer face only', toleranceNote: 'Actual mill weight can differ from theoretical by about ±5 % within rolling tolerances.', toolsLink: 'Convert a weight to length or bar count', edit: 'Edit', updateResult: 'Update item', cancelEdit: 'Cancel edit', resultUpdated: 'Item updated.', shareImage: 'Image', imageError: 'Unable to create the image.', cm2: 'cm²', cm3: 'cm³', cm4: 'cm⁴', cm: 'cm', m2: 'm²', m2m: 'm²/m', m2t: 'm²/t', material: 'Material', matSteel: 'Steel', matStainless: 'Stainless steel 304', matAluminum: 'Aluminium', matCopper: 'Copper', matBrass: 'Brass', matBronze: 'Bronze', matStainless316: 'Stainless steel 316', matGalvanized: 'Galvanised steel', matCastIron: 'Cast iron (grey)', matDuctile: 'Ductile iron', matZinc: 'Zinc', matLead: 'Lead', matTitanium: 'Titanium', matNickel: 'Nickel', matTin: 'Tin', matMagnesium: 'Magnesium', density: 'Density', project: 'Project', projectNew: 'New', projectRename: 'Rename', projectDuplicate: 'Duplicate', projectDelete: 'Delete', makeQuote: 'Quotation', projectNamePrompt: 'Project name:', projectDeleteConfirm: 'Delete this project and all its items?', copySuffix: ' (copy)', cuttingLink: 'Cutting & waste calculator',
+      clearResults: 'Clear list', shareResults: 'Copy / share', copied: 'Results copied.', copyError: 'Unable to copy or share.', combinedWeight: 'Combined weight', pricePerKg: 'Price per kg', priceCurrency: 'Currency', unitCost: 'Cost per metre', pieceCost: 'Cost per piece', totalCost: 'Total cost', combinedCost: 'Combined cost', fromMyPrices: 'From your saved prices: {s}', backupExport: 'Backup', backupImport: 'Restore', backupDone: 'Backup downloaded.', backupBad: 'This file is not a valid backup.', backupConfirm: 'Your current projects and prices will be replaced by the file content. Continue?', statusTable: 'Mill table', statusTheory: 'Theoretical', statusReview: 'Under review', dStatus: 'Data status', reportIssue: 'Report an error in this section', perSheet: 'kg / sheet', dSheetArea: 'Sheet area', dKgM2: 'Mass per mآ²', dSheetFaces: 'Both faces per sheet', allFamilies: 'All', fav: 'Favourites', recent: 'Recent', favAdd: 'Add to favourites', favRemove: 'Remove from favourites', detailsTitle: 'Section properties', dArea: 'Cross-section area', dBar6: '6 m bar weight', dBar12: '12 m bar weight', dPerTonne: 'Metres per tonne', dSurface: 'Outer surface area', dSurfaceTonne: 'Surface area per tonne', dSurfaceTotal: 'Surface area of these pieces', dDims: 'Dimensions h أ— b أ— tw أ— tf', dRadius: 'Root radius', dIx: 'Second moment Ix', dIy: 'Second moment Iy', dWx: 'Section modulus Wx', dWy: 'Section modulus Wy', dRx: 'Radius of gyration ix', dRy: 'Radius of gyration iy', dSource: 'Source', basisTable: 'Nominal manufacturer table', basisTheory: 'Theoretical from dimensions', basisApprox: 'Approximate (no root radii)', basisOuter: 'Outer face only', toleranceNote: 'Actual mill weight can differ from theoretical by about آ±5 % within rolling tolerances.', toolsLink: 'Convert a weight to length or bar count', edit: 'Edit', updateResult: 'Update item', cancelEdit: 'Cancel edit', resultUpdated: 'Item updated.', shareImage: 'Image', imageError: 'Unable to create the image.', cm2: 'cmآ²', cm3: 'cmآ³', cm4: 'cmâپ´', cm: 'cm', m2: 'mآ²', m2m: 'mآ²/m', m2t: 'mآ²/t', material: 'Material', matSteel: 'Steel', matStainless: 'Stainless steel 304', matAluminum: 'Aluminium', matCopper: 'Copper', matBrass: 'Brass', matBronze: 'Bronze', matStainless316: 'Stainless steel 316', matGalvanized: 'Galvanised steel', matCastIron: 'Cast iron (grey)', matDuctile: 'Ductile iron', matZinc: 'Zinc', matLead: 'Lead', matTitanium: 'Titanium', matNickel: 'Nickel', matTin: 'Tin', matMagnesium: 'Magnesium', density: 'Density', project: 'Project', projectNew: 'New', projectRename: 'Rename', projectDuplicate: 'Duplicate', projectDelete: 'Delete', makeQuote: 'Quotation', projectNamePrompt: 'Project name:', projectDeleteConfirm: 'Delete this project and all its items?', copySuffix: ' (copy)', cuttingLink: 'Cutting & waste calculator',
       qty: 'Quantity', length: 'Length', width: 'Width', height: 'Height',
       thickness: 'Thickness', diameter: 'Outside diameter', legA: 'First angle leg',
       legB: 'Second angle leg', webThickness: 'Web thickness', flangeThickness: 'Flange thickness',
@@ -87,17 +87,17 @@
       entryError: 'Enter a positive length and whole-number quantity.',
       profileDescription: 'Nominal mass from a section table. Enter piece length and quantity.',
       customDescription: 'Enter actual dimensions for a theoretical weight estimate.',
-      source: 'Source', theoretical: 'Theoretical mass by dimensions · density 7,850 kg/m³',
+      source: 'Source', theoretical: 'Theoretical mass by dimensions آ· density 7,850 kg/mآ³',
       remove: 'Remove result', resultAdded: 'Result added to your list.',
       emptyResults: 'Your saved calculations will appear here.',
-      enSource: 'European sections · EN 10365', aiscSource: 'Selected W shapes · AISC v16.0',
-      chinaSource: 'Chinese HW / HM / HN · GB/T 11263',
+      enSource: 'European sections آ· EN 10365', aiscSource: 'Selected W shapes آ· AISC v16.0',
+      chinaSource: 'Chinese HW / HM / HN آ· GB/T 11263',
       privacyLink: 'Privacy policy', supportLink: 'Contact us',
-      densityNote: 'kg/m³ · theoretical steel density',
+      densityNote: 'kg/mآ³ آ· theoretical steel density',
       disclaimer: 'Standard masses are nominal and may vary by manufacturer. Dimension-based shapes are theoretical and exclude manufacturing tolerances. Hollow sections include standard EN 10219 corner radii; angles and channels do not. For estimation only, not structural design.',
-      footerLabel: '· Metals weight calculator', aiscLink: 'AISC W-shape source',
+      footerLabel: 'آ· Metals weight calculator', aiscLink: 'AISC W-shape source',
       comparePrices: 'Compare supplier prices',
-      installHelp: 'To install, open your browser menu and choose “Install app”. On iPhone/iPad, tap Share then “Add to Home Screen”.',
+      installHelp: 'To install, open your browser menu and choose â€œInstall appâ€‌. On iPhone/iPad, tap Share then â€œAdd to Home Screenâ€‌.',
       saveError: 'Unable to save data on this device.', clearConfirm: 'Clear the saved calculation list?',
       allSearch: 'Search this category', standard: 'Standard', familyBeam: 'Beams',
       customPlate: 'Plate', customTube: 'Square / rectangular tube', customPipe: 'Round pipe',
@@ -109,22 +109,22 @@
   var categories = [
     { id: 'beams', icon: 'I', families: ['HEA', 'HEB', 'IPE', 'IPE AA', 'IPN', 'UB', 'UC', 'W', 'HW', 'HM', 'HN', 'JIS'], custom: [] },
     { id: 'channels', icon: 'U', families: ['UPN', 'UPE', 'PFC', 'C-US', 'C', 'Z', 'CU'], custom: ['channel'] },
-    { id: 'hollow', icon: '▣', families: ['SHS', 'RHS', 'CHS', 'Tube', 'SCH10', 'SCH40', 'SCH80', 'GI-M', 'GI-H'], custom: ['tube', 'pipe'] },
-    { id: 'plates', icon: '▤', families: ['Sheet', 'FB'], custom: ['plate'] },
-    { id: 'bars', icon: '●', families: ['Rebar', 'RebarUS', 'SQ', 'HEX'], custom: ['roundBar'] },
+    { id: 'hollow', icon: 'â–£', families: ['SHS', 'RHS', 'CHS', 'Tube', 'SCH10', 'SCH40', 'SCH80', 'GI-M', 'GI-H'], custom: ['tube', 'pipe'] },
+    { id: 'plates', icon: 'â–¤', families: ['Sheet', 'FB'], custom: ['plate'] },
+    { id: 'bars', icon: 'â—ڈ', families: ['Rebar', 'RebarUS', 'SQ', 'HEX'], custom: ['roundBar'] },
     { id: 'angles', icon: 'L', families: ['L', 'T-IPE', 'T-HEA', 'T-HEB'], custom: ['angle'] },
     { id: 'stainless', icon: 'SS', families: ['SS-Sheet', 'SS-FB', 'SS-RB', 'SS-SHS', 'SS-RHS', 'SS-CHS', 'SS-L', 'SS-U', 'SS316-Sheet', 'SS316-FB', 'SS316-RB', 'SS316-SHS', 'SS316-RHS', 'SS316-CHS', 'SS316-L'], custom: ['plate', 'tube', 'pipe', 'roundBar', 'angle', 'channel'] },
     { id: 'aluminium', icon: 'Al', families: ['AL-Sheet', 'AL-FB', 'AL-RB', 'AL-SHS', 'AL-RHS', 'AL-CHS', 'AL-L', 'AL-U'], custom: ['plate', 'tube', 'pipe', 'roundBar', 'angle', 'channel'] },
     { id: 'othermetals', icon: 'Cu', families: ['GI-Sheet', 'CI-RB', 'CI-SQ', 'CI-FB', 'COP-RB', 'COP-FB', 'COP-Sheet', 'COP-Tube', 'BRS-RB', 'BRS-FB', 'BRS-Sheet', 'BRZ-RB'], custom: ['plate', 'pipe', 'roundBar'] }
   ];
-  var FAMILY_AR = { SS: 'ستانلس 304', SS316: 'ستانلس 316', AL: 'ألمنيوم', CI: 'حديد زهر', COP: 'نحاس', BRS: 'براص', BRZ: 'برونز', GI: 'مجلفن' };
+  var FAMILY_AR = { SS: 'ط³طھط§ظ†ظ„ط³ 304', SS316: 'ط³طھط§ظ†ظ„ط³ 316', AL: 'ط£ظ„ظ…ظ†ظٹظˆظ…', CI: 'ط­ط¯ظٹط¯ ط²ظ‡ط±', COP: 'ظ†ط­ط§ط³', BRS: 'ط¨ط±ط§طµ', BRZ: 'ط¨ط±ظˆظ†ط²', GI: 'ظ…ط¬ظ„ظپظ†' };
   var FAMILY_EN = { SS: 'Stainless 304', SS316: 'Stainless 316', AL: 'Aluminium', CI: 'Cast iron', COP: 'Copper', BRS: 'Brass', BRZ: 'Bronze', GI: 'Galvanised' };
-  var KIND_AR = { Sheet: 'ألواح', FB: 'شرائح', RB: 'أسياخ دائرية', SQ: 'مربع مصمت', SHS: 'مربع مجوف', RHS: 'مستطيل مجوف', CHS: 'أنابيب', Tube: 'أنابيب', L: 'زوايا', U: 'قنوات' };
+  var KIND_AR = { Sheet: 'ط£ظ„ظˆط§ط­', FB: 'ط´ط±ط§ط¦ط­', RB: 'ط£ط³ظٹط§ط® ط¯ط§ط¦ط±ظٹط©', SQ: 'ظ…ط±ط¨ط¹ ظ…طµظ…طھ', SHS: 'ظ…ط±ط¨ط¹ ظ…ط¬ظˆظپ', RHS: 'ظ…ط³طھط·ظٹظ„ ظ…ط¬ظˆظپ', CHS: 'ط£ظ†ط§ط¨ظٹط¨', Tube: 'ط£ظ†ط§ط¨ظٹط¨', L: 'ط²ظˆط§ظٹط§', U: 'ظ‚ظ†ظˆط§طھ' };
   var KIND_EN = { Sheet: 'Sheets', FB: 'Flat bars', RB: 'Round bars', SQ: 'Square bars', SHS: 'SHS', RHS: 'RHS', CHS: 'Pipes', Tube: 'Tubes', L: 'Angles', U: 'Channels' };
   function familyLabel(family) {
     var m = /^([A-Z0-9]+)-(.+)$/.exec(family || '');
     if (!m || !FAMILY_AR[m[1]] || !KIND_AR[m[2]]) return family;
-    return state.language === 'ar' ? FAMILY_AR[m[1]] + ' · ' + KIND_AR[m[2]] : FAMILY_EN[m[1]] + ' · ' + KIND_EN[m[2]];
+    return state.language === 'ar' ? FAMILY_AR[m[1]] + ' آ· ' + KIND_AR[m[2]] : FAMILY_EN[m[1]] + ' آ· ' + KIND_EN[m[2]];
   }
 
   var state = {
@@ -175,7 +175,7 @@
   }
 
   function number(value, digits) {
-    if (!Number.isFinite(value)) return '—';
+    if (!Number.isFinite(value)) return 'â€”';
     return new Intl.NumberFormat('en-US', {
       maximumFractionDigits: digits === undefined ? 2 : digits
     }).format(value);
@@ -246,12 +246,12 @@
         + '<span class="category-copy"><strong>' + escapeHtml(t(category.id)) + '</strong>'
         + '<small>' + escapeHtml(t(category.id + 'Hint')) + '</small></span>'
         + '<span class="category-count">' + (count ? number(count, 0) + ' ' + escapeHtml(t('sectionCount')) : '') + '</span>'
-        + '<span class="category-arrow" aria-hidden="true">›</span></button>';
+        + '<span class="category-arrow" aria-hidden="true">â€؛</span></button>';
     }).join('');
   }
 
   function normalizeQuery(value) {
-    return value.toLowerCase().replace(/[×]/g, 'x').replace(/\bubn\b/g, 'upn').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+    return value.toLowerCase().replace(/[أ—]/g, 'x').replace(/\bubn\b/g, 'upn').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
   }
 
   function statusBadge(profile) {
@@ -263,7 +263,7 @@
   function favButton(id) {
     var on = state.favorites.indexOf(id) !== -1;
     return '<button type="button" class="fav-toggle' + (on ? ' is-on' : '') + '" data-fav="' + escapeHtml(id) + '" aria-pressed="' + on
-      + '" aria-label="' + escapeHtml(t(on ? 'favRemove' : 'favAdd')) + '">' + (on ? '★' : '☆') + '</button>';
+      + '" aria-label="' + escapeHtml(t(on ? 'favRemove' : 'favAdd')) + '">' + (on ? 'âک…' : 'âک†') + '</button>';
   }
 
   function toggleFavorite(id) {
@@ -291,13 +291,13 @@
 
   function quickChip(id, isFav) {
     return '<button type="button" class="chip' + (isFav ? ' is-fav' : '') + '" data-quick="' + escapeHtml(id) + '"><span aria-hidden="true">'
-      + (isFav ? '★' : '↺') + '</span>' + escapeHtml(window.steelProfileName(profileById[id].name, state.language)) + '</button>';
+      + (isFav ? 'âک…' : 'â†؛') + '</span>' + escapeHtml(window.steelProfileName(profileById[id].name, state.language)) + '</button>';
   }
 
   function renderCatalog() {
     var category = categories.find(function (entry) { return entry.id === state.category; });
     if (!category) return;
-    $('#catalog-title').textContent = t('catalogTitle') + ' · ' + t(category.id);
+    $('#catalog-title').textContent = t('catalogTitle') + ' آ· ' + t(category.id);
     $('#category-description').textContent = t(category.id + 'Hint');
     var query = normalizeQuery(state.query);
     var profiles = window.STEEL_PROFILES.filter(function (profile) {
@@ -315,16 +315,16 @@
     $('#profile-list').innerHTML = profiles.length ? profiles.map(function (profile) {
       return '<article class="profile-row"><div class="profile-details"><strong>' + escapeHtml(window.steelProfileName(profile.name, state.language))
         + '</strong>' + statusBadge(profile) + '<small>' + escapeHtml(massLabel(profile))
-        + (profile.dimensions ? ' · ' + escapeHtml(profile.dimensions) + ' ' + t('mm') : '')
-        + ' · ' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + '</small></div>'
+        + (profile.dimensions ? ' آ· ' + escapeHtml(profile.dimensions) + ' ' + t('mm') : '')
+        + ' آ· ' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + '</small></div>'
         + '<div class="row-actions">' + favButton(profile.id)
         + '<button type="button" class="select-profile" data-profile="' + escapeHtml(profile.id) + '">'
-        + escapeHtml(t('choose')) + '<span aria-hidden="true">›</span></button></div></article>';
+        + escapeHtml(t('choose')) + '<span aria-hidden="true">â€؛</span></button></div></article>';
     }).join('') : (category.families.length ? '<p class="no-results">' + escapeHtml(t('noResults')) + '</p>' : '');
 
     var customOptions = category.custom.map(function (type) {
       return '<button type="button" class="custom-option" data-custom="' + type + '"><span aria-hidden="true">'
-        + escapeHtml(t(categoryNames[type])) + '</span><strong>' + escapeHtml(t('addCustom')) + ' <b aria-hidden="true">＋</b></strong></button>';
+        + escapeHtml(t(categoryNames[type])) + '</span><strong>' + escapeHtml(t('addCustom')) + ' <b aria-hidden="true">ï¼‹</b></strong></button>';
     }).join('');
     $('#custom-options').innerHTML = customOptions;
     $('#custom-options').hidden = !customOptions;
@@ -390,7 +390,7 @@
     var unit = isQuantity ? '' : isLength ? lengthUnit() : dimensionUnit();
     var min = isQuantity ? 1 : 0.01;
     var step = isQuantity ? 1 : 'any';
-    return '<label class="input-field"><span>' + escapeHtml(t(key)) + (unit ? ' · ' + escapeHtml(unit) : '') + '</span>'
+    return '<label class="input-field"><span>' + escapeHtml(t(key)) + (unit ? ' آ· ' + escapeHtml(unit) : '') + '</span>'
       + '<input type="number" min="' + min + '" step="' + step + '" inputmode="decimal"'
       + (property === 'diameterMm' && state.selected && state.selected.type === 'roundBar' && state.units === 'metric' ? ' list="rebar-diameters"' : '')
       + ' data-draft-field="'
@@ -399,7 +399,7 @@
 
   function showMaterialNote() {
     var density = window.SteelCalculator.densities[state.draft.material] || window.SteelCalculator.steelDensityKgM3;
-    $('#material-note').textContent = t('density') + ': ' + number(density, 0) + ' ' + (state.units === 'imperial' ? 'kg/m³' : 'kg/m³');
+    $('#material-note').textContent = t('density') + ': ' + number(density, 0) + ' ' + (state.units === 'imperial' ? 'kg/mآ³' : 'kg/mآ³');
   }
 
   function currentItem() {
@@ -479,8 +479,8 @@
     $('#save-result').disabled = !result.valid;
     updateCost(result);
     if (!result.valid) {
-      $('#unit-weight').textContent = '—';
-      $('#calculated-weight').textContent = '—';
+      $('#unit-weight').textContent = 'â€”';
+      $('#calculated-weight').textContent = 'â€”';
       $('#calculated-weight')._kg = NaN;
       return;
     }
@@ -526,7 +526,7 @@
         if (result.valid) rows.push([t('dSurfaceTotal'), fmt(d.surfaceM2PerM * lengthM * qty, 2) + u('m2')]);
       }
       if (d.dims && d.props) {
-        rows.push([t('dDims'), d.dims.h + ' × ' + d.dims.b + ' × ' + d.dims.tw + ' × ' + d.dims.tf + ' ' + t('mm')]);
+        rows.push([t('dDims'), d.dims.h + ' أ— ' + d.dims.b + ' أ— ' + d.dims.tw + ' أ— ' + d.dims.tf + ' ' + t('mm')]);
         rows.push([t('dRadius'), d.dims.r + ' ' + t('mm')]);
         rows.push([t('dIx'), fmt(d.props.ixCm4, 1) + u('cm4')]);
         rows.push([t('dIy'), fmt(d.props.iyCm4, 1) + u('cm4')]);
@@ -535,7 +535,7 @@
         rows.push([t('dRx'), fmt(d.props.rxCm, 2) + u('cm')]);
         rows.push([t('dRy'), fmt(d.props.ryCm, 2) + u('cm')]);
       } else if (d.dims && !d.props && d.surfaceBasis === 'approx') {
-        rows.push([t('dDims'), d.dims.h + ' × ' + d.dims.b + ' × ' + d.dims.tw + ' × ' + d.dims.tf + ' ' + t('mm')]);
+        rows.push([t('dDims'), d.dims.h + ' أ— ' + d.dims.b + ' أ— ' + d.dims.tw + ' أ— ' + d.dims.tf + ' ' + t('mm')]);
       }
       rows.push([t('dSource'), window.steelStandardLabel(profile.standard, state.language)]);
       rows.push([t('dStatus'), t({ table: 'statusTable', theory: 'statusTheory', review: 'statusReview' }[d.status])]);
@@ -587,7 +587,7 @@
     if (!selected || !state.draft) return;
     var profile = selected.type === 'profile' ? profileById[selected.profileId] : null;
     var name = profile ? window.steelProfileName(profile.name, state.language) : t(categoryNames[selected.type]);
-    var basis = profile ? standardForProfile(profile) + ' · ' + massLabel(profile) : t('theoretical');
+    var basis = profile ? standardForProfile(profile) + ' آ· ' + massLabel(profile) : t('theoretical');
     $('#selected-name').textContent = name;
     $('#selected-mass').textContent = basis;
     $('#selection-description').textContent = profile ? t('profileDescription') : t('customDescription');
@@ -655,7 +655,7 @@
     section.hidden = !state.results.length && state.store.projects.length < 2;
     if (!state.results.length) {
       $('#results-list').innerHTML = '';
-      $('#combined-weight').textContent = '—';
+      $('#combined-weight').textContent = 'â€”';
       $('#combined-cost-row').hidden = true;
       return;
     }
@@ -668,8 +668,8 @@
         + (hasCost(result) ? '<small class="result-cost">' + escapeHtml(money(result.pricePerKg, state.currency, 4) + ' / ' + t('kg') + ' = ' + money(itemCost(result), state.currency)) + '</small>' : '')
         + '</div><strong class="result-value">' + escapeHtml(weight(result.kilograms))
         + '</strong><button type="button" class="edit-result" data-edit-result="' + escapeHtml(result.id)
-        + '" aria-label="' + escapeHtml(t('edit') + ' ' + name) + '">✎</button><button type="button" class="remove-result" data-remove-result="' + escapeHtml(result.id)
-        + '" aria-label="' + escapeHtml(t('remove') + ' ' + name) + '">×</button></article>';
+        + '" aria-label="' + escapeHtml(t('edit') + ' ' + name) + '">âœژ</button><button type="button" class="remove-result" data-remove-result="' + escapeHtml(result.id)
+        + '" aria-label="' + escapeHtml(t('remove') + ' ' + name) + '">أ—</button></article>';
     }).join('');
     var total = state.results.reduce(function (sum, result) { return sum + result.kilograms; }, 0);
     setWeightText($('#combined-weight'), total);
@@ -686,33 +686,33 @@
     var dimension = dimensionUnit();
     var quantity = number(result.quantity, 0);
     if (result.type === 'plate') {
-      return number(result.widthMm / dimensionFactor(), 1) + ' × '
-        + number(result.lengthMm / dimensionFactor(), 1) + ' × '
+      return number(result.widthMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.lengthMm / dimensionFactor(), 1) + ' أ— '
         + number(result.thicknessMm / dimensionFactor(), 1) + ' ' + dimension
-        + ' · ' + quantity + ' ' + t('qty');
+        + ' آ· ' + quantity + ' ' + t('qty');
     }
     var details = '';
     if (result.type === 'tube') {
-      details = number(result.widthMm / dimensionFactor(), 1) + ' × '
-        + number(result.heightMm / dimensionFactor(), 1) + ' × '
-        + number(result.thicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' · ';
+      details = number(result.widthMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.heightMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.thicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' آ· ';
     } else if (result.type === 'pipe') {
-      details = number(result.diameterMm / dimensionFactor(), 1) + ' × '
-        + number(result.thicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' · ';
+      details = number(result.diameterMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.thicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' آ· ';
     } else if (result.type === 'roundBar') {
-      details = number(result.diameterMm / dimensionFactor(), 1) + ' ' + dimension + ' · ';
+      details = number(result.diameterMm / dimensionFactor(), 1) + ' ' + dimension + ' آ· ';
     } else if (result.type === 'angle') {
-      details = number(result.legAMm / dimensionFactor(), 1) + ' × '
-        + number(result.legBMm / dimensionFactor(), 1) + ' × '
-        + number(result.thicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' · ';
+      details = number(result.legAMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.legBMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.thicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' آ· ';
     } else if (result.type === 'channel') {
-      details = number(result.heightMm / dimensionFactor(), 1) + ' × '
-        + number(result.widthMm / dimensionFactor(), 1) + ' × '
-        + number(result.webThicknessMm / dimensionFactor(), 1) + ' × '
-        + number(result.flangeThicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' · ';
+      details = number(result.heightMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.widthMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.webThicknessMm / dimensionFactor(), 1) + ' أ— '
+        + number(result.flangeThicknessMm / dimensionFactor(), 1) + ' ' + dimension + ' آ· ';
     }
     return details + number(result.lengthM / lengthFactor(), 2) + ' ' + lengthUnit()
-      + ' × ' + quantity + ' ' + t('qty');
+      + ' أ— ' + quantity + ' ' + t('qty');
   }
 
   function startEdit(id) {
@@ -775,7 +775,7 @@
     var opposite = rtl ? 70 : width - 70;
     ctx.textAlign = rtl ? 'right' : 'left';
     ctx.fillStyle = '#ffffff'; ctx.font = '700 54px ' + font;
-    ctx.fillText(state.language === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator', edge, 110);
+    ctx.fillText(state.language === 'ar' ? 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†' : 'Metals Calculator', edge, 110);
     ctx.fillStyle = '#9fb8cc'; ctx.font = '400 30px ' + font;
     ctx.fillText(activeProject().name, edge, 165);
     ctx.fillText(new Date().toLocaleDateString(rtl ? 'ar-SA-u-nu-latn' : 'en-GB'), edge, 210);
@@ -847,7 +847,7 @@
     $$('[data-i18n-aria-label]').forEach(function (element) {
       element.setAttribute('aria-label', copy[language][element.dataset.i18nAriaLabel]);
     });
-    document.title = language === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator';
+    document.title = language === 'ar' ? 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†' : 'Metals Calculator';
     try { localStorage.setItem('steelflow-language', language); }
     catch (error) { console.error('Unable to save language preference:', error); }
     renderCategories();
@@ -1046,11 +1046,11 @@
       var lines = state.results.map(function (result) {
         var name = result.profileId && profileById[result.profileId]
           ? profileById[result.profileId].name : t(categoryNames[result.type] || 'customChannel');
-        return name + ' — ' + resultDescription(result) + ' — ' + weight(result.kilograms)
-          + (hasCost(result) ? ' — ' + money(itemCost(result), state.currency) : '');
+        return name + ' â€” ' + resultDescription(result) + ' â€” ' + weight(result.kilograms)
+          + (hasCost(result) ? ' â€” ' + money(itemCost(result), state.currency) : '');
       });
       var total = state.results.reduce(function (sum, result) { return sum + result.kilograms; }, 0);
-      var text = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' — ' + activeProject().name + '\n' + lines.join('\n') + '\n' + t('combinedWeight') + ': ' + weight(total);
+      var text = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†') + ' â€” ' + activeProject().name + '\n' + lines.join('\n') + '\n' + t('combinedWeight') + ': ' + weight(total);
       var costText = $('#combined-cost-row').hidden ? '' : '\n' + t('combinedCost') + ': ' + $('#combined-cost').textContent;
       text += costText;
       try {
@@ -1097,3 +1097,4 @@
 
   initialize();
 })();
+

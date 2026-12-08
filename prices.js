@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   'use strict';
 
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
@@ -20,7 +20,7 @@
       policyTitle: 'No invented or estimated offers',
       policyText: 'The app never invents prices. Prices you enter are labelled as your own entries; live supplier prices appear only when a verified source is connected. Shipping and taxes are not added.',
       selectionTitle: 'Choose sections and quantity', selectionHint: 'Only exact catalogue sections can be matched to supplier offers.',
-      curUSD: 'USD â€” US Dollar', curSAR: 'SAR â€” Saudi Riyal', curEUR: 'EUR â€” Euro', curCNY: 'CNY â€” Chinese Yuan',
+      curUSD: 'USD — US Dollar', curSAR: 'SAR — Saudi Riyal', curEUR: 'EUR — Euro', curCNY: 'CNY — Chinese Yuan',
       marketLabel: 'Supplier market', marketGcc: 'Saudi Arabia & GCC', marketEurope: 'Europe', marketUs: 'United States',
       marketChina: 'China', marketWorldwide: 'Worldwide', currencyLabel: 'Display currency', profileLabel: 'Search the steel catalogue',
       profilePlaceholder: 'Search, e.g. HEA 200 or HW 300', profileSelect: 'Matching steel sections',
@@ -30,14 +30,14 @@
       chooseProfile: 'Choose a catalogue section first.', duplicateProfile: 'That section is already selected.',
       maxSections: 'Compare up to 20 sections at a time.', invalidQuantity: 'Enter an order quantity greater than zero.',
       apiNotConfigured: 'The price service is not connected. No live prices have been requested or displayed.',
-      loading: 'Checking configured suppliers for published pricesâ€¦',
+      loading: 'Checking configured suppliers for published prices…',
       requestFailed: 'Unable to retrieve verified prices right now. Please try again later.',
       noResults: 'No matching catalogue sections.', resultsTitle: 'Supplier results',
       resultsHint: 'Each offer includes its source and last verified price date.',
       noSuppliers: 'No verified suppliers are configured for this market yet.',
       noMatchingOffer: 'No matching published price; contact the supplier for a quote.',
       quote: 'Request a quote', priceDate: 'Price date', lastChecked: 'Checked',
-      perKg: 'per kg', orderMass: 'Requested mass', source: 'Source', supplierType: 'Supplier type',
+      perKg: 'per tonne', orderMass: 'Requested mass', source: 'Source', supplierType: 'Supplier type',
       convertedUsing: 'Converted using {provider}; rate date: {date}',
       factory: 'Factory website', manufacturer_store: 'Manufacturer store',
       authorized_distributor: 'Authorized distributor', marketplace: 'Marketplace seller',
@@ -46,7 +46,7 @@
       invalidResponse: 'The supplier service returned an invalid response. Prices were hidden.',
       quantityTooLarge: 'Maximum order quantity per section is 10,000 tonnes.',
       manualTitle: 'Your supplier prices', manualHint: 'Enter prices you received from suppliers. They stay on this device and are always labelled as your own entries.',
-      manualSupplier: 'Supplier name', manualPrice: 'Price per kg', manualCurrency: 'Currency',
+      manualSupplier: 'Supplier name', manualPrice: 'Price per tonne', manualCurrency: 'Currency',
       manualSave: 'Save price for the section selected above', manualEmpty: 'No saved prices yet.',
       manualExport: 'Export CSV', manualImport: 'Import CSV', manualClear: 'Clear all',
       manualSaved: 'Price saved.', manualNeedSection: 'Choose a section in the catalogue list first.',
@@ -58,57 +58,57 @@
       saveError: 'Unable to save on this device.', privacyLink: 'Privacy policy',
       originRejected: 'This app is not authorised to use the price service. Check the service configuration.',
       frequencyDaily: 'updated daily', frequencyWeekly: 'updated weekly', frequencyMonthly: 'updated monthly',
-      footer: 'آ· supplier price comparison',
-      footerNote: 'Your entries are labelled آ· live prices only from verified sources'
+      footer: '· supplier price comparison',
+      footerNote: 'Your entries are labelled · live prices only from verified sources'
     },
     ar: {
-      uKg: 'ظƒط¬ظ…', uKgm: 'ظƒط¬ظ…/ظ…', uM: 'ظ…', uMm: 'ظ…ظ…', uT: 'ط·ظ†', 
-      kgm: 'ظƒط¬ظ…/ظ…',
-      tagline: 'ط£ظˆط²ط§ظ† ظˆط£ط³ط¹ط§ط± ط§ظ„ظ…ط¹ط§ط¯ظ†', back: 'ط§ظ„ط¹ظˆط¯ط© ظ„ط­ط§ط³ط¨ط© ط§ظ„ط£ظˆط²ط§ظ†', eyebrow: 'ظ…ظ‚ط§ط±ظ†ط© ط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط±ط¯ظٹظ†',
-      title: 'ظ‚ط§ط±ظ† ط£ط³ط¹ط§ط± ط§ظ„ظ…ط¹ط§ط¯ظ†.', lead: 'ط§ط®طھط± ط§ظ„ظ…ظ‚ط§ط·ط¹ ط§ظ„ظ…ط·ظ„ظˆط¨ط© ظˆظ‚ط§ط±ظ† ط§ظ„ط£ط³ط¹ط§ط± ط§ظ„طھظٹ ط­ظپط¸طھظ‡ط§ ظ…ظ† ظ…ظˆط±ط¯ظٹظƒ. ظٹط¸ظ‡ط± ظ„ظƒظ„ ط³ط¹ط± ظ…طµط¯ط±ظ‡ ظˆطھط§ط±ظٹط®ظ‡.',
-      policyTitle: 'ظ„ط§ ط£ط³ط¹ط§ط± ظ…ط®ظ…ظ‘ظ†ط© ط£ظˆ طھظ‚ط¯ظٹط±ظٹط©',
-      policyText: 'ظ„ط§ ظٹط®ظ…ظ‘ظ† ط§ظ„طھط·ط¨ظٹظ‚ ط£ظٹ ط³ط¹ط±. ط§ظ„ط£ط³ط¹ط§ط± ط§ظ„طھظٹ طھط¯ط®ظ„ظ‡ط§ طھط¸ظ‡ط± ظƒط£ط³ط¹ط§ط± ط£ط¯ط®ظ„طھظ‡ط§ ط£ظ†طھطŒ ظˆط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط±ط¯ظٹظ† ط§ظ„ظ…ط¨ط§ط´ط±ط© ظ„ط§ طھط¸ظ‡ط± ط¥ظ„ط§ ط¹ظ†ط¯ ط±ط¨ط· ظ…طµط¯ط± ظ…ظˆط«ظ‚. ظ„ط§ طھظڈط¶ط§ظپ طھظƒظ„ظپط© ط§ظ„ط´ط­ظ† ظˆط§ظ„ط¶ط±ط§ط¦ط¨.',
-      selectionTitle: 'ط§ط®طھط± ط§ظ„ظ…ظ‚ط§ط·ط¹ ظˆط§ظ„ظƒظ…ظٹط©', selectionHint: 'طھطھظ… ط§ظ„ظ…ط·ط§ط¨ظ‚ط© ظ…ط¹ ط¹ط±ظˆط¶ ط§ظ„ظ…ظˆط±ط¯ظٹظ† ظ„ظ„ظ…ظ‚ط§ط³ط§طھ ط§ظ„ظ‚ظٹط§ط³ظٹط© ط§ظ„ظ…ط·ط§ط¨ظ‚ط© ظپظ‚ط·.',
-      curUSD: 'USD â€” ط¯ظˆظ„ط§ط± ط£ظ…ط±ظٹظƒظٹ', curSAR: 'SAR â€” ط±ظٹط§ظ„ ط³ط¹ظˆط¯ظٹ', curEUR: 'EUR â€” ظٹظˆط±ظˆ', curCNY: 'CNY â€” ظٹظˆط§ظ† طµظٹظ†ظٹ',
-      marketLabel: 'ط³ظˆظ‚ ط§ظ„ظ…ظˆط±ط¯', marketGcc: 'ط§ظ„ط³ط¹ظˆط¯ظٹط© ظˆط§ظ„ط®ظ„ظٹط¬', marketEurope: 'ط£ظˆط±ظˆط¨ط§', marketUs: 'ط§ظ„ظˆظ„ط§ظٹط§طھ ط§ظ„ظ…طھط­ط¯ط©',
-      marketChina: 'ط§ظ„طµظٹظ†', marketWorldwide: 'ط¯ظˆظ„ظٹ', currencyLabel: 'ط¹ظ…ظ„ط© ط§ظ„ط¹ط±ط¶', profileLabel: 'ط§ط¨ط­ط« ظپظٹ ظƒطھط§ظ„ظˆط¬ ط§ظ„ط­ط¯ظٹط¯',
-      profilePlaceholder: 'ظ…ط«ط§ظ„: HEA 200 ط£ظˆ HW 300', profileSelect: 'ط§ظ„ظ…ظ‚ط§ط·ط¹ ط§ظ„ظ…ط·ط§ط¨ظ‚ط©',
-      addSection: 'ط£ط¶ظپ ط§ظ„ظ…ظ‚ط·ط¹', selectedTitle: 'ط§ظ„ظ…ظ‚ط§ط·ط¹ ط§ظ„ظ…ط®طھط§ط±ط© ظ„ظ„ظ…ظ‚ط§ط±ظ†ط©', emptySelection: 'ظ„ظ… طھط®طھط± ط£ظٹ ظ…ظ‚ط·ط¹ ط¨ط¹ط¯.',
-      quantityLabel: 'ظƒظ…ظٹط© ط§ظ„ط·ظ„ط¨ (ط·ظ†)', remove: 'ط­ط°ظپ', compareButton: 'ظ‚ط§ط±ظ† ط§ظ„ط£ط³ط¹ط§ط±',
-      serviceSetup: 'طھط³طھط®ط¯ظ… ط§ظ„ظ…ظ‚ط§ط±ظ†ط© ط§ظ„ط£ط³ط¹ط§ط± ط§ظ„طھظٹ ط­ظپط¸طھظ‡ط§ ط£ط¯ظ†ط§ظ‡. ط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط±ط¯ظٹظ† ط§ظ„ظ…ط¨ط§ط´ط±ط© ط؛ظٹط± ظ…ط±ط¨ظˆط·ط©.',
-      chooseProfile: 'ط§ط®طھط± ظ…ظ‚ط·ط¹ظ‹ط§ ظ‚ظٹط§ط³ظٹظ‹ط§ ط£ظˆظ„ظ‹ط§.', duplicateProfile: 'ظ‡ط°ط§ ط§ظ„ظ…ظ‚ط·ط¹ ظ…ط¶ط§ظپ ظ…ط³ط¨ظ‚ظ‹ط§.',
-      maxSections: 'ظٹظ…ظƒظ† ظ…ظ‚ط§ط±ظ†ط© 20 ظ…ظ‚ط·ط¹ظ‹ط§ ظƒط­ط¯ ط£ظ‚طµظ‰ ظپظٹ ط§ظ„ظ…ط±ط© ط§ظ„ظˆط§ط­ط¯ط©.', invalidQuantity: 'ط£ط¯ط®ظ„ ظƒظ…ظٹط© ط·ظ„ط¨ ط£ظƒط¨ط± ظ…ظ† طµظپط±.',
-      apiNotConfigured: 'ط®ط¯ظ…ط© ط§ظ„ط£ط³ط¹ط§ط± ط؛ظٹط± ظ…طھطµظ„ط©ط› ظ„ظ… ظٹظڈط·ظ„ط¨ ط£ظˆ ظٹظڈط¹ط±ط¶ ط£ظٹ ط³ط¹ط± ظ…ط¨ط§ط´ط±.',
-      loading: 'ط¬ط§ط±ظچ ط§ظ„طھط­ظ‚ظ‚ ظ…ظ† ط§ظ„ط£ط³ط¹ط§ط± ط§ظ„ظ…ظ†ط´ظˆط±ط© ظ„ط¯ظ‰ ط§ظ„ظ…ظˆط±ط¯ظٹظ† ط§ظ„ظ…ظ‡ظٹط¦ظٹظ†â€¦',
-      requestFailed: 'طھط¹ط°ط± ط¬ظ„ط¨ ط§ظ„ط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط«ظ‚ط© ط§ظ„ط¢ظ†. ط­ط§ظˆظ„ ظ…ط±ط© ط£ط®ط±ظ‰ ظ„ط§ط­ظ‚ظ‹ط§.',
-      noResults: 'ظ„ط§ طھظˆط¬ط¯ ظ…ظ‚ط§ط·ط¹ ظ…ط·ط§ط¨ظ‚ط©.', resultsTitle: 'ظ†طھط§ط¦ط¬ ط§ظ„ظ…ظˆط±ط¯ظٹظ†',
-      resultsHint: 'ظٹطھط¶ظ…ظ† ظƒظ„ ط¹ط±ط¶ ظ…طµط¯ط±ظ‡ ظˆطھط§ط±ظٹط® ط¢ط®ط± طھط­ظ‚ظ‚ ظ…ظ† ط§ظ„ط³ط¹ط±.',
-      noSuppliers: 'ظ„ط§ ظٹظˆط¬ط¯ ظ…ظˆط±ط¯ظˆظ† ظ…ظˆط«ظ‚ظˆظ† ظ…ظ‡ظٹط¤ظˆظ† ظ„ظ‡ط°ط§ ط§ظ„ط³ظˆظ‚ ط¨ط¹ط¯.',
-      noMatchingOffer: 'ظ„ط§ ظٹظˆط¬ط¯ ط³ط¹ط± ظ…ظ†ط´ظˆط± ظ…ط·ط§ط¨ظ‚ط› طھظˆط§طµظ„ ظ…ط¹ ط§ظ„ظ…ظˆط±ط¯ ظ„ط·ظ„ط¨ ط¹ط±ط¶ ط³ط¹ط±.',
-      quote: 'ط§ط·ظ„ط¨ ط¹ط±ط¶ ط³ط¹ط±', priceDate: 'طھط§ط±ظٹط® ط§ظ„ط³ط¹ط±', lastChecked: 'ط¢ط®ط± طھط­ظ‚ظ‚',
-      perKg: 'ظ„ظƒظ„ ظƒط¬ظ…', orderMass: 'ط§ظ„ظƒظ…ظٹط© ط§ظ„ظ…ط·ظ„ظˆط¨ط©', source: 'ط§ظ„ظ…طµط¯ط±', supplierType: 'ظ†ظˆط¹ ط§ظ„ظ…ظˆط±ط¯',
-      convertedUsing: 'طھظ… ط§ظ„طھط­ظˆظٹظ„ ط¹ط¨ط± {provider}ط› طھط§ط±ظٹط® ط³ط¹ط± ط§ظ„طµط±ظپ: {date}',
-      factory: 'ظ…ظˆظ‚ط¹ ظ…طµظ†ط¹', manufacturer_store: 'ظ…طھط¬ط± ط§ظ„ظ…طµظ†ط¹',
-      authorized_distributor: 'ظ…ظˆط²ط¹ ظ…ط¹طھظ…ط¯', marketplace: 'ط¨ط§ط¦ط¹ ظپظٹ ظ…ظ†طµط©',
-      market: 'ط§ظ„ط³ظˆظ‚', sourceLink: 'ط§ظپطھط­ ظ…طµط¯ط± ط§ظ„ظ…ظˆط±ط¯', fxNote: 'طھظ… ط§ظ„طھط­ظˆظٹظ„ ط¹ط¨ط± {provider}ط› طھط§ط±ظٹط® ط³ط¹ط± ط§ظ„طµط±ظپ: {date}.',
-      originalPrice: 'ط§ظ„ط³ط¹ط± ط§ظ„ظ…ظ†ط´ظˆط± ظ„ط¯ظ‰ ط§ظ„ظ…ظˆط±ط¯', stalePrice: 'طھط¹ط°ط± طھط£ظƒظٹط¯ طµظ„ط§ط­ظٹط© ط§ظ„ط³ط¹ط±ط› طھط¹ط§ظ…ظ„ ظ…ط¹ظ‡ ظƒظ…ط¤ط´ط± ظپظ‚ط·.',
-      invalidResponse: 'ط£ط¹ط§ط¯طھ ط®ط¯ظ…ط© ط§ظ„ظ…ظˆط±ط¯ظٹظ† ط§ط³طھط¬ط§ط¨ط© ط؛ظٹط± طµط§ظ„ط­ط©. ظ„ظ… ظٹطھظ… ط¹ط±ط¶ ط£ط³ط¹ط§ط±.',
-      quantityTooLarge: 'ط§ظ„ط­ط¯ ط§ظ„ط£ظ‚طµظ‰ ظ„ظƒظ…ظٹط© ط§ظ„ط·ظ„ط¨ 10,000 ط·ظ† ظ„ظƒظ„ ظ…ظ‚ط·ط¹.',
-      manualTitle: 'ط£ط³ط¹ط§ط± ظ…ظˆط±ط¯ظٹظƒ', manualHint: 'ط£ط¯ط®ظ„ ط§ظ„ط£ط³ط¹ط§ط± ط§ظ„طھظٹ ط­طµظ„طھ ط¹ظ„ظٹظ‡ط§ ظ…ظ† ط§ظ„ظ…ظˆط±ط¯ظٹظ†. طھط¨ظ‚ظ‰ ط¹ظ„ظ‰ ط¬ظ‡ط§ط²ظƒ ظˆطھط¸ظ‡ط± ط¯ط§ط¦ظ…ط§ظ‹ ظƒط£ط³ط¹ط§ط± ط£ط¯ط®ظ„طھظ‡ط§ ط£ظ†طھ.',
-      manualSupplier: 'ط§ط³ظ… ط§ظ„ظ…ظˆط±ط¯', manualPrice: 'ط§ظ„ط³ط¹ط± ظ„ظƒظ„ ظƒط¬ظ…', manualCurrency: 'ط§ظ„ط¹ظ…ظ„ط©',
-      manualSave: 'ط§ط­ظپط¸ ط§ظ„ط³ط¹ط± ظ„ظ„ظ…ظ‚ط·ط¹ ط§ظ„ظ…ط­ط¯ط¯ ط£ط¹ظ„ط§ظ‡', manualEmpty: 'ظ„ط§ طھظˆط¬ط¯ ط£ط³ط¹ط§ط± ظ…ط­ظپظˆط¸ط©.',
-      manualExport: 'طھطµط¯ظٹط± CSV', manualImport: 'ط§ط³طھظٹط±ط§ط¯ CSV', manualClear: 'ظ…ط³ط­ ط§ظ„ظƒظ„',
-      manualSaved: 'طھظ… ط­ظپط¸ ط§ظ„ط³ط¹ط±.', manualNeedSection: 'ط§ط®طھط± ظ…ظ‚ط·ط¹ظ‹ط§ ظ…ظ† ظ‚ط§ط¦ظ…ط© ط§ظ„ظƒطھط§ظ„ظˆط¬ ط£ظˆظ„ظ‹ط§.',
-      manualNeedSupplier: 'ط£ط¯ط®ظ„ ط§ط³ظ… ط§ظ„ظ…ظˆط±ط¯.', manualNeedPrice: 'ط£ط¯ط®ظ„ ط³ط¹ط±ظ‹ط§ ط£ظƒط¨ط± ظ…ظ† طµظپط±.',
-      manualImported: 'طھظ… ط§ط³طھظٹط±ط§ط¯ {n} ط³ط¹ط±ظ‹ط§ ظˆطھط¬ط§ظˆط² {s}.', manualClearConfirm: 'ط­ط°ظپ ظƒظ„ ط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط±ط¯ظٹظ† ط§ظ„ظ…ط­ظپظˆط¸ط©طں',
-      manualOwn: 'ط³ط¹ط± ط£ط¯ط®ظ„طھظ‡ ط£ظ†طھ', manualEntered: 'ط£ظڈط¯ط®ظ„ ظپظٹ', manualTotal: 'ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„طھظ‚ط¯ظٹط±ظٹ', manualLowest: 'ط§ظ„ط£ظ‚ظ„',
-      manualNoFx: 'ط§ظ„ط£ط³ط¹ط§ط± ط¨ط¹ظ…ظ„ط§طھ ظ…ط®طھظ„ظپط© ظ„ط§ طھظڈط­ظˆظژظ‘ظ„ ظˆظ„ط§ طھظڈظ‚ط§ط±ظ† ط¨ط¨ط¹ط¶ظ‡ط§.',
-      noManualPrices: 'ظ„ط§ طھظˆط¬ط¯ ط£ط³ط¹ط§ط± ظ„ظ„ظ…ظ‚ط§ط±ظ†ط© ط¨ط¹ط¯. ط§ط­ظپط¸ ط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط±ط¯ظٹظ† ط£ط¹ظ„ط§ظ‡ ط«ظ… ظ‚ط§ط±ظ†.',
-      saveError: 'طھط¹ط°ط± ط§ظ„ط­ظپط¸ ط¹ظ„ظ‰ ظ‡ط°ط§ ط§ظ„ط¬ظ‡ط§ط².', privacyLink: 'ط³ظٹط§ط³ط© ط§ظ„ط®طµظˆطµظٹط©',
-      originRejected: 'ظ‡ط°ط§ ط§ظ„طھط·ط¨ظٹظ‚ ط؛ظٹط± ظ…طµط±ظ‘ط­ ظ„ظ‡ ط¨ط§ط³طھط®ط¯ط§ظ… ط®ط¯ظ…ط© ط§ظ„ط£ط³ط¹ط§ط±. ط±ط§ط¬ط¹ ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ط®ط¯ظ…ط©.',
-      frequencyDaily: 'طھط­ط¯ظٹط« ظٹظˆظ…ظٹ', frequencyWeekly: 'طھط­ط¯ظٹط« ط£ط³ط¨ظˆط¹ظٹ', frequencyMonthly: 'طھط­ط¯ظٹط« ط´ظ‡ط±ظٹ',
-      footer: 'آ· ظ…ظ‚ط§ط±ظ†ط© ط£ط³ط¹ط§ط± ط§ظ„ظ…ظˆط±ط¯ظٹظ†',
-      footerNote: 'ط£ط³ط¹ط§ط±ظƒ ظ…طµظ†ظ‘ظپط© ط¨ظˆط¶ظˆط­ آ· ط§ظ„ط£ط³ط¹ط§ط± ط§ظ„ظ…ط¨ط§ط´ط±ط© ظ…ظ† ظ…طµط§ط¯ط± ظ…ظˆط«ظ‚ط© ظپظ‚ط·'
+      uKg: 'كجم', uKgm: 'كجم/م', uM: 'م', uMm: 'مم', uT: 'طن', 
+      kgm: 'كجم/م',
+      tagline: 'أوزان وأسعار المعادن', back: 'العودة لحاسبة الأوزان', eyebrow: 'مقارنة أسعار الموردين',
+      title: 'قارن أسعار المعادن.', lead: 'اختر المقاطع المطلوبة وقارن الأسعار التي حفظتها من مورديك. يظهر لكل سعر مصدره وتاريخه.',
+      policyTitle: 'لا أسعار مخمّنة أو تقديرية',
+      policyText: 'لا يخمّن التطبيق أي سعر. الأسعار التي تدخلها تظهر كأسعار أدخلتها أنت، وأسعار الموردين المباشرة لا تظهر إلا عند ربط مصدر موثق. لا تُضاف تكلفة الشحن والضرائب.',
+      selectionTitle: 'اختر المقاطع والكمية', selectionHint: 'تتم المطابقة مع عروض الموردين للمقاسات القياسية المطابقة فقط.',
+      curUSD: 'USD — دولار أمريكي', curSAR: 'SAR — ريال سعودي', curEUR: 'EUR — يورو', curCNY: 'CNY — يوان صيني',
+      marketLabel: 'سوق المورد', marketGcc: 'السعودية والخليج', marketEurope: 'أوروبا', marketUs: 'الولايات المتحدة',
+      marketChina: 'الصين', marketWorldwide: 'دولي', currencyLabel: 'عملة العرض', profileLabel: 'ابحث في كتالوج الحديد',
+      profilePlaceholder: 'مثال: HEA 200 أو HW 300', profileSelect: 'المقاطع المطابقة',
+      addSection: 'أضف المقطع', selectedTitle: 'المقاطع المختارة للمقارنة', emptySelection: 'لم تختر أي مقطع بعد.',
+      quantityLabel: 'كمية الطلب (طن)', remove: 'حذف', compareButton: 'قارن الأسعار',
+      serviceSetup: 'تستخدم المقارنة الأسعار التي حفظتها أدناه. أسعار الموردين المباشرة غير مربوطة.',
+      chooseProfile: 'اختر مقطعًا قياسيًا أولًا.', duplicateProfile: 'هذا المقطع مضاف مسبقًا.',
+      maxSections: 'يمكن مقارنة 20 مقطعًا كحد أقصى في المرة الواحدة.', invalidQuantity: 'أدخل كمية طلب أكبر من صفر.',
+      apiNotConfigured: 'خدمة الأسعار غير متصلة؛ لم يُطلب أو يُعرض أي سعر مباشر.',
+      loading: 'جارٍ التحقق من الأسعار المنشورة لدى الموردين المهيئين…',
+      requestFailed: 'تعذر جلب الأسعار الموثقة الآن. حاول مرة أخرى لاحقًا.',
+      noResults: 'لا توجد مقاطع مطابقة.', resultsTitle: 'نتائج الموردين',
+      resultsHint: 'يتضمن كل عرض مصدره وتاريخ آخر تحقق من السعر.',
+      noSuppliers: 'لا يوجد موردون موثقون مهيؤون لهذا السوق بعد.',
+      noMatchingOffer: 'لا يوجد سعر منشور مطابق؛ تواصل مع المورد لطلب عرض سعر.',
+      quote: 'اطلب عرض سعر', priceDate: 'تاريخ السعر', lastChecked: 'آخر تحقق',
+      perKg: 'لكل كجم', orderMass: 'الكمية المطلوبة', source: 'المصدر', supplierType: 'نوع المورد',
+      convertedUsing: 'تم التحويل عبر {provider}؛ تاريخ سعر الصرف: {date}',
+      factory: 'موقع مصنع', manufacturer_store: 'متجر المصنع',
+      authorized_distributor: 'موزع معتمد', marketplace: 'بائع في منصة',
+      market: 'السوق', sourceLink: 'افتح مصدر المورد', fxNote: 'تم التحويل عبر {provider}؛ تاريخ سعر الصرف: {date}.',
+      originalPrice: 'السعر المنشور لدى المورد', stalePrice: 'تعذر تأكيد صلاحية السعر؛ تعامل معه كمؤشر فقط.',
+      invalidResponse: 'أعادت خدمة الموردين استجابة غير صالحة. لم يتم عرض أسعار.',
+      quantityTooLarge: 'الحد الأقصى لكمية الطلب 10,000 طن لكل مقطع.',
+      manualTitle: 'أسعار مورديك', manualHint: 'أدخل الأسعار التي حصلت عليها من الموردين. تبقى على جهازك وتظهر دائماً كأسعار أدخلتها أنت.',
+      manualSupplier: 'اسم المورد', manualPrice: 'السعر لكل كجم', manualCurrency: 'العملة',
+      manualSave: 'احفظ السعر للمقطع المحدد أعلاه', manualEmpty: 'لا توجد أسعار محفوظة.',
+      manualExport: 'تصدير CSV', manualImport: 'استيراد CSV', manualClear: 'مسح الكل',
+      manualSaved: 'تم حفظ السعر.', manualNeedSection: 'اختر مقطعًا من قائمة الكتالوج أولًا.',
+      manualNeedSupplier: 'أدخل اسم المورد.', manualNeedPrice: 'أدخل سعرًا أكبر من صفر.',
+      manualImported: 'تم استيراد {n} سعرًا وتجاوز {s}.', manualClearConfirm: 'حذف كل أسعار الموردين المحفوظة؟',
+      manualOwn: 'سعر أدخلته أنت', manualEntered: 'أُدخل في', manualTotal: 'الإجمالي التقديري', manualLowest: 'الأقل',
+      manualNoFx: 'الأسعار بعملات مختلفة لا تُحوَّل ولا تُقارن ببعضها.',
+      noManualPrices: 'لا توجد أسعار للمقارنة بعد. احفظ أسعار الموردين أعلاه ثم قارن.',
+      saveError: 'تعذر الحفظ على هذا الجهاز.', privacyLink: 'سياسة الخصوصية',
+      originRejected: 'هذا التطبيق غير مصرّح له باستخدام خدمة الأسعار. راجع إعدادات الخدمة.',
+      frequencyDaily: 'تحديث يومي', frequencyWeekly: 'تحديث أسبوعي', frequencyMonthly: 'تحديث شهري',
+      footer: '· مقارنة أسعار الموردين',
+      footerNote: 'أسعارك مصنّفة بوضوح · الأسعار المباشرة من مصادر موثقة فقط'
     }
   };
 
@@ -165,17 +165,17 @@
     }
     list.innerHTML = state.manual.map(function (entry) {
       return '<div class="manual-row"><div><strong>' + escapeHtml(profileIds[entry.sectionId].name) + '</strong><small>'
-        + escapeHtml(entry.supplier) + ' آ· ' + escapeHtml(t('manualEntered')) + ' ' + escapeHtml(displayDate(entry.date))
+        + escapeHtml(entry.supplier) + ' · ' + escapeHtml(t('manualEntered')) + ' ' + escapeHtml(displayDate(entry.date))
         + '</small></div><span class="price-figure">' + escapeHtml(money(entry.pricePerKg, entry.currency, 4) + ' / ' + t('uKg')) + '</span>'
         + '<button class="remove-section" type="button" data-remove-manual="' + escapeHtml(entry.id)
-        + '" aria-label="' + escapeHtml(t('remove') + ' ' + entry.supplier) + '">أ—</button></div>';
+        + '" aria-label="' + escapeHtml(t('remove') + ' ' + entry.supplier) + '">×</button></div>';
     }).join('');
   }
 
   function saveManualPrice() {
     var profile = profileIds[$('#profile-picker').value];
     var supplier = $('#manual-supplier').value.trim();
-    var price = Number($('#manual-price').value);
+    var price = Number($('#manual-price').value) / 1000;
     if (!profile) return setStatus(t('manualNeedSection'), 'error');
     if (!supplier) return setStatus(t('manualNeedSupplier'), 'error');
     if (!Number.isFinite(price) || price <= 0) return setStatus(t('manualNeedPrice'), 'error');
@@ -201,7 +201,7 @@
     var rows = ['supplier,sectionId,pricePerKg,currency,date'].concat(state.manual.map(function (entry) {
       return [entry.supplier, entry.sectionId, entry.pricePerKg, entry.currency, entry.date].map(csvCell).join(',');
     }));
-    var blob = new Blob(['ï»؟' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = 'steelflow-supplier-prices.csv';
@@ -238,7 +238,7 @@
     if (file.size > 500000) return setStatus(t('requestFailed'), 'error');
     var reader = new FileReader();
     reader.onload = function () {
-      var rows = parseCsv(String(reader.result).replace(/^ï»؟/, ''));
+      var rows = parseCsv(String(reader.result).replace(/^﻿/, ''));
       var header = (rows.shift() || []).map(function (value) { return value.trim().toLowerCase(); });
       var column = function (name) { return header.indexOf(name.toLowerCase()); };
       var iSupplier = column('supplier'), iSection = column('sectionId'), iPrice = column('pricePerKg'),
@@ -275,7 +275,7 @@
       var sameCurrency = entries.filter(function (other) { return other.currency === entry.currency; });
       var lowest = sameCurrency.length > 1 && sameCurrency[0].id === entry.id;
       return '<article class="price-result-card is-manual"><div class="price-result-copy"><strong>'
-        + escapeHtml(entry.supplier) + '</strong><small>' + escapeHtml(t('manualOwn')) + ' آ· '
+        + escapeHtml(entry.supplier) + '</strong><small>' + escapeHtml(t('manualOwn')) + ' · '
         + escapeHtml(t('manualEntered')) + ' ' + escapeHtml(displayDate(entry.date)) + '</small></div>'
         + '<div class="price-value"><strong>' + escapeHtml(money(entry.pricePerKg, entry.currency, 4))
         + '</strong><small>' + escapeHtml(t('perKg')) + '</small></div><div class="price-source"><span>'
@@ -302,7 +302,7 @@
     state.language = language;
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    document.title = language === 'ar' ? 'ط­ط§ط³ط¨ط© ط§ظ„ظ…ط¹ط§ط¯ظ†' : 'SteelFlow';
+    document.title = language === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator';
     document.querySelectorAll('[data-copy]').forEach(function (element) {
       element.textContent = t(element.dataset.copy);
     });
@@ -317,7 +317,7 @@
   }
 
   function normalizeQuery(value) {
-    return String(value).toLowerCase().replace(/[أ—]/g, 'x').replace(/\bubn\b/g, 'upn').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+    return String(value).toLowerCase().replace(/[×]/g, 'x').replace(/\bubn\b/g, 'upn').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
   }
 
   function renderProfiles() {
@@ -330,7 +330,7 @@
       var mass = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
         .format(profileMass(profile));
       return '<option value="' + escapeHtml(profile.id) + '">\u2066'
-        + escapeHtml(window.steelProfileName(profile.name, state.language)) + ' آ· ' + mass + ' ' + t('kgm') + ' آ· ' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + '\u2069</option>';
+        + escapeHtml(window.steelProfileName(profile.name, state.language)) + ' · ' + mass + ' ' + t('kgm') + ' · ' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + '\u2069</option>';
     }).join('');
     if (!matches.length) {
       var option = document.createElement('option');
@@ -352,13 +352,13 @@
       if (!profile) return '';
       return '<div class="selected-section-row" data-section="' + escapeHtml(profile.id) + '">'
         + '<div class="selected-section-name"><strong>' + escapeHtml(window.steelProfileName(profile.name, state.language)) + '</strong>'
-        + '<small>' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + ' آ· <span dir="ltr">' + escapeHtml(new Intl.NumberFormat(
+        + '<small>' + escapeHtml(window.steelStandardLabel(profile.standard, state.language)) + ' · <span dir="ltr">' + escapeHtml(new Intl.NumberFormat(
           'en-US', { maximumFractionDigits: 2 }).format(profileMass(profile))) + '</span> ' + escapeHtml(t('kgm')) + '</small></div>'
         + '<label><span>' + escapeHtml(t('quantityLabel')) + '</span>'
         + '<input type="number" min="0.001" step="0.001" value="' + escapeHtml(item.quantityTonnes)
         + '" data-quantity-for="' + escapeHtml(profile.id) + '" inputmode="decimal"></label>'
         + '<button class="remove-section" type="button" data-remove-section="' + escapeHtml(profile.id)
-        + '" aria-label="' + escapeHtml(t('remove') + ' ' + window.steelProfileName(profile.name, state.language)) + '">أ—</button></div>';
+        + '" aria-label="' + escapeHtml(t('remove') + ' ' + window.steelProfileName(profile.name, state.language)) + '">×</button></div>';
     }).join('');
   }
 
@@ -450,15 +450,15 @@
         var offers = result.offers.map(function (offer) {
           var typeLabel = copy[state.language][offer.supplierType] || offer.supplierType;
           var frequency = ['daily', 'weekly', 'monthly'].indexOf(offer.updateFrequency) !== -1
-            ? ' آ· ' + t('frequency' + offer.updateFrequency.charAt(0).toUpperCase() + offer.updateFrequency.slice(1)) : '';
-          var checked = offer.checkedAt ? ' آ· ' + t('lastChecked') + ': ' + escapeHtml(displayDate(offer.checkedAt)) : '';
+            ? ' · ' + t('frequency' + offer.updateFrequency.charAt(0).toUpperCase() + offer.updateFrequency.slice(1)) : '';
+          var checked = offer.checkedAt ? ' · ' + t('lastChecked') + ': ' + escapeHtml(displayDate(offer.checkedAt)) : '';
           var exchange = offer.originalCurrency !== offer.currency
-            ? ' آ· ' + t('convertedUsing').replace('{provider}', offer.exchangeRateProvider)
+            ? ' · ' + t('convertedUsing').replace('{provider}', offer.exchangeRateProvider)
               .replace('{date}', displayDate(offer.exchangeRateDate))
             : '';
           return '<article class="price-result-card"><div class="price-result-copy"><strong>'
             + escapeHtml(offer.supplierName) + '</strong><small>' + escapeHtml(typeLabel)
-            + ' آ· ' + escapeHtml(offer.market) + ' آ· ' + t('priceDate') + ': ' + escapeHtml(displayDate(offer.priceDate))
+            + ' · ' + escapeHtml(offer.market) + ' · ' + t('priceDate') + ': ' + escapeHtml(displayDate(offer.priceDate))
             + escapeHtml(frequency) + checked + escapeHtml(exchange) + '</small></div><div class="price-value"><strong>'
             + escapeHtml(new Intl.NumberFormat('en-US', {
               style: 'currency', currency: offer.currency, maximumFractionDigits: 2
@@ -473,7 +473,7 @@
             ? '<a href="' + escapeHtml(supplier.contactUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('quote')) + '</a>'
             : '<span class="quote-badge">' + escapeHtml(t('quote')) + '</span>';
           return '<article class="price-result-card"><div class="price-result-copy"><strong>'
-            + escapeHtml(supplier.name) + '</strong><small>' + escapeHtml(typeLabel) + ' آ· '
+            + escapeHtml(supplier.name) + '</strong><small>' + escapeHtml(typeLabel) + ' · '
             + escapeHtml(t('noMatchingOffer')) + '</small></div><span class="quote-badge">'
             + escapeHtml(t('quote')) + '</span><div class="price-source"><span>'
             + escapeHtml(t('source')) + ': ' + escapeHtml(supplier.sourceLabel || supplier.name)
@@ -482,7 +482,7 @@
         var unavailable = result.unavailable.map(function (supplier) {
           var typeLabel = copy[state.language][supplier.supplierType] || supplier.supplierType;
           return '<article class="price-result-card"><div class="price-result-copy"><strong>'
-            + escapeHtml(supplier.name) + '</strong><small>' + escapeHtml(typeLabel) + ' آ· '
+            + escapeHtml(supplier.name) + '</strong><small>' + escapeHtml(typeLabel) + ' · '
             + escapeHtml(t('requestFailed')) + '</small></div><div class="price-source"><span>'
             + escapeHtml(t('source')) + ': ' + escapeHtml(supplier.name) + '</span><a href="'
             + escapeHtml(supplier.sourceUrl) + '" target="_blank" rel="noopener noreferrer">'
@@ -490,7 +490,7 @@
         }).join('');
         var manualCards = renderManualCards(result.sectionId, result.quantityKg);
         var noMatch = offers || quotes || unavailable || manualCards ? '' : '<p class="selected-empty">' + escapeHtml(t('noMatchingOffer')) + '</p>';
-        return '<div class="section-result"><h3>' + escapeHtml(window.steelProfileName(profile.name, state.language)) + ' آ· '
+        return '<div class="section-result"><h3>' + escapeHtml(window.steelProfileName(profile.name, state.language)) + ' · '
           + escapeHtml(t('orderMass')) + ': ' + escapeHtml(new Intl.NumberFormat(
             'en-US', { maximumFractionDigits: 3 }).format(result.quantityKg / 1000))
           + ' t</h3>' + manualCards + (offers || '') + (quotes || '') + (unavailable || '') + noMatch + '</div>';
@@ -619,4 +619,8 @@
 
   initialize();
 })();
+
+
+
+
 
