@@ -302,12 +302,12 @@
   }, true);
 })();
 
-/* sf-final-en-lock */
+/* sf-clean-exact-en */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
 
-  var EXACT = {
+  var FULL_EXACT = {
     'أوزان المعادن بدقة هندسية.': 'Metal weights, engineered with precision.',
     'أوزان المعادن بدقة هندسية': 'Metal weights, engineered with precision.',
     'اوزان المعادن .بدقة هندسية': 'Metal weights, engineered with precision.',
@@ -315,14 +315,13 @@
     'أوزان الحديد والستانلس والألمنيوم وغيرها': 'Steel, stainless, aluminium weights & more',
     'أوزان وأسعار المعادن': 'Metal weights & prices',
     'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
+    'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.': 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
     'حاسبة التقطيع والهالك': 'Cutting & waste calculator',
     'مقارنة أسعار الموردين': 'Compare supplier prices',
     'نظام الوحدات': 'Measurement system',
     'متري · مم / م / كجم': 'Metric · mm / m / kg',
     'متري - مم / م / كجم': 'Metric - mm / m / kg',
     'المفضلة - الأخيرة': 'Favorites - Recent',
-    'المفضلة': 'Favorites',
-    'الأخيرة': 'Recent',
     'ما المعدن الذي تحسبه؟': 'Which metal are you calculating?',
     'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.': 'Choose a category to reach the right section and size.',
     'الجسور ومقاطع I / H': 'I / H Beams & Sections',
@@ -331,6 +330,12 @@
     'الصفائح والبليت': 'Plates & Sheets',
     'القضبان الدائرية وحديد التسليح': 'Round Bars & Rebar',
     'جاهز للحساب': 'Ready to calculate',
+    'العودة لحاسبة الأوزان': 'Back to weight calculator',
+    'لا أسعار مخمنة أو تقديرية': 'No guessed or estimated prices',
+    'سوق المورد': 'Supplier market',
+    'الولايات المتحدة': 'United States',
+    'عملة العرض': 'Display currency',
+    'ابحث في كتالوج الحديد': 'Search steel catalog',
     'الخصوصية': 'Privacy',
     'النسخ الاحتياطي': 'Backup',
     'تثبيت التطبيق': 'Install app',
@@ -341,12 +346,12 @@
     'القص': 'Cutting'
   };
 
-  var PHRASES = [
-    ['أوزان المعادن', 'Metal weights,'],
-    ['اوزان المعادن', 'Metal weights,'],
-    ['.بدقة هندسية', 'engineered with precision.'],
-    ['بدقة هندسية.', 'engineered with precision.'],
-    ['بدقة هندسية', 'engineered with precision'],
+  var SUB_EXACT = [
+    ['اليابانية JIS والصينية', 'Japanese JIS & Chinese'],
+    ['والأمريكية', 'and American'],
+    ['والبريطانية', 'and British'],
+    ['والأوروبية', 'and European'],
+    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
     ['للبيرلنات', 'for purlins'],
     ['وقنوات', 'and channels'],
     ['وستانلس وألمنيوم', 'stainless & aluminium'],
@@ -357,16 +362,6 @@
     ['حديد التسليح', 'Rebar'],
     ['والأنابيب', 'and Pipes'],
     ['والبليت', 'and Plates'],
-    ['اليابانية', 'Japanese'],
-    ['والصينية', 'and Chinese'],
-    ['الصينية', 'Chinese'],
-    ['والأمريكية', 'and American'],
-    ['الأمريكية', 'American'],
-    ['والبريطانية', 'and British'],
-    ['البريطانية', 'British'],
-    ['والأوروبية', 'and European'],
-    ['الأوروبية', 'European'],
-    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
     ['مقطع', 'sections'],
     ['متري', 'Metric'],
     ['مم / م / كجم', 'mm / m / kg']
@@ -385,35 +380,33 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyFinal(lang);
+    applyClean(lang);
   }
 
-  function translateString(raw) {
+  function translateNodeText(raw) {
     if (!raw || typeof raw !== 'string') return raw;
     var trimmed = raw.trim();
     if (!trimmed) return raw;
     if (trimmed === 'English' || trimmed === 'العربية' || trimmed === 'English ✓' || trimmed === 'العربية ✓') return raw;
     if (!/[؀-ۿ]/.test(raw)) return raw;
 
-    if (EXACT[trimmed]) {
-      return raw.replace(trimmed, EXACT[trimmed]);
+    // إذا كان النص قد تُرجم مسبقاً إلى الإنجليزية ولا يحتوي على عربي، نتركه كما هو دون لمس
+    if (FULL_EXACT[trimmed]) {
+      return raw.replace(trimmed, FULL_EXACT[trimmed]);
     }
 
     var out = raw;
-    for (var i = 0; i < PHRASES.length; i++) {
-      var ar = PHRASES[i][0];
-      var en = PHRASES[i][1];
+    for (var i = 0; i < SUB_EXACT.length; i++) {
+      var ar = SUB_EXACT[i][0];
+      var en = SUB_EXACT[i][1];
       if (out.indexOf(ar) !== -1) {
         out = out.split(ar).join(en);
       }
     }
-
-    // إزالة حرف العطف العربي "و" إذا جاء مفصولاً بمسافات أو فواصل
-    out = out.replace(/(s|،)+و(s|,)+/g, ', ').replace(/s+وs+/g, ' and ');
     return out;
   }
 
-  function sweepAll() {
+  function runEnglishPass() {
     if (getLang() !== 'en') return;
     var root = document.body || document.documentElement;
     if (!root) return;
@@ -424,7 +417,7 @@
       if (!node.nodeValue || !node.parentElement) continue;
       var tag = node.parentElement.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') continue;
-      var next = translateString(node.nodeValue);
+      var next = translateNodeText(node.nodeValue);
       if (next !== node.nodeValue) {
         node.nodeValue = next;
       }
@@ -432,13 +425,13 @@
 
     document.querySelectorAll('option, [title], [placeholder], [aria-label]').forEach(function (el) {
       if (el.tagName === 'OPTION' && typeof el.textContent === 'string') {
-        var trOpt = translateString(el.textContent);
+        var trOpt = translateNodeText(el.textContent);
         if (trOpt !== el.textContent) el.textContent = trOpt;
       }
       ['title', 'placeholder', 'aria-label'].forEach(function (attr) {
         var val = el.getAttribute(attr);
         if (val) {
-          var trAttr = translateString(val);
+          var trAttr = translateNodeText(val);
           if (trAttr !== val) el.setAttribute(attr, trAttr);
         }
       });
@@ -449,7 +442,37 @@
     }
   }
 
-  function applyFinal(lang) {
+  function moveThemeToPrivacyFooter() {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
+    var themeBtn = null;
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.closest && b.closest('footer')) continue;
+      var info = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '') + ' ' + (b.title || '')).toLowerCase();
+      var txt = (b.textContent || '').trim();
+      var isTheme = info.indexOf('theme') !== -1 || info.indexOf('dark') !== -1 || info.indexOf('mode') !== -1 || txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️';
+      if (isTheme && txt.indexOf('English') === -1 && txt.indexOf('العربية') === -1) {
+        themeBtn = b;
+        break;
+      }
+    }
+
+    var target = null;
+    var els = document.querySelectorAll('footer, section, div, aside, nav');
+    for (var j = 0; j < els.length; j++) {
+      var s = els[j].textContent || '';
+      if ((s.indexOf('Privacy') !== -1 || s.indexOf('الخصوصية') !== -1) &&
+          (s.indexOf('Backup') !== -1 || s.indexOf('النسخ الاحتياطي') !== -1)) {
+        target = els[j];
+      }
+    }
+
+    if (themeBtn && target && !target.contains(themeBtn)) {
+      target.appendChild(themeBtn);
+    }
+  }
+
+  function applyClean(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -460,8 +483,9 @@
       document.body.setAttribute('dir', dir);
     }
     if (active === 'en') {
-      sweepAll();
+      runEnglishPass();
     }
+    moveThemeToPrivacyFooter();
   }
 
   document.addEventListener('click', function (ev) {
@@ -479,12 +503,13 @@
     }
   }, true);
 
-  applyFinal(getLang());
-  setTimeout(function () { applyFinal(getLang()); }, 300);
+  applyClean(getLang());
+  setTimeout(function () { applyClean(getLang()); }, 300);
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      if (getLang() === 'en') sweepAll();
+      if (getLang() === 'en') runEnglishPass();
+      moveThemeToPrivacyFooter();
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
@@ -492,7 +517,7 @@
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyFinal(getLang()); }
+    apply: function () { applyClean(getLang()); }
   };
 })();
-/**/ // sf-final-en-lock-end
+/**/ // sf-clean-exact-en-end
