@@ -467,3 +467,75 @@
   }
 })();
 /**/ // sf-ar-full-pages-end
+
+/* sf-rtl-desktop-fix */
+(function () {
+  var AR_MAP = {
+    'Calculator': 'الحاسبة',
+    'Tables': 'الجداول',
+    'Tools': 'الأدوات',
+    'Prices': 'الأسعار',
+    'Cutting': 'القص',
+    'Install app': 'تثبيت التطبيق',
+    'Compare supplier prices': 'مقارنة أسعار الموردين',
+    'Cutting & waste calculator': 'حاسبة التقطيع والهالك',
+    'Measurement system': 'نظام الوحدات',
+    'Which metal are you calculating?': 'ما المعدن الذي تحسبه؟',
+    'Choose a category to reach the right section and size.': 'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.',
+    'Engineering reference for metal weights': 'مرجع هندسي لأوزان المعادن',
+    'Metal weights, engineered with precision.': 'أوزان المعادن بدقة هندسية.'
+  };
+
+  function ensureRtlStyle() {
+    var id = 'sf-rtl-direction-rule';
+    var st = document.getElementById(id);
+    if (!st) {
+      st = document.createElement('style');
+      st.id = id;
+      document.head.appendChild(st);
+    }
+    st.textContent = 'html[lang="ar"], html[lang="ar"] body { direction: rtl !important; text-align: right; } html[lang="en"], html[lang="en"] body { direction: ltr !important; }';
+  }
+
+  function applyArabicLabelsAndDir() {
+    var lang = (window.SteelFlowLang && window.SteelFlowLang.get) ? window.SteelFlowLang.get() : (document.documentElement.getAttribute('lang') || 'en');
+    ensureRtlStyle();
+    if (lang !== 'ar') return;
+
+    if (document.documentElement) {
+      document.documentElement.setAttribute('lang', 'ar');
+      document.documentElement.setAttribute('dir', 'rtl');
+    }
+    if (document.body) {
+      document.body.setAttribute('dir', 'rtl');
+    }
+
+    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue) continue;
+      var trimmed = n.nodeValue.trim();
+      if (trimmed && AR_MAP[trimmed]) {
+        n.nodeValue = n.nodeValue.replace(trimmed, AR_MAP[trimmed]);
+      }
+    }
+  }
+
+  var prevApply = window.SteelFlowLang && window.SteelFlowLang.apply;
+  if (window.SteelFlowLang) {
+    window.SteelFlowLang.apply = function () {
+      if (prevApply) prevApply();
+      applyArabicLabelsAndDir();
+    };
+  }
+
+  applyArabicLabelsAndDir();
+  if (document.body && window.MutationObserver) {
+    var obs = new MutationObserver(function () {
+      var cur = (window.SteelFlowLang && window.SteelFlowLang.get) ? window.SteelFlowLang.get() : (document.documentElement.getAttribute('lang') || 'en');
+      if (cur === 'ar') applyArabicLabelsAndDir();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+/**/ // sf-rtl-desktop-fix-end
