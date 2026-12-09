@@ -165,7 +165,11 @@
   }
 
   function t(key) {
-    return copy[state.language][key] || copy.en[key] || key;
+    var explicitAr = false;
+    try { explicitAr = (localStorage.getItem('sf_user_explicit_lang') === 'ar'); } catch (e) {}
+    var activeLang = explicitAr ? 'ar' : 'en';
+    var dict = copy[activeLang] || copy.en;
+    return dict[key] || copy.en[key] || key;
   }
 
   function escapeHtml(value) {

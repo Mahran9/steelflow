@@ -302,35 +302,38 @@
   }, true);
 })();
 
-/* sf-clean-controller-v1 */
+/* sf-en-default-sync-v3 */
 (function () {
   var KEY = 'sf_official_lang';
-  var DEF = 'en';
+  var EXPLICIT_KEY = 'sf_user_explicit_lang';
 
   function getLang() {
     try {
-      var v = localStorage.getItem(KEY);
-      if (v === 'ar' || v === 'en') return v;
+      if (localStorage.getItem(EXPLICIT_KEY) === 'ar') return 'ar';
+      if (localStorage.getItem(EXPLICIT_KEY) === 'en') return 'en';
     } catch (e) {}
-    return DEF;
+    return 'en';
   }
 
-  function setLang(lang) {
-    if (lang !== 'ar' && lang !== 'en') return;
+  function setLang(lang, isExplicit) {
+    var target = (lang === 'ar') ? 'ar' : 'en';
     try {
-      localStorage.setItem(KEY, lang);
+      localStorage.setItem(KEY, target);
+      if (isExplicit) {
+        localStorage.setItem(EXPLICIT_KEY, target);
+      }
     } catch (e) {}
-    applyState(lang);
+    applyAll(target);
   }
 
-  function syncTabTitle(lang) {
-    var nextTitle = (lang === 'ar') ? 'SteelFlow — أوزان المعادن والمقاطع' : 'SteelFlow — Metal Weights & Sections';
-    if (document.title !== nextTitle) {
-      document.title = nextTitle;
+  function syncTitle(lang) {
+    var desired = (lang === 'ar') ? 'SteelFlow — أوزان المعادن والمقاطع' : 'SteelFlow — Metal Weights & Sections';
+    if (document.title !== desired) {
+      document.title = desired;
     }
   }
 
-  function moveThemeToggleToBottom() {
+  function moveThemeToBottom() {
     var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
     var themeBtn = null;
     for (var i = 0; i < btns.length; i++) {
@@ -360,7 +363,7 @@
     }
   }
 
-  function applyState(lang) {
+  function applyAll(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -370,8 +373,8 @@
     if (document.body) {
       document.body.setAttribute('dir', dir);
     }
-    syncTabTitle(active);
-    moveThemeToggleToBottom();
+    syncTitle(active);
+    moveThemeToBottom();
   }
 
   document.addEventListener('click', function (ev) {
@@ -379,31 +382,31 @@
     if (!el) return;
     var exp = el.getAttribute('data-lang') || el.getAttribute('data-lang-option') || el.getAttribute('value');
     if (exp === 'ar' || exp === 'en') {
-      setLang(exp);
+      setLang(exp, true);
       return;
     }
     if (el.children.length === 0) {
       var txt = (el.textContent || '').trim();
-      if (txt === 'English' || txt === 'English ✓') setLang('en');
-      else if (txt === 'العربية' || txt === 'العربية ✓') setLang('ar');
+      if (txt === 'English' || txt === 'English ✓') setLang('en', true);
+      else if (txt === 'العربية' || txt === 'العربية ✓') setLang('ar', true);
     }
   }, true);
 
-  applyState(getLang());
-  setTimeout(function () { applyState(getLang()); }, 300);
+  applyAll(getLang());
+  setTimeout(function () { applyAll(getLang()); }, 300);
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      syncTabTitle(getLang());
-      moveThemeToggleToBottom();
+      syncTitle(getLang());
+      moveThemeToBottom();
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   window.SteelFlowLang = {
     get: getLang,
-    set: setLang,
-    apply: function () { applyState(getLang()); }
+    set: function (l) { setLang(l, true); },
+    apply: function () { applyAll(getLang()); }
   };
 })();
-/**/ // sf-clean-controller-v1-end
+/**/ // sf-en-default-sync-v3-end
