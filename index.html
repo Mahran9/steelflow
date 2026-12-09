@@ -8,7 +8,7 @@
   <meta name="description" content="A practical calculator for standard and custom steel section weights.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SteelFlow">
-  <title>SteelFlow</title>
+  <title>SteelFlow — Metal Weights & Sections</title>
   <script src="./lang-init.js"></script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
@@ -27,23 +27,23 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="SteelFlow">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong data-brand>SteelFlow</strong><small data-i18n="brandTag">أوزان المعادن</small></span>
+      <span><strong data-brand>SteelFlow</strong><small data-i18n="brandTag">Steel, stainless, aluminium and more</small></span>
     </a>
     <div class="top-actions">
-      <span class="offline-label"><i aria-hidden="true"></i><span data-i18n="ready">جاهز للحساب</span></span>
+      <span class="offline-label"><i aria-hidden="true"></i><span data-i18n="ready">Ready to calculate</span></span>
       <button class="text-button" id="language-toggle" type="button" aria-label="Switch language">EN</button>
-      <button class="install-button" id="install-app" type="button" data-i18n="install">تثبيت التطبيق</button>
+      <button class="install-button" id="install-app" type="button" data-i18n="install">Install app</button>
     </div>
   </header>
 
   <main>
     <section class="intro">
       <div>
-        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">مرجع هندسي لأوزان المعادن</span></p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">Engineering reference for metal weights</span></p>
         <h1 data-i18n="headline">أوزان المعادن<br>بدقة هندسية.</h1>
-        <p class="intro-text" data-i18n="introText">حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.</p>
+        <p class="intro-text" data-i18n="introText">Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.</p>
         <a class="intro-compare-link" href="./prices.html" data-i18n="comparePrices">Compare supplier prices</a>
-        <a class="intro-compare-link" href="./cutting.html" data-i18n="cuttingLink">حاسبة التقطيع والهالك</a>
+        <a class="intro-compare-link" href="./cutting.html" data-i18n="cuttingLink">Cutting & waste calculator</a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <svg viewBox="0 0 220 200" focusable="false">
@@ -68,14 +68,14 @@
     </section>
 
     <section id="quick-section" class="quick-section" hidden>
-      <h2 class="quick-title"><span data-i18n="fav">المفضلة</span> · <span data-i18n="recent">الأخيرة</span></h2>
+      <h2 class="quick-title"><span data-i18n="fav">Favourites</span> · <span data-i18n="recent">Recent</span></h2>
       <div id="quick-list" class="quick-list"></div>
     </section>
 
     <section class="categories-section" aria-labelledby="categories-title">
       <div class="section-heading">
         <span class="step-number">01</span>
-        <div><h2 id="categories-title" data-i18n="categoriesTitle">ما المعدن الذي تحسبه؟</h2>
+        <div><h2 id="categories-title" data-i18n="categoriesTitle">Which metal are you calculating?</h2>
           <p data-i18n="categoriesHint">اختر الفئة للوصول إلى المقطع والمقاس المناسبين.</p></div>
       </div>
       <div id="category-list" class="category-list"></div>
@@ -84,7 +84,7 @@
     <section id="catalog-section" class="catalog-section" aria-labelledby="catalog-title" hidden>
       <div class="section-heading catalog-heading">
         <span class="step-number">02</span>
-        <div><h2 id="catalog-title" data-i18n="catalogTitle">اختر المقطع</h2>
+        <div><h2 id="catalog-title" data-i18n="catalogTitle">Choose a section</h2>
           <p id="category-description"></p></div>
       </div>
       <div class="catalog-tools">
@@ -102,7 +102,7 @@
     <section id="calculator-section" class="calculator-section" aria-labelledby="calculator-title" hidden>
       <div class="section-heading calculator-heading">
         <span class="step-number">03</span>
-        <div><h2 id="calculator-title" data-i18n="calculatorTitle">أدخل بيانات القطعة</h2>
+        <div><h2 id="calculator-title" data-i18n="calculatorTitle">Enter piece details</h2>
           <p id="selection-description"></p></div>
       </div>
       <div class="calculator-card">
@@ -111,10 +111,10 @@
           <div><strong id="selected-name"></strong><small id="selected-mass"></small></div>
         </div>
         <details id="section-details" class="section-details" open hidden>
-          <summary data-i18n="detailsTitle">خصائص المقطع</summary>
+          <summary data-i18n="detailsTitle">Section properties</summary>
           <div id="details-grid" class="details-grid"></div>
-          <a id="tools-link" class="inline-link" href="./tools.html" data-i18n="toolsLink">حوّل وزنًا إلى طول</a>
-          <a id="report-link" class="inline-link" href="#" data-i18n="reportIssue" hidden>أبلغ عن خطأ</a>
+          <a id="tools-link" class="inline-link" href="./tools.html" data-i18n="toolsLink">Convert a weight to length or bar count</a>
+          <a id="report-link" class="inline-link" href="#" data-i18n="reportIssue" hidden>Report an error in this section</a>
         </details>
         <div id="material-box" class="material-box" hidden>
           <label><span data-i18n="material">المادة</span>
@@ -128,7 +128,7 @@
           <div><span data-i18n="unitWeight">وزن المتر الواحد</span><strong id="unit-weight">—</strong></div>
           <div><span data-i18n="totalWeight">الوزن الكلي لهذه القطع</span><strong id="calculated-weight">—</strong></div>
         </div>
-        <p class="tolerance-note" data-i18n="toleranceNote">الوزن الفعلي قد يختلف عن النظري.</p>
+        <p class="tolerance-note" data-i18n="toleranceNote">Actual mill weight can differ from theoretical by about ±5 % within rolling tolerances.</p>
         <div class="price-box">
           <label><span data-i18n="pricePerKg">سعر الكيلو</span>
             <input id="price-per-kg" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00"></label>
@@ -140,52 +140,52 @@
           <div><span id="unit-cost-label" data-i18n="unitCost">تكلفة المتر الواحد</span><strong id="unit-cost">—</strong></div>
           <div><span data-i18n="totalCost">التكلفة الإجمالية</span><strong id="total-cost">—</strong></div>
         </div>
-        <button id="save-result" class="save-result" type="button" data-i18n="saveResult">أضف النتيجة للسجل</button>
-        <button id="cancel-edit" class="text-button ghost" type="button" data-i18n="cancelEdit" hidden>إلغاء التعديل</button>
+        <button id="save-result" class="save-result" type="button" data-i18n="saveResult">Add result to list</button>
+        <button id="cancel-edit" class="text-button ghost" type="button" data-i18n="cancelEdit" hidden>Cancel edit</button>
       </div>
     </section>
 
     <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
       <div class="section-heading results-heading">
         <span class="step-number">04</span>
-        <div><h2 id="results-title" data-i18n="resultsTitle">نتائجك</h2>
+        <div><h2 id="results-title" data-i18n="resultsTitle">Your results</h2>
           <p data-i18n="resultsHint">احتفظ بعدة حسابات واجمع أوزانها عند الحاجة.</p></div>
-        <button class="text-button" id="share-results" type="button" data-i18n="shareResults">نسخ / مشاركة</button>
-        <button class="text-button" id="share-image" type="button" data-i18n="shareImage">صورة</button>
-        <button class="text-button clear-button" id="clear-results" type="button" data-i18n="clearResults">مسح السجل</button>
+        <button class="text-button" id="share-results" type="button" data-i18n="shareResults">Copy / share</button>
+        <button class="text-button" id="share-image" type="button" data-i18n="shareImage">Image</button>
+        <button class="text-button clear-button" id="clear-results" type="button" data-i18n="clearResults">Clear list</button>
       </div>
       <div class="project-bar">
         <label><span data-i18n="project">المشروع</span><select id="project-select"></select></label>
         <div class="project-actions">
-          <button class="text-button" id="project-new" type="button" data-i18n="projectNew">جديد</button>
-          <button class="text-button" id="project-rename" type="button" data-i18n="projectRename">إعادة تسمية</button>
-          <button class="text-button" id="project-duplicate" type="button" data-i18n="projectDuplicate">تكرار</button>
-          <button class="text-button clear-button" id="project-delete" type="button" data-i18n="projectDelete">حذف</button>
-          <a class="text-button quote-link" href="./quote.html" data-i18n="makeQuote">عرض السعر</a>
+          <button class="text-button" id="project-new" type="button" data-i18n="projectNew">New</button>
+          <button class="text-button" id="project-rename" type="button" data-i18n="projectRename">Rename</button>
+          <button class="text-button" id="project-duplicate" type="button" data-i18n="projectDuplicate">Duplicate</button>
+          <button class="text-button clear-button" id="project-delete" type="button" data-i18n="projectDelete">Delete</button>
+          <a class="text-button quote-link" href="./quote.html" data-i18n="makeQuote">Quotation</a>
         </div>
       </div>
       <div id="results-list" class="results-list"></div>
-      <div class="grand-weight"><span data-i18n="combinedWeight">مجموع الأوزان</span><strong id="combined-weight">—</strong></div>
-      <div class="grand-weight" id="combined-cost-row" hidden><span data-i18n="combinedCost">مجموع التكلفة</span><strong id="combined-cost">—</strong></div>
+      <div class="grand-weight"><span data-i18n="combinedWeight">Combined weight</span><strong id="combined-weight">—</strong></div>
+      <div class="grand-weight" id="combined-cost-row" hidden><span data-i18n="combinedCost">Combined cost</span><strong id="combined-cost">—</strong></div>
     </section>
 
     <section class="trust-strip">
-      <div><span class="trust-mark">EN</span><span data-i18n="enSource">مقاطع أوروبية · EN 10365</span></div>
-      <div><span class="trust-mark">AISC</span><span data-i18n="aiscSource">مقاطع W · قاعدة v16.0</span></div>
-      <div><span class="trust-mark">GB/T</span><span data-i18n="chinaSource">مقاطع صينية HW / HM / HN · GB/T 11263</span></div>
-      <div><span class="trust-mark">7,850</span><span data-i18n="densityNote">كجم/م³ · كثافة الصلب النظرية</span></div>
+      <div><span class="trust-mark">EN</span><span data-i18n="enSource">European sections · EN 10365</span></div>
+      <div><span class="trust-mark">AISC</span><span data-i18n="aiscSource">Selected W shapes · AISC v16.0</span></div>
+      <div><span class="trust-mark">GB/T</span><span data-i18n="chinaSource">Chinese HW / HM / HN · GB/T 11263</span></div>
+      <div><span class="trust-mark">7,850</span><span data-i18n="densityNote">kg/m³ · theoretical steel density</span></div>
     </section>
     <p class="disclaimer" data-i18n="disclaimer">الأوزان القياسية اسمية وقد تختلف حسب المصنع. الأشكال المحسوبة من الأبعاد تقديرية ولا تشمل تفاوتات التصنيع. المقاطع المجوفة تحتسب أنصاف أقطار الزوايا القياسية (EN 10219) أما الزوايا والقنوات فلا تشملها، وهي للاسترشاد وليست للتصميم الإنشائي.</p>
   </main>
 
-  <footer class="footer"><span><span data-brand>SteelFlow</span> <span data-i18n="footerLabel">· حاسبة أوزان المعادن</span></span>
+  <footer class="footer"><span><span data-brand>SteelFlow</span> <span data-i18n="footerLabel">· Metals weight calculator</span></span>
     <a href="https://www.aisc.org/aisc/publications/steel-construction-manual/shapes-database-v160/" target="_blank" rel="noopener noreferrer" data-i18n="aiscLink">مصدر مقاطع AISC W</a>
     <span class="backup-row">
-      <button class="text-button" id="backup-export" type="button" data-i18n="backupExport">نسخة احتياطية</button>
-      <label class="text-button"><span data-i18n="backupImport">استعادة</span><input id="backup-import" type="file" accept=".json,application/json" hidden></label>
+      <button class="text-button" id="backup-export" type="button" data-i18n="backupExport">Backup</button>
+      <label class="text-button"><span data-i18n="backupImport">Restore</span><input id="backup-import" type="file" accept=".json,application/json" hidden></label>
     </span>
-    <a class="footer-link" href="./privacy.html" data-i18n="privacyLink">سياسة الخصوصية</a>
-    <a class="footer-link" id="support-link" href="#" data-i18n="supportLink" hidden>تواصل معنا</a>
+    <a class="footer-link" href="./privacy.html" data-i18n="privacyLink">Privacy policy</a>
+    <a class="footer-link" id="support-link" href="#" data-i18n="supportLink" hidden>Contact us</a>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

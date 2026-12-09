@@ -302,7 +302,7 @@
   }, true);
 })();
 
-/* sf-complete-en-and-layout-v4 */
+/* sf-final-en-sync-v5 */
 (function () {
   var EXPLICIT_KEY = 'sf_user_explicit_lang';
   var LEGACY_KEY = 'sf_official_lang';
@@ -333,7 +333,7 @@
     }
   }
 
-  function moveThemeToggle() {
+  function moveThemeToBottom() {
     var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
     var themeBtn = null;
     for (var i = 0; i < btns.length; i++) {
@@ -374,7 +374,7 @@
       document.body.setAttribute('dir', dir);
     }
     syncTitle(active);
-    moveThemeToggle();
+    moveThemeToBottom();
   }
 
   document.addEventListener('click', function (ev) {
@@ -398,7 +398,7 @@
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
       syncTitle(getLang());
-      moveThemeToggle();
+      moveThemeToBottom();
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
@@ -409,4 +409,4 @@
     apply: function () { applyAll(getLang()); }
   };
 })();
-/**/ // sf-complete-en-and-layout-v4-end
+/**/ // sf-final-en-sync-v5-end
