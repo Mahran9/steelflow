@@ -331,113 +331,153 @@
   }
 })();
 
-/* sf-en-official-lock */
+/* sf-unified-fix */
 (function () {
-  var KEY = 'sf_official_lang';
-  var DEF = 'en';
+  var LANG_KEY = 'sf_official_lang';
+  var DEFAULT_LANG = 'en';
 
-  function getOfficialLang() {
+  var AR_TO_EN = {
+    'أوزان المعادن بدقة هندسية': 'Metal weights, engineered with precision.',
+    '.بدقة هندسية': 'Metal weights, engineered with precision.',
+    'أوزان المعادن': 'Metal weights,',
+    'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
+    'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.': 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
+    'حاسبة التقطيع والهالك': 'Cutting & waste calculator',
+    'مقارنة أسعار الموردين': 'Compare supplier prices',
+    'نظام الوحدات': 'Measurement system',
+    'ما المعدن الذي تحسبه؟': 'Which metal are you calculating?',
+    'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.': 'Choose a category to reach the right section and size.',
+    'الجسور ومقاطع I / H': 'I / H Beams & Sections',
+    'I / H الجسور ومقاطع': 'I / H Beams & Sections',
+    'القنوات والمقاطع U': 'U Channels & Sections',
+    'U القنوات والمقاطع': 'U Channels & Sections',
+    'القطاعات المجوفة والأنابيب': 'Hollow Sections & Pipes',
+    'جاهز للحساب': 'Ready to calculate',
+    'تثبيت التطبيق': 'Install app',
+    'الحاسبة': 'Calculator',
+    'الجداول': 'Tables',
+    'الأدوات': 'Tools',
+    'الأسعار': 'Prices',
+    'القص': 'Cutting'
+  };
+
+  var EN_TO_AR = {};
+  Object.keys(AR_TO_EN).forEach(function (arKey) {
+    EN_TO_AR[AR_TO_EN[arKey]] = arKey;
+  });
+
+  function getLang() {
     try {
-      var v = localStorage.getItem(KEY);
+      var v = localStorage.getItem(LANG_KEY);
       if (v === 'ar' || v === 'en') return v;
     } catch (e) {}
-    return DEF;
+    return DEFAULT_LANG;
   }
 
-  function setOfficialLang(lang) {
+  function setLang(lang) {
     if (lang !== 'ar' && lang !== 'en') return;
     try {
-      localStorage.setItem(KEY, lang);
-      localStorage.setItem('lang', lang);
-      localStorage.setItem('locale', lang);
+      localStorage.setItem(LANG_KEY, lang);
     } catch (e) {}
-    enforceLang(lang);
+    applyAll(lang);
   }
 
-  function syncMenuCheckmark(lang) {
-    var items = document.querySelectorAll('a, button, div, li, span');
-    items.forEach(function (el) {
-      var txt = (el.textContent || '').trim();
-      if (txt === 'English' || txt === 'English ✓' || txt.indexOf('English') === 0) {
-        if (txt.length <= 15) {
-          el.textContent = (lang === 'en') ? 'English ✓' : 'English';
-        }
-      } else if (txt === 'العربية' || txt === 'العربية ✓' || txt.indexOf('العربية') === 0) {
-        if (txt.length <= 15) {
-          el.textContent = (lang === 'ar') ? 'العربية ✓' : 'العربية';
-        }
-      }
-    });
-  }
-
-  function enforceLang(lang) {
-    var active = (lang === 'ar') ? 'ar' : 'en';
-    var dir = (active === 'ar') ? 'rtl' : 'ltr';
-
-    if (document.documentElement) {
-      document.documentElement.setAttribute('lang', active);
-      document.documentElement.setAttribute('dir', dir);
-    }
-    if (document.body) {
-      document.body.setAttribute('dir', dir);
-      document.body.classList.toggle('lang-ar', active === 'ar');
-      document.body.classList.toggle('lang-en', active === 'en');
-    }
-
-    var styleId = 'sf-dir-lock-style';
+  function fixHeaderAndTheme() {
+    var styleId = 'sf-header-theme-clean-css';
     var st = document.getElementById(styleId);
     if (!st) {
       st = document.createElement('style');
       st.id = styleId;
       document.head.appendChild(st);
     }
-    st.textContent =
-      'html[lang="en"], html[lang="en"] body { direction: ltr !important; }' +
-      'html[lang="ar"], html[lang="ar"] body { direction: rtl !important; }';
+    // إبقاء الهيدر نظيفاً وإعادة زر الوضع الليلي إلى الأسفل دون مساس بالألوان أو الأنميشن أو التصميم
+    st.textContent = [
+      'header [data-theme-toggle], header .theme-toggle, header #theme-toggle, header .btn-theme { display: none !important; }',
+      'html[lang="en"], html[lang="en"] body { direction: ltr !important; }',
+      'html[lang="ar"], html[lang="ar"] body { direction: rtl !important; }'
+    ].join('
+');
 
-    syncMenuCheckmark(active);
+    // إزالة أي علامة صح دخيالة أضيفت كنص داخل عناصر الهيدر
+    document.querySelectorAll('header a, header button, header span, header div').forEach(function (el) {
+      if (el.children.length === 0 && typeof el.textContent === 'string' && el.textContent.indexOf('✓') !== -1) {
+        el.textContent = el.textContent.replace(/s*✓s*/g, '').trim();
+      }
+    });
   }
 
-  document.addEventListener('click', function (ev) {
-    var target = ev.target;
-    if (!target) return;
-    var node = target.closest ? target.closest('a, button, div, li, span, [data-lang]') : target;
-    if (!node) return;
+  function translateTextNodes(lang) {
+    var map = (lang === 'en') ? AR_TO_EN : EN_TO_AR;
+    var root = document.body || document.documentElement;
+    if (!root) return;
 
-    var attrLang = node.getAttribute && (node.getAttribute('data-lang') || node.getAttribute('lang'));
-    if (attrLang === 'ar' || attrLang === 'en') {
-      setOfficialLang(attrLang);
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue) continue;
+      var raw = n.nodeValue.trim();
+      if (!raw) continue;
+      if (map[raw]) {
+        n.nodeValue = n.nodeValue.replace(raw, map[raw]);
+      }
+    }
+  }
+
+  function applyAll(lang) {
+    var active = (lang === 'ar') ? 'ar' : 'en';
+    var h = document.documentElement;
+    if (h) {
+      h.setAttribute('lang', active);
+      h.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
+    }
+    if (document.body) {
+      document.body.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
+      document.body.classList.toggle('lang-ar', active === 'ar');
+      document.body.classList.toggle('lang-en', active === 'en');
+    }
+    fixHeaderAndTheme();
+    translateTextNodes(active);
+  }
+
+  // لا نبدّل اللغة عند فتح قائمة الكرة؛ نبدّل فقط عند اختيار لغة محددة صراحةً
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-lang], [data-lang-option], [value="ar"], [value="en"], a, button, li, div') : null;
+    if (!el) return;
+
+    var explicit = el.getAttribute('data-lang') || el.getAttribute('data-lang-option') || el.getAttribute('value');
+    if (explicit === 'ar' || explicit === 'en') {
+      setLang(explicit);
       return;
     }
 
-    var raw = (node.textContent || '').trim();
-    if (raw.indexOf('English') === 0 && raw.length <= 15) {
-      setOfficialLang('en');
-    } else if (raw.indexOf('العربية') === 0 && raw.length <= 15) {
-      setOfficialLang('ar');
+    if (el.children.length === 0) {
+      var t = (el.textContent || '').trim();
+      if (t === 'English') {
+        setLang('en');
+      } else if (t === 'العربية') {
+        setLang('ar');
+      }
     }
   }, true);
 
-  var current = getOfficialLang();
-  enforceLang(current);
+  applyAll(getLang());
 
   if (document.documentElement && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      var expected = getOfficialLang();
-      var expectedDir = (expected === 'ar') ? 'rtl' : 'ltr';
+      var expected = getLang();
+      var expectedDir = expected === 'ar' ? 'rtl' : 'ltr';
       var h = document.documentElement;
       if (h.getAttribute('lang') !== expected || h.getAttribute('dir') !== expectedDir) {
-        enforceLang(expected);
+        applyAll(expected);
       }
-      syncMenuCheckmark(expected);
     });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
   }
 
   window.SteelFlowLang = {
-    get: getOfficialLang,
-    set: setOfficialLang,
-    apply: function () { enforceLang(getOfficialLang()); }
+    get: getLang,
+    set: setLang,
+    apply: function () { applyAll(getLang()); }
   };
 })();
-/**/ // sf-en-official-lock-end
+/**/ // sf-unified-fix-end
