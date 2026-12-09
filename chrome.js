@@ -302,7 +302,7 @@
   }, true);
 })();
 
-/* sf-desktop-lang-core */
+/* sf-pc-lang-fix */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
@@ -331,8 +331,8 @@
   };
 
   var EN_TO_AR = {};
-  Object.keys(AR_TO_EN).forEach(function (ar) {
-    EN_TO_AR[AR_TO_EN[ar]] = ar;
+  Object.keys(AR_TO_EN).forEach(function (k) {
+    EN_TO_AR[AR_TO_EN[k]] = k;
   });
 
   function getLang() {
@@ -348,27 +348,28 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyLang(lang);
+    applyPcLang(lang);
   }
 
-  function translateTree(lang) {
+  function translateNodes(lang) {
     var map = (lang === 'en') ? AR_TO_EN : EN_TO_AR;
     var root = document.body || document.documentElement;
     if (!root) return;
-
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
       if (!node.nodeValue) continue;
-      var t = node.nodeValue.trim();
-      if (!t) continue;
-      if (map[t]) {
-        node.nodeValue = node.nodeValue.replace(t, map[t]);
+      var s = node.nodeValue.trim();
+      if (!s) continue;
+      // عدم المساس بزر الكرة أو خيارات English / العربية
+      if (s === 'English' || s === 'العربية' || s === 'EN' || s === 'AR') continue;
+      if (map[s]) {
+        node.nodeValue = node.nodeValue.replace(s, map[s]);
       }
     }
   }
 
-  function applyLang(lang) {
+  function applyPcLang(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -377,31 +378,26 @@
     }
     if (document.body) {
       document.body.setAttribute('dir', dir);
-      document.body.classList.toggle('lang-ar', active === 'ar');
-      document.body.classList.toggle('lang-en', active === 'en');
     }
-    translateTree(active);
+    translateNodes(active);
   }
 
   document.addEventListener('click', function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('[data-lang], [data-lang-option], [value="ar"], [value="en"], a, button, li, div') : null;
     if (!el) return;
-    var explicit = el.getAttribute('data-lang') || el.getAttribute('data-lang-option') || el.getAttribute('value');
-    if (explicit === 'ar' || explicit === 'en') {
-      setLang(explicit);
+    var exp = el.getAttribute('data-lang') || el.getAttribute('data-lang-option') || el.getAttribute('value');
+    if (exp === 'ar' || exp === 'en') {
+      setLang(exp);
       return;
     }
     if (el.children.length === 0) {
       var txt = (el.textContent || '').trim();
-      if (txt === 'English' || txt === 'English ✓') {
-        setLang('en');
-      } else if (txt === 'العربية' || txt === 'العربية ✓') {
-        setLang('ar');
-      }
+      if (txt === 'English') setLang('en');
+      else if (txt === 'العربية') setLang('ar');
     }
   }, true);
 
-  applyLang(getLang());
+  applyPcLang(getLang());
 
   if (document.documentElement && window.MutationObserver) {
     var obs = new MutationObserver(function () {
@@ -409,7 +405,7 @@
       var expectedDir = (expected === 'ar') ? 'rtl' : 'ltr';
       var h = document.documentElement;
       if (h.getAttribute('lang') !== expected || h.getAttribute('dir') !== expectedDir) {
-        applyLang(expected);
+        applyPcLang(expected);
       }
     });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
@@ -418,7 +414,7 @@
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyLang(getLang()); }
+    apply: function () { applyPcLang(getLang()); }
   };
 })();
-/**/ // sf-desktop-lang-core-end
+/**/ // sf-pc-lang-fix-end
