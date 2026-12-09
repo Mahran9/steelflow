@@ -302,21 +302,19 @@
   }, true);
 })();
 
-/* sf-complete-desktop-fix */
+/* sf-tab-title-en-and-footer-theme */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
+
+  var TITLE_EN = 'SteelFlow — Metal Weights & Sections';
+  var TITLE_AR = 'SteelFlow — أوزان المعادن والمقاطع';
 
   var EXACT = {
     'أوزان المعادن بدقة هندسية.': 'Metal weights, engineered with precision.',
     'أوزان المعادن بدقة هندسية': 'Metal weights, engineered with precision.',
     'اوزان المعادن .بدقة هندسية': 'Metal weights, engineered with precision.',
     'أوزان المعادن .بدقة هندسية': 'Metal weights, engineered with precision.',
-    'أوزان المعادن': 'Metal weights,',
-    'اوزان المعادن': 'Metal weights,',
-    '.بدقة هندسية': 'engineered with precision.',
-    'بدقة هندسية.': 'engineered with precision.',
-    'بدقة هندسية': 'engineered with precision',
     'أوزان الحديد والستانلس والألمنيوم وغيرها': 'Steel, stainless, aluminium weights & more',
     'أوزان وأسعار المعادن': 'Metal weights & prices',
     'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
@@ -354,18 +352,15 @@
   };
 
   var SUBS = [
-    ['أوزان المعادن', 'Metal weights,'],
-    ['اوزان المعادن', 'Metal weights,'],
-    ['.بدقة هندسية', 'engineered with precision.'],
-    ['بدقة هندسية.', 'engineered with precision.'],
-    ['بدقة هندسية', 'engineered with precision'],
-    ['أوزان الحديد والستانلس والألمنيوم وغيرها', 'Steel, stainless, aluminium weights & more'],
-    ['حديد وستانلس وألمنيوم ونحاس وغيرها:', 'Steel, stainless, aluminium, copper and more:'],
-    ['اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.', 'pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.'],
     ['اليابانية JIS والصينية', 'Japanese JIS & Chinese'],
     ['والأمريكية', 'American'],
     ['والبريطانية', 'British'],
     ['والأوروبية', 'European'],
+    ['الأوروبية', 'European'],
+    ['الأمريكية', 'American'],
+    ['البريطانية', 'British'],
+    ['الصينية', 'Chinese'],
+    ['اليابانية', 'Japanese'],
     ['أو احسب بالأبعاد', 'or calculate by dimensions'],
     ['للبيرلنات', 'for purlins'],
     ['وقنوات', 'and channels'],
@@ -395,7 +390,18 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyComplete(lang);
+    applyAll(lang);
+  }
+
+  function applyBrowserTabTitle(lang) {
+    var nextTitle = (lang === 'ar') ? TITLE_AR : TITLE_EN;
+    if (document.title !== nextTitle) {
+      document.title = nextTitle;
+    }
+    var titleEl = document.querySelector('head > title');
+    if (titleEl && titleEl.textContent !== nextTitle) {
+      titleEl.textContent = nextTitle;
+    }
   }
 
   function translateText(raw) {
@@ -418,8 +424,8 @@
       }
     }
 
-    // تنظيف أي رموز عطف عربية منفردة مثل " و " فقط دون لمس الكلمات العربية الأخرى
-    out = out.replace(/s+وs+/g, ' and ');
+    // إزالة فواصل العطف العربية المنفردة بين المقاطع الإنجليزية فقط
+    out = out.replace(/s*،s*وs*/g, ', ').replace(/s+وs+/g, ' and ');
     return out;
   }
 
@@ -455,37 +461,45 @@
     });
   }
 
-  function moveThemeButtonToFooter() {
-    var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
+  function moveThemeButtonToPrivacyFooter() {
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a, span, div'));
     var themeBtn = null;
-    for (var i = 0; i < btns.length; i++) {
-      var b = btns[i];
-      if (b.closest && b.closest('footer')) continue;
-      var meta = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '') + ' ' + (b.title || '')).toLowerCase();
-      var txt = (b.textContent || '').trim();
-      var isTheme = meta.indexOf('theme') !== -1 || meta.indexOf('dark') !== -1 || meta.indexOf('mode') !== -1 || txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️';
-      if (isTheme && txt.indexOf('English') === -1 && txt.indexOf('العربية') === -1) {
-        themeBtn = b;
+
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (el.closest && el.closest('footer')) continue;
+      var idcls = ((el.id || '') + ' ' + (el.className || '') + ' ' + ((el.getAttribute && el.getAttribute('aria-label')) || '') + ' ' + (el.title || '')).toLowerCase();
+      var txt = (el.textContent || '').trim();
+      var hasSunGlyph = txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️' || txt === '🌞' || txt === '✳' || txt === '✶';
+      var isThemeAttr = idcls.indexOf('theme') !== -1 || idcls.indexOf('dark') !== -1 || idcls.indexOf('mode') !== -1;
+
+      if ((isThemeAttr || hasSunGlyph) && txt.indexOf('English') === -1 && txt.indexOf('العربية') === -1 && txt.indexOf('Ready') === -1 && txt.indexOf('Install') === -1) {
+        var btn = el.closest ? el.closest('button, [role="button"], a') : el;
+        themeBtn = btn || el;
         break;
       }
     }
 
-    var target = null;
-    var els = document.querySelectorAll('footer, section, div, aside, nav');
-    for (var j = 0; j < els.length; j++) {
-      var t = els[j].textContent || '';
-      if ((t.indexOf('Privacy') !== -1 || t.indexOf('الخصوصية') !== -1) &&
-          (t.indexOf('Backup') !== -1 || t.indexOf('النسخ الاحتياطي') !== -1)) {
-        target = els[j];
+    if (!themeBtn) return;
+
+    var privacyBackupContainer = null;
+    var allContainers = document.querySelectorAll('footer, section, div, aside, nav');
+    for (var j = 0; j < allContainers.length; j++) {
+      var box = allContainers[j];
+      var str = box.textContent || '';
+      var hasPriv = str.indexOf('Privacy') !== -1 || str.indexOf('الخصوصية') !== -1;
+      var hasBack = str.indexOf('Backup') !== -1 || str.indexOf('النسخ الاحتياطي') !== -1;
+      if (hasPriv && hasBack) {
+        privacyBackupContainer = box;
       }
     }
 
-    if (themeBtn && target && !target.contains(themeBtn)) {
-      target.appendChild(themeBtn);
+    if (privacyBackupContainer && !privacyBackupContainer.contains(themeBtn)) {
+      privacyBackupContainer.appendChild(themeBtn);
     }
   }
 
-  function applyComplete(lang) {
+  function applyAll(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -495,10 +509,11 @@
     if (document.body) {
       document.body.setAttribute('dir', dir);
     }
+    applyBrowserTabTitle(active);
     if (active === 'en') {
       sweepEnglish();
     }
-    moveThemeButtonToFooter();
+    moveThemeButtonToPrivacyFooter();
   }
 
   document.addEventListener('click', function (ev) {
@@ -516,21 +531,31 @@
     }
   }, true);
 
-  applyComplete(getLang());
-  setTimeout(function () { applyComplete(getLang()); }, 300);
+  applyAll(getLang());
+  setTimeout(function () { applyAll(getLang()); }, 300);
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      if (getLang() === 'en') sweepEnglish();
-      moveThemeButtonToFooter();
+      var cur = getLang();
+      applyBrowserTabTitle(cur);
+      if (cur === 'en') sweepEnglish();
+      moveThemeButtonToPrivacyFooter();
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  var titleHead = document.querySelector('head');
+  if (titleHead && window.MutationObserver) {
+    var tobs = new MutationObserver(function () {
+      applyBrowserTabTitle(getLang());
+    });
+    tobs.observe(titleHead, { childList: true, subtree: true, characterData: true });
   }
 
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyComplete(getLang()); }
+    apply: function () { applyAll(getLang()); }
   };
 })();
-/**/ // sf-complete-desktop-fix-end
+/**/ // sf-tab-title-en-and-footer-theme-end
