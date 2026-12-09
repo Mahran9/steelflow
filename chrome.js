@@ -302,44 +302,36 @@
   }, true);
 })();
 
-/* sf-complete-en-pass */
+/* sf-100-percent-en */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
 
-  var EXACT_AND_PARTIAL = [
-    ['جاهز للحساب', 'Ready to calculate'],
-    ['نظام الوحدات', 'Measurement system'],
+  // قاموس جمل كاملة أولاً ثم عبارات جزئية دقيقة بدون إنتاج هجين
+  var FULL_SENTENCES = [
+    ['أوزان المعادن بدقة هندسية.', 'Metal weights, engineered with precision.'],
+    ['أوزان المعادن بدقة هندسية', 'Metal weights, engineered with precision.'],
+    ['اوزان المعادن .بدقة هندسية', 'Metal weights, engineered with precision.'],
+    ['أوزان المعادن .بدقة هندسية', 'Metal weights, engineered with precision.'],
+    ['أوزان الحديد والستانلس والألمنيوم وغيرها', 'Steel, stainless, aluminium weights & more'],
+    ['حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.', 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.'],
+    ['ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا', 'and copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly'],
+    ['من جداول مرجعية.', 'from reference tables.'],
+    ['متري · مم / م / كجم', 'Metric · mm / m / kg'],
+    ['متري - مم / م / كجم', 'Metric - mm / m / kg'],
     ['مرجع هندسي لأوزان المعادن', 'Engineering reference for metal weights'],
-    ['مرجع هندسي لـ', 'Engineering reference for'],
-    ['مرجع هندسي ل', 'Engineering reference for'],
     ['حاسبة التقطيع والهالك', 'Cutting & waste calculator'],
     ['مقارنة أسعار الموردين', 'Compare supplier prices'],
+    ['المفضلة - الأخيرة', 'Favorites - Recent'],
     ['ما المعدن الذي تحسبه؟', 'Which metal are you calculating?'],
     ['اختر الفئة للوصول إلى المقطع والمقاس المناسبين.', 'Choose a category to reach the right section and size.'],
-    ['اختر الفئة للوصول إلى', 'Choose a category to reach'],
-    ['والمقاس المناسبين.', 'and the right size.'],
     ['الجسور ومقاطع I / H', 'I / H Beams & Sections'],
     ['القنوات والمقاطع U', 'U Channels & Sections'],
     ['القطاعات المجوفة والأنابيب', 'Hollow Sections & Pipes'],
     ['الصفائح والبليت', 'Plates & Sheets'],
     ['القضبان الدائرية وحديد التسليح', 'Round Bars & Rebar'],
-    ['الأوروبية، و', 'European, and'],
-    ['الأمريكية، و', 'American, and'],
-    ['البريطانية، و', 'British, and'],
-    ['الصينية، و', 'Chinese, and'],
-    ['اليابانية', 'Japanese'],
-    ['وللبرلنات وقنوات', 'and purlins or'],
-    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
-    ['وقنوات', 'and channels'],
-    ['مربع ومستطيل ودائري، أنابيب', 'Square, rectangular, circular, pipes'],
-    ['وستانلس وألمنيوم', 'stainless & aluminium'],
-    ['حديد وستانلس وألمنيوم', 'Steel, stainless & aluminium'],
-    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
-    ['المفضلة - الأخيرة', 'Favorites - Recent'],
-    ['المفضلة', 'Favorites'],
-    ['الأخيرة', 'Recent'],
-    ['مقطع', 'sections'],
+    ['جاهز للحساب', 'Ready to calculate'],
+    ['نظام الوحدات', 'Measurement system'],
     ['الخصوصية', 'Privacy'],
     ['النسخ الاحتياطي', 'Backup'],
     ['تثبيت التطبيق', 'Install app'],
@@ -348,6 +340,50 @@
     ['الأدوات', 'Tools'],
     ['الأسعار', 'Prices'],
     ['القص', 'Cutting']
+  ];
+
+  // عبارات وتراكيب فرعية متبقية عند تجزئة النص في DOM
+  var SUB_PARTS = [
+    ['أوزان المعادن', 'Metal weights,'],
+    ['اوزان المعادن', 'Metal weights,'],
+    ['.بدقة هندسية', 'engineered with precision.'],
+    ['بدقة هندسية.', 'engineered with precision.'],
+    ['بدقة هندسية', 'engineered with precision'],
+    ['والمقاطع', 'and Sections'],
+    ['مقاطع', 'Sections'],
+    ['للبيرلنات', 'for purlins'],
+    ['وللبيرلنات', 'and purlins'],
+    ['وقنوات', 'and channels'],
+    ['وقناة', 'and channel'],
+    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
+    ['أو احسب بالأبعاد.', 'or calculate by dimensions.'],
+    ['وستانلس وألمنيوم', 'stainless & aluminium'],
+    ['وستانلس', 'and stainless'],
+    ['وألمنيوم', 'and aluminium'],
+    ['والألمنيوم', 'and aluminium'],
+    ['وحديد التسليح', 'and rebar'],
+    ['حديد التسليح', 'Rebar'],
+    ['والأنابيب', 'and Pipes'],
+    ['والبليت', 'and Plates'],
+    ['والمقاس المناسبين.', 'and the right size.'],
+    ['للوصول إلى', 'to reach'],
+    ['المفضلة', 'Favorites'],
+    ['الأخيرة', 'Recent'],
+    ['مقطع', 'sections'],
+    ['مم / م / كجم', 'mm / m / kg'],
+    ['متري', 'Metric'],
+    ['وغيرها', 'and more'],
+    ['فوراً', 'instantly'],
+    ['فورا', 'instantly'],
+    ['والعدد', 'and quantity'],
+    ['والطول', 'and length'],
+    ['والتكلفة', 'and cost'],
+    ['الوزن', 'Weight'],
+    ['المعدن', 'Metal'],
+    ['متر', 'meter'],
+    ['كجم', 'kg'],
+    ['مم', 'mm'],
+    ['و', 'and']
   ];
 
   function getLang() {
@@ -363,60 +399,102 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyPass(lang);
+    apply100Percent(lang);
   }
 
-  function cleanArabicStr(str) {
-    var out = str;
-    for (var i = 0; i < EXACT_AND_PARTIAL.length; i++) {
-      var ar = EXACT_AND_PARTIAL[i][0];
-      var en = EXACT_AND_PARTIAL[i][1];
-      if (out.indexOf(ar) !== -1) {
-        out = out.split(ar).join(en);
+  function shouldSkipNode(node) {
+    if (!node || !node.parentElement) return true;
+    var tag = node.parentElement.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return true;
+    var txt = (node.nodeValue || '').trim();
+    if (!txt) return true;
+    // الإبقاء على خيارات اللغة نفسها
+    if (txt === 'English' || txt === 'العربية' || txt === 'English ✓' || txt === 'العربية ✓') return true;
+    // الإبقاء على الرموز القياسية الهندسية الصافية بدون حروف عربية
+    if (!/[؀-ۿ]/.test(txt)) return true;
+    return false;
+  }
+
+  function translateArabicText(raw) {
+    var out = raw;
+
+    // 1) مطابقة الجمل الكاملة أولاً
+    for (var i = 0; i < FULL_SENTENCES.length; i++) {
+      var arFull = FULL_SENTENCES[i][0];
+      var enFull = FULL_SENTENCES[i][1];
+      if (out.indexOf(arFull) !== -1) {
+        out = out.split(arFull).join(enFull);
       }
     }
+
+    // إذا لم يبقَ أي حرف عربي، نرجع النتيجة مباشرة
+    if (!/[؀-ۿ]/.test(out)) return out;
+
+    // 2) مطابقة الأجزاء الفرعية الدقيقة مع تجنب الكلمات المركبة بالبناء الإنجليزي الجاهز
+    for (var j = 0; j < SUB_PARTS.length; j++) {
+      var arPart = SUB_PARTS[j][0];
+      var enPart = SUB_PARTS[j][1];
+      if (out.indexOf(arPart) !== -1) {
+        out = out.split(arPart).join(enPart);
+      }
+    }
+
+    // 3) تنظيف أي بقايا عربية متفرقة في وضع الإنجليزية (مثل واو عطف أو رموز عربية معزولة)
+    if (/[؀-ۿ]/.test(out)) {
+      out = out.replace(/[؀-ۿ]+/g, function (m) {
+        if (m === 'و') return 'and';
+        return '';
+      });
+      out = out.replace(/s{2,}/g, ' ').replace(/s+([.,:;!?])/g, '$1').trim();
+      if (!out) return 'Section';
+    }
+
     return out;
   }
 
-  function sweepEnglish(lang) {
-    if (lang !== 'en') return;
+  function runEnSweep() {
     var root = document.body || document.documentElement;
     if (!root) return;
 
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
-      if (!node.nodeValue) continue;
-      var trimmed = node.nodeValue.trim();
-      if (!trimmed) continue;
-      if (trimmed === 'English' || trimmed === 'العربية' || trimmed === 'EN' || trimmed === 'AR') continue;
-      var updated = cleanArabicStr(node.nodeValue);
-      if (updated !== node.nodeValue) {
-        node.nodeValue = updated;
+      if (shouldSkipNode(node)) continue;
+      var translated = translateArabicText(node.nodeValue);
+      if (translated !== node.nodeValue) {
+        node.nodeValue = translated;
       }
     }
 
-    document.querySelectorAll('[title], [placeholder], [aria-label]').forEach(function (el) {
+    // تحديث خيارات <option> والسمات النصية
+    document.querySelectorAll('option, [title], [placeholder], [aria-label]').forEach(function (el) {
+      if (el.tagName === 'OPTION' && typeof el.textContent === 'string' && /[؀-ۿ]/.test(el.textContent)) {
+        var optTr = translateArabicText(el.textContent);
+        if (optTr !== el.textContent) el.textContent = optTr;
+      }
       ['title', 'placeholder', 'aria-label'].forEach(function (attr) {
         var val = el.getAttribute(attr);
         if (val && /[؀-ۿ]/.test(val)) {
-          var nextVal = cleanArabicStr(val);
+          var nextVal = translateArabicText(val);
           if (nextVal !== val) el.setAttribute(attr, nextVal);
         }
       });
     });
   }
 
-  function applyPass(lang) {
+  function apply100Percent(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
+    var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
       document.documentElement.setAttribute('lang', active);
-      document.documentElement.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('dir', dir);
     }
     if (document.body) {
-      document.body.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
+      document.body.setAttribute('dir', dir);
     }
-    sweepEnglish(active);
+    if (active === 'en') {
+      runEnSweep();
+    }
   }
 
   document.addEventListener('click', function (ev) {
@@ -429,25 +507,29 @@
     }
     if (el.children.length === 0) {
       var txt = (el.textContent || '').trim();
-      if (txt === 'English') setLang('en');
-      else if (txt === 'العربية') setLang('ar');
+      if (txt === 'English' || txt === 'English ✓') {
+        setLang('en');
+      } else if (txt === 'العربية' || txt === 'العربية ✓') {
+        setLang('ar');
+      }
     }
   }, true);
 
-  applyPass(getLang());
+  apply100Percent(getLang());
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      var cur = getLang();
-      if (cur === 'en') sweepEnglish(cur);
+      if (getLang() === 'en') {
+        runEnSweep();
+      }
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyPass(getLang()); }
+    apply: function () { apply100Percent(getLang()); }
   };
 })();
-/**/ // sf-complete-en-pass-end
+/**/ // sf-100-percent-en-end
