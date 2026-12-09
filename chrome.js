@@ -418,61 +418,108 @@
 })();
 /**/ // sf-root-cause-en-v6-end
 
-/* sf-pin-theme-footer */
+/* sf-unified-theme-footer-all-pages */
 (function () {
-  function pinThemeToggleNearPrivacyAndBackup() {
-    var toggle = document.getElementById('theme-toggle');
-    if (!toggle) {
-      var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
-      for (var i = 0; i < btns.length; i++) {
-        var b = btns[i];
-        var idOrCls = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '')).toLowerCase();
-        var t = (b.textContent || '').trim();
-        if (idOrCls.indexOf('theme') !== -1 || t === '☀' || t === '☼' || t === '☾' || t === '🌙' || t === '☀️') {
-          toggle = b;
-          break;
-        }
-      }
-    }
-    if (!toggle) return;
-
-    var footerTarget = document.querySelector('footer.footer') || document.querySelector('footer');
-    if (!footerTarget) {
-      var candidates = Array.prototype.slice.call(document.querySelectorAll('section, div, aside, nav'));
-      for (var j = 0; j < candidates.length; j++) {
-        var txt = candidates[j].textContent || '';
-        if ((txt.indexOf('Privacy') !== -1 || txt.indexOf('الخصوصية') !== -1) &&
-            (txt.indexOf('Backup') !== -1 || txt.indexOf('النسخ الاحتياطي') !== -1)) {
-          footerTarget = candidates[j];
-        }
-      }
-    }
-
-    if (footerTarget && toggle.parentElement !== footerTarget) {
-      footerTarget.appendChild(toggle);
-    }
-
-    var langNow = 'en';
+  function isArabicMode() {
     try {
-      if (localStorage.getItem('sf_explicit_ar') === '1' && localStorage.getItem('steelflow-language') === 'ar') {
-        langNow = 'ar';
+      return localStorage.getItem('sf_explicit_ar') === '1' && localStorage.getItem('steelflow-language') === 'ar';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function findThemeToggle() {
+    var byId = document.getElementById('theme-toggle');
+    if (byId) return byId;
+
+    var allBtns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
+    for (var i = 0; i < allBtns.length; i++) {
+      var b = allBtns[i];
+      var info = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '') + ' ' + (b.title || '')).toLowerCase();
+      var txt = (b.textContent || '').trim();
+      if (info.indexOf('theme') !== -1 || info.indexOf('dark') !== -1 || info.indexOf('mode') !== -1 ||
+          txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️' || txt === '✶' || txt === '✦') {
+        return b;
       }
-    } catch (e) {}
-    var expectedTitle = (langNow === 'ar') ? 'SteelFlow — أوزان المعادن والمقاطع' : 'SteelFlow — Metal Weights & Sections';
+    }
+
+    var headerBtns = Array.prototype.slice.call(document.querySelectorAll('header button, .topbar button, .top-actions button, nav button'));
+    for (var j = 0; j < headerBtns.length; j++) {
+      var hb = headerBtns[j];
+      var hid = (hb.id || '').toLowerCase();
+      var htxt = (hb.textContent || '').trim();
+      if (hid.indexOf('lang') === -1 && hid.indexOf('install') === -1 &&
+          htxt !== 'EN' && htxt !== 'AR' && htxt !== 'Install app' && htxt !== 'تثبيت التطبيق') {
+        return hb;
+      }
+    }
+
+    return null;
+  }
+
+  function ensureFooterWithPrivacyAndBackup() {
+    var existing = document.querySelector('footer.footer') || document.querySelector('footer');
+    if (existing) return existing;
+
+    var footer = document.createElement('footer');
+    footer.className = 'footer sf-unified-footer';
+    footer.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;margin-top:28px;border-top:1px solid rgba(148,163,184,0.18);font-size:13px;';
+
+    var ar = isArabicMode();
+    var linksBox = document.createElement('div');
+    linksBox.style.cssText = 'display:flex;align-items:center;gap:14px;';
+
+    var backupLink = document.createElement('a');
+    backupLink.href = './index.html#backup';
+    backupLink.className = 'footer-link';
+    backupLink.textContent = ar ? 'النسخ الاحتياطي' : 'Backup';
+
+    var privacyLink = document.createElement('a');
+    privacyLink.href = './privacy.html';
+    privacyLink.className = 'footer-link';
+    privacyLink.textContent = ar ? 'سياسة الخصوصية' : 'Privacy policy';
+
+    linksBox.appendChild(backupLink);
+    linksBox.appendChild(privacyLink);
+    footer.appendChild(linksBox);
+
+    var targetParent = document.querySelector('main') || document.body;
+    if (targetParent) targetParent.appendChild(footer);
+    return footer;
+  }
+
+  function moveThemeToggleEverywhere() {
+    var toggle = findThemeToggle();
+    if (!toggle) return;
+    var footer = ensureFooterWithPrivacyAndBackup();
+    if (footer && toggle.parentElement !== footer) {
+      footer.appendChild(toggle);
+    }
+  }
+
+  function runSweep() {
+    moveThemeToggleEverywhere();
+    var ar = isArabicMode();
+    var expectedTitle = ar ? 'SteelFlow — أوزان المعادن والمقاطع' : 'SteelFlow — Metal Weights & Sections';
     if (document.title !== expectedTitle) {
       document.title = expectedTitle;
     }
   }
 
-  pinThemeToggleNearPrivacyAndBackup();
-  setTimeout(pinThemeToggleNearPrivacyAndBackup, 250);
-  setTimeout(pinThemeToggleNearPrivacyAndBackup, 900);
+  runSweep();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runSweep);
+  }
+  window.addEventListener('load', runSweep);
+  setTimeout(runSweep, 200);
+  setTimeout(runSweep, 700);
+  setTimeout(runSweep, 1600);
 
   if (document.body && window.MutationObserver) {
-    var obs = new MutationObserver(function () {
-      pinThemeToggleNearPrivacyAndBackup();
+    var observer = new MutationObserver(function () {
+      runSweep();
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true });
   }
 })();
-/**/ // sf-pin-theme-footer-end
+/**/ // sf-unified-theme-footer-all-pages-end
