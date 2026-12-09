@@ -315,169 +315,18 @@
   }
 })();
 
-/* sf-fast-nav */
+/* sf-stable-bottom-and-footer-theme */
 (function () {
-  if (window.__sfFastNavBound) return;
-  window.__sfFastNavBound = true;
-
-  var pageCache = new Map();
-  var inflight = new Map();
-  var navigating = false;
-
-  function isSameOriginHtmlLink(a) {
-    if (!a || !a.href) return false;
-    if (a.target && a.target !== '_self') return false;
-    if (a.hasAttribute('download')) return false;
-    var url;
-    try { url = new URL(a.href, location.href); } catch (e) { return false; }
-    if (url.origin !== location.origin) return false;
-    if (url.pathname.endsWith('.pdf') || url.pathname.endsWith('.json') || url.pathname.endsWith('.xml')) return false;
-    return true;
+  var st = document.getElementById('sf-desktop-bottom-nav');
+  if (!st) {
+    st = document.createElement('style');
+    st.id = 'sf-desktop-bottom-nav';
+    st.textContent = '.bottom-nav{display:flex !important;visibility:visible !important;opacity:1 !important;}';
+    document.head.appendChild(st);
   }
-
-  function fetchPageHtml(urlStr) {
-    if (pageCache.has(urlStr)) return Promise.resolve(pageCache.get(urlStr));
-    if (inflight.has(urlStr)) return inflight.get(urlStr);
-    var p = fetch(urlStr, { credentials: 'same-origin' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.text();
-      })
-      .then(function (html) {
-        pageCache.set(urlStr, html);
-        inflight.delete(urlStr);
-        return html;
-      })
-      .catch(function (err) {
-        inflight.delete(urlStr);
-        throw err;
-      });
-    inflight.set(urlStr, p);
-    return p;
-  }
-
-  function syncNavActive(targetUrl) {
-    var nav = document.querySelector('.bottom-nav');
-    if (!nav) return;
-    var targetPath = targetUrl.pathname.replace(//+$/, '') || '/index.html';
-    if (targetPath === '/') targetPath = '/index.html';
-    nav.querySelectorAll('a').forEach(function (link) {
-      var lu;
-      try { lu = new URL(link.href, location.href); } catch (e) { return; }
-      var lp = lu.pathname.replace(//+$/, '') || '/index.html';
-      if (lp === '/') lp = '/index.html';
-      var active = lp === targetPath;
-      if (active) {
-        link.setAttribute('aria-current', 'page');
-        link.classList.add('active', 'is-active');
-      } else {
-        link.removeAttribute('aria-current');
-        link.classList.remove('active', 'is-active');
-      }
-    });
-  }
-
-  function runInlineScripts(container) {
-    var scripts = Array.prototype.slice.call(container.querySelectorAll('script'));
-    scripts.forEach(function (oldScript) {
-      var fresh = document.createElement('script');
-      for (var i = 0; i < oldScript.attributes.length; i++) {
-        var attr = oldScript.attributes[i];
-        fresh.setAttribute(attr.name, attr.value);
-      }
-      if (!oldScript.src) {
-        fresh.textContent = oldScript.textContent;
-      }
-      oldScript.parentNode.replaceChild(fresh, oldScript);
-    });
-  }
-
-  function swapContentFromHtml(html, urlObj, pushState) {
-    var parser = new DOMParser();
-    var doc = parser.parseFromString(html, 'text/html');
-    var nextMain = doc.querySelector('main') || doc.body;
-    var currMain = document.querySelector('main');
-
-    if (!nextMain || !currMain) {
-      location.href = urlObj.href;
-      return Promise.resolve();
-    }
-
-    if (doc.title) document.title = doc.title;
-    if (doc.body && doc.body.hasAttribute('data-no-nav')) {
-      location.href = urlObj.href;
-      return Promise.resolve();
-    }
-
-    currMain.innerHTML = nextMain.innerHTML;
-    if (pushState) {
-      history.pushState({ sfUrl: urlObj.href }, '', urlObj.pathname + urlObj.search + urlObj.hash);
-    }
-    syncNavActive(urlObj);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    runInlineScripts(currMain);
-    document.dispatchEvent(new Event('DOMContentLoaded'));
-    return Promise.resolve();
-  }
-
-  function prefetchBottomLinks() {
-    var nav = document.querySelector('.bottom-nav');
-    if (!nav) return;
-    nav.querySelectorAll('a').forEach(function (a) {
-      if (isSameOriginHtmlLink(a)) {
-        var u = new URL(a.href, location.href);
-        fetchPageHtml(u.href).catch(function () {});
-      }
-    });
-  }
-
-  document.addEventListener('click', function (ev) {
-    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    var anchor = ev.target && ev.target.closest ? ev.target.closest('.bottom-nav a, nav.bottom-nav a') : null;
-    if (!isSameOriginHtmlLink(anchor)) return;
-
-    var urlObj = new URL(anchor.href, location.href);
-    var currentClean = location.href.split('#')[0];
-    var targetClean = urlObj.href.split('#')[0];
-    if (currentClean === targetClean) {
-      ev.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    ev.preventDefault();
-    syncNavActive(urlObj);
-    if (navigating) return;
-    navigating = true;
-
-    fetchPageHtml(urlObj.href)
-      .then(function (html) {
-        return swapContentFromHtml(html, urlObj, true);
-      })
-      .catch(function () {
-        location.href = urlObj.href;
-      })
-      .finally(function () {
-        navigating = false;
-      });
-  });
-
-  window.addEventListener('popstate', function () {
-    var urlObj = new URL(location.href);
-    syncNavActive(urlObj);
-    fetchPageHtml(urlObj.href)
-      .then(function (html) {
-        return swapContentFromHtml(html, urlObj, false);
-      })
-      .catch(function () {
-        location.reload();
-      });
-  });
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', prefetchBottomLinks);
-  } else {
-    prefetchBottomLinks();
+  var tBtn = document.getElementById('theme-toggle');
+  var foot = document.querySelector('footer, .site-footer, .app-footer');
+  if (tBtn && foot && !foot.contains(tBtn)) {
+    foot.appendChild(tBtn);
   }
 })();
-/**/ // sf-fast-nav-end
