@@ -302,7 +302,7 @@
     state.language = language;
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    document.title = language === 'ar' ? 'حاسبة المعادن' : 'Metals Calculator';
+    document.title = language === 'ar' ? 'حاسبة المعادن' : 'SteelFlow';
     document.querySelectorAll('[data-copy]').forEach(function (element) {
       element.textContent = t(element.dataset.copy);
     });

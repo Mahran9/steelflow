@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   'use strict';
 
   var email = window.STEELFLOW_CONFIG && window.STEELFLOW_CONFIG.supportEmail;

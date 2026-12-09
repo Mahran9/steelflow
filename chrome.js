@@ -26,7 +26,7 @@
 
   function lang() { return root.lang === 'en' ? 'en' : 'ar'; }
   function applyBrand() {
-    var name = lang() === 'en' ? 'Metals Calculator' : 'حاسبة المعادن';
+    var name = lang() === 'en' ? 'SteelFlow' : 'حاسبة المعادن';
     Array.prototype.forEach.call(document.querySelectorAll('[data-brand]'), function (el) { el.textContent = name; });
     Array.prototype.forEach.call(document.querySelectorAll('a.brand'), function (el) { el.setAttribute('aria-label', name); });
     var appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
@@ -168,7 +168,7 @@
       banner.appendChild(text); banner.appendChild(button);
       document.body.appendChild(banner);
       function labelBanner() {
-      text.textContent = lang() === 'ar' ? 'تم تحديث التطبيق إلى إصدار جديد.' : 'Metals Calculator was updated to a new version.';
+      text.textContent = lang() === 'ar' ? 'تم تحديث التطبيق إلى إصدار جديد.' : 'SteelFlow was updated to a new version.';
       button.textContent = lang() === 'ar' ? 'تحديث الآن' : 'Reload';
       }
       labelBanner();
@@ -344,3 +344,19 @@
     document.head.appendChild(st);
   }
 })();
+
+/* sf-ar-locale-fix */
+(function () {
+  var h = document.documentElement;
+  if (h) {
+    h.setAttribute('dir', 'rtl');
+    h.setAttribute('lang', 'ar');
+  }
+  if (!document.getElementById('sf-ar-font-style')) {
+    var st = document.createElement('style');
+    st.id = 'sf-ar-font-style';
+    st.textContent = 'html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;unicode-bidi:isolate;}';
+    document.head.appendChild(st);
+  }
+})();
+/**/ // sf-ar-locale-fix-end

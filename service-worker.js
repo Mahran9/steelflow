@@ -1,4 +1,4 @@
-﻿var CACHE_NAME = 'steelflow-app-v33';
+var CACHE_NAME = 'steelflow-app-v33';
 var APP_FILES = [
   './',
   './index.html',
