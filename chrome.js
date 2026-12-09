@@ -526,5 +526,20 @@ applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     }
   })();
 
-}
+
+  /* sf-desktop-nav-style */
+  (function ensureDesktopBottomNav() {
+    var st = document.getElementById('sf-desktop-nav-style');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'sf-desktop-nav-style';
+      st.textContent = '.bottom-nav{display:flex !important;visibility:visible !important;opacity:1 !important;} .bottom-nav a[aria-current="page"],.bottom-nav a.active,.bottom-nav a.is-active{background:var(--accent,#e86f1c) !important;color:#fff !important;}';
+      document.head.appendChild(st);
+    }
+    var tBtn = document.getElementById('theme-toggle');
+    var foot = document.querySelector('footer, .site-footer, .app-footer');
+    if (tBtn && foot && !foot.contains(tBtn)) {
+      foot.appendChild(tBtn);
+    }
+  })();
 })();
