@@ -414,3 +414,56 @@
   };
 })();
 /**/ // sf-strict-lang-end
+
+/* sf-ar-full-pages */
+(function () {
+  var DICT = {
+    'Calculator': 'الحاسبة',
+    'Tables': 'الجداول',
+    'Tools': 'الأدوات',
+    'Prices': 'الأسعار',
+    'Cutting': 'القص',
+    'Install app': 'تثبيت التطبيق',
+    'Compare supplier prices': 'مقارنة أسعار الموردين',
+    'Cutting & waste calculator': 'حاسبة التقطيع والهالك',
+    'Measurement system': 'نظام الوحدات',
+    'Which metal are you calculating?': 'ما المعدن الذي تحسبه؟',
+    'Choose a category to reach the right section and size.': 'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.',
+    'Engineering reference for metal weights': 'مرجع هندسي لأوزان المعادن',
+    'Metal weights, engineered with precision.': 'أوزان المعادن بدقة هندسية.'
+  };
+
+  function translateVisibleArabic() {
+    var lang = (window.SteelFlowLang && window.SteelFlowLang.get) ? window.SteelFlowLang.get() : (document.documentElement.getAttribute('lang') || 'en');
+    if (lang !== 'ar') return;
+
+    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue) continue;
+      var raw = node.nodeValue.trim();
+      if (!raw) continue;
+      if (DICT[raw]) {
+        node.nodeValue = node.nodeValue.replace(raw, DICT[raw]);
+      }
+    }
+  }
+
+  var origApply = window.SteelFlowLang && window.SteelFlowLang.apply;
+  if (window.SteelFlowLang) {
+    window.SteelFlowLang.apply = function () {
+      if (origApply) origApply();
+      translateVisibleArabic();
+    };
+  }
+
+  translateVisibleArabic();
+  if (document.body && window.MutationObserver) {
+    var bodyObs = new MutationObserver(function () {
+      var lang = (window.SteelFlowLang && window.SteelFlowLang.get) ? window.SteelFlowLang.get() : (document.documentElement.getAttribute('lang') || 'en');
+      if (lang === 'ar') translateVisibleArabic();
+    });
+    bodyObs.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+/**/ // sf-ar-full-pages-end
