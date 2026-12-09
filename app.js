@@ -128,7 +128,7 @@
   }
 
   var state = {
-    language: (typeof localStorage !== 'undefined' && localStorage.getItem('sf_user_explicit_lang') === 'ar') ? 'ar' : 'en',
+    language: (typeof localStorage !== 'undefined' && localStorage.getItem('sf_explicit_ar') === '1') ? 'ar' : 'en',
     units: 'metric',
     category: null,
     query: '',
@@ -165,11 +165,11 @@
   }
 
   function t(key) {
-    var useAr = false;
-    try { useAr = (localStorage.getItem('sf_user_explicit_lang') === 'ar'); } catch (e) {}
-    var active = useAr ? 'ar' : 'en';
-    var primary = copy[active] || copy.en;
-    return primary[key] || copy.en[key] || key;
+    var isAr = false;
+    try { isAr = (localStorage.getItem('sf_explicit_ar') === '1' && state.language === 'ar'); } catch (e) {}
+    var active = isAr ? 'ar' : 'en';
+    var dict = copy[active] || copy.en;
+    return dict[key] || copy.en[key] || key;
   }
 
   function escapeHtml(value) {
@@ -838,6 +838,13 @@
   }
 
   function setLanguage(language) {
+    if (language === 'ar') {
+      try { localStorage.setItem('sf_explicit_ar', '1'); } catch (e) {}
+    } else if (language === 'en') {
+      try { localStorage.removeItem('sf_explicit_ar'); } catch (e) {}
+    } else {
+      language = 'en';
+    }
     state.language = language;
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';

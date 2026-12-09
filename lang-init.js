@@ -3,8 +3,9 @@
   // English is the default; the user's own choice (globe menu) is remembered and wins.
   var lang = 'en';
   try {
+    var explicitAr = localStorage.getItem('sf_explicit_ar') === '1';
     var saved = localStorage.getItem('steelflow-language');
-    if (saved === 'ar' || saved === 'en') lang = saved;
+    if (explicitAr && saved === 'ar') { lang = 'ar'; } else { lang = 'en'; localStorage.setItem('steelflow-language', 'en'); }
   } catch (error) { /* storage unavailable: English */ }
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';

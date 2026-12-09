@@ -302,15 +302,17 @@
   }, true);
 })();
 
-/* sf-final-en-sync-v5 */
+/* sf-root-cause-en-v6 */
 (function () {
-  var EXPLICIT_KEY = 'sf_user_explicit_lang';
-  var LEGACY_KEY = 'sf_official_lang';
+  var LANG_KEY = 'steelflow-language';
+  var EXPLICIT_AR = 'sf_explicit_ar';
 
   function getLang() {
     try {
-      var ex = localStorage.getItem(EXPLICIT_KEY);
-      if (ex === 'ar' || ex === 'en') return ex;
+      if (localStorage.getItem(EXPLICIT_AR) === '1' && localStorage.getItem(LANG_KEY) === 'ar') {
+        return 'ar';
+      }
+      localStorage.setItem(LANG_KEY, 'en');
     } catch (e) {}
     return 'en';
   }
@@ -318,12 +320,17 @@
   function setLang(lang, explicit) {
     var target = (lang === 'ar') ? 'ar' : 'en';
     try {
-      localStorage.setItem(LEGACY_KEY, target);
-      if (explicit) {
-        localStorage.setItem(EXPLICIT_KEY, target);
+      localStorage.setItem(LANG_KEY, target);
+      if (explicit && target === 'ar') {
+        localStorage.setItem(EXPLICIT_AR, '1');
+      } else if (target === 'en') {
+        localStorage.removeItem(EXPLICIT_AR);
       }
     } catch (e) {}
-    applyAll(target);
+    if (typeof window.steelflowSetLanguage === 'function') {
+      try { window.steelflowSetLanguage(target); } catch (e) {}
+    }
+    applyChrome(target);
   }
 
   function syncTitle(lang) {
@@ -363,7 +370,7 @@
     }
   }
 
-  function applyAll(lang) {
+  function applyChrome(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -392,8 +399,8 @@
     }
   }, true);
 
-  applyAll(getLang());
-  setTimeout(function () { applyAll(getLang()); }, 300);
+  applyChrome(getLang());
+  setTimeout(function () { applyChrome(getLang()); }, 300);
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
@@ -406,7 +413,7 @@
   window.SteelFlowLang = {
     get: getLang,
     set: function (l) { setLang(l, true); },
-    apply: function () { applyAll(getLang()); }
+    apply: function () { applyChrome(getLang()); }
   };
 })();
-/**/ // sf-final-en-sync-v5-end
+/**/ // sf-root-cause-en-v6-end
