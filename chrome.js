@@ -331,32 +331,77 @@
   }
 })();
 
-/* sf-ar-locale-fix */
+/* sf-lang-lock */
 (function () {
-  var htmlEl = document.documentElement;
-  if (htmlEl && !htmlEl.getAttribute('dir')) {
-    htmlEl.setAttribute('dir', 'rtl');
-  }
-  if (!document.getElementById('sf-ar-font-style')) {
-    var st = document.createElement('style');
-    st.id = 'sf-ar-font-style';
-    st.textContent = 'html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;unicode-bidi:isolate;}';
-    document.head.appendChild(st);
-  }
-})();
+var KEY = 'sf_official_lang';
+var DEF = 'en';
 
-/* sf-ar-locale-fix */
-(function () {
-  var h = document.documentElement;
-  if (h) {
-    h.setAttribute('dir', 'rtl');
-    h.setAttribute('lang', 'ar');
+function getLang() {
+try {
+  var v = localStorage.getItem(KEY);
+  if (v === 'ar' || v === 'en') return v;
+} catch (e) {}
+return DEF;
+}
+
+function setLang(lang) {
+if (lang !== 'ar' && lang !== 'en') return;
+try { localStorage.setItem(KEY, lang); } catch (e) {}
+applyLang(lang);
+}
+
+function applyLang(lang) {
+var active = (lang === 'ar') ? 'ar' : 'en';
+var h = document.documentElement;
+if (h) {
+  h.setAttribute('lang', active);
+  h.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
+}
+if (document.body) {
+  document.body.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
+  document.body.classList.toggle('lang-ar', active === 'ar');
+  document.body.classList.toggle('lang-en', active === 'en');
+}
+document.querySelectorAll('[data-lang-toggle], #lang-toggle, .lang-switch, .btn-lang').forEach(function (btn) {
+  if (btn && (btn.textContent || '').trim().match(/^(EN|AR|العربية|English)$/i)) {
+    btn.textContent = active === 'ar' ? 'EN' : 'AR';
   }
-  if (!document.getElementById('sf-ar-font-style')) {
-    var st = document.createElement('style');
-    st.id = 'sf-ar-font-style';
-    st.textContent = 'html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;unicode-bidi:isolate;}';
-    document.head.appendChild(st);
+});
+}
+
+document.addEventListener('click', function (ev) {
+var el = ev.target && ev.target.closest ? ev.target.closest('[data-lang], [data-lang-toggle], #lang-toggle, .lang-switch, .btn-lang, a, button') : null;
+if (!el) return;
+var exp = el.getAttribute('data-lang') || el.getAttribute('data-set-lang');
+if (exp === 'ar' || exp === 'en') {
+  setLang(exp);
+  return;
+}
+var txt = (el.textContent || '').trim();
+var meta = ((el.id || '') + ' ' + (el.className || '')).toLowerCase();
+if (meta.includes('lang') || txt === 'EN' || txt === 'AR' || txt === 'العربية' || txt === 'English') {
+  setLang(getLang() === 'en' ? 'ar' : 'en');
+}
+}, true);
+
+applyLang(getLang());
+
+if (document.documentElement && window.MutationObserver) {
+var obs = new MutationObserver(function () {
+  var expectedLang = getLang();
+  var expectedDir = expectedLang === 'ar' ? 'rtl' : 'ltr';
+  var el = document.documentElement;
+  if (el.getAttribute('lang') !== expectedLang || el.getAttribute('dir') !== expectedDir) {
+    applyLang(expectedLang);
   }
+});
+obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+}
+
+window.SteelFlowLang = {
+get: getLang,
+set: setLang,
+apply: function () { applyLang(getLang()); }
+};
 })();
-/**/ // sf-ar-locale-fix-end
+/**/ // sf-lang-lock-end
