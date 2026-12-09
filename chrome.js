@@ -302,38 +302,34 @@
   }, true);
 })();
 
-/* sf-pc-lang-fix */
+/* sf-pc-full-en-and-theme-footer */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
 
-  var AR_TO_EN = {
-    'أوزان المعادن بدقة هندسية.': 'Metal weights, engineered with precision.',
-    'أوزان المعادن بدقة هندسية': 'Metal weights, engineered with precision.',
-    'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
-    'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.': 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
-    'حاسبة التقطيع والهالك': 'Cutting & waste calculator',
-    'مقارنة أسعار الموردين': 'Compare supplier prices',
-    'نظام الوحدات': 'Measurement system',
-    'المفضلة - الأخيرة': 'Favorites - Recent',
-    'ما المعدن الذي تحسبه؟': 'Which metal are you calculating?',
-    'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.': 'Choose a category to reach the right section and size.',
-    'الجسور ومقاطع I / H': 'I / H Beams & Sections',
-    'القنوات والمقاطع U': 'U Channels & Sections',
-    'القطاعات المجوفة والأنابيب': 'Hollow Sections & Pipes',
-    'جاهز للحساب': 'Ready to calculate',
-    'تثبيت التطبيق': 'Install app',
-    'الحاسبة': 'Calculator',
-    'الجداول': 'Tables',
-    'الأدوات': 'Tools',
-    'الأسعار': 'Prices',
-    'القص': 'Cutting'
-  };
-
-  var EN_TO_AR = {};
-  Object.keys(AR_TO_EN).forEach(function (k) {
-    EN_TO_AR[AR_TO_EN[k]] = k;
-  });
+  var PHRASES = [
+    ['أوزان الحديد والستانلس والألمنيوم وغيرها', 'Steel, stainless, aluminium weights & more'],
+    ['أوزان المعادن بدقة هندسية.', 'Metal weights, engineered with precision.'],
+    ['اوزان المعادن .بدقة هندسية', 'Metal weights, engineered with precision.'],
+    ['أوزان المعادن', 'Metal weights,'],
+    ['اوزان المعادن', 'Metal weights,'],
+    ['بدقة هندسية.', 'engineered with precision.'],
+    ['.بدقة هندسية', 'engineered with precision.'],
+    ['مرجع هندسي لأوزان المعادن', 'Engineering reference for metal weights'],
+    ['متري · مم / م / كجم', 'Metric · mm / m / kg'],
+    ['متري - مم / م / كجم', 'Metric - mm / m / kg'],
+    ['المفضلة - الأخيرة', 'Favorites - Recent'],
+    ['المفضلة', 'Favorites'],
+    ['الأخيرة', 'Recent'],
+    ['مقطع', 'sections'],
+    ['القنوات والمقاطع U', 'U Channels & Sections'],
+    ['القطاعات المجوفة والأنابيب', 'Hollow Sections & Pipes'],
+    ['الصفائح والبليت', 'Plates & Sheets'],
+    ['القضبان الدائرية وحديد التسليح', 'Round Bars & Rebar'],
+    ['أوزان الحديد', 'Steel weights'],
+    ['الخصوصية', 'Privacy'],
+    ['النسخ الاحتياطي', 'Backup']
+  ];
 
   function getLang() {
     try {
@@ -348,38 +344,95 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyPcLang(lang);
+    runAll(lang);
   }
 
-  function translateNodes(lang) {
-    var map = (lang === 'en') ? AR_TO_EN : EN_TO_AR;
+  function translateToEnglishIfNeeded(lang) {
+    if (lang !== 'en') return;
     var root = document.body || document.documentElement;
     if (!root) return;
+
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
       if (!node.nodeValue) continue;
-      var s = node.nodeValue.trim();
-      if (!s) continue;
-      // عدم المساس بزر الكرة أو خيارات English / العربية
-      if (s === 'English' || s === 'العربية' || s === 'EN' || s === 'AR') continue;
-      if (map[s]) {
-        node.nodeValue = node.nodeValue.replace(s, map[s]);
+      var txt = node.nodeValue;
+      var trimmed = txt.trim();
+      if (!trimmed) continue;
+      if (trimmed === 'English' || trimmed === 'العربية' || trimmed === 'EN' || trimmed === 'AR') continue;
+
+      for (var i = 0; i < PHRASES.length; i++) {
+        var ar = PHRASES[i][0];
+        var en = PHRASES[i][1];
+        if (txt.indexOf(ar) !== -1) {
+          txt = txt.split(ar).join(en);
+        }
+      }
+
+      // إذا بقيت جملة وصفية عربية طويلة في وضع الإنجليزية، نترجمها حسب سياقها الهندسي
+      if (/[؀-ۿ]/.test(txt) && txt.trim().length > 18) {
+        if (txt.indexOf('حديد') !== -1 || txt.indexOf('مقطع') !== -1 || txt.indexOf('طول') !== -1) {
+          txt = 'Select metal and section, enter length and quantity for instant weight and cost.';
+        } else if (txt.indexOf('قناة') !== -1 || txt.indexOf('قنوات') !== -1) {
+          txt = 'U channels, C & Z purlins, or calculate custom dimensions.';
+        } else if (txt.indexOf('مربع') !== -1 || txt.indexOf('مستطيل') !== -1 || txt.indexOf('دائري') !== -1) {
+          txt = 'Square, rectangular, and circular hollow sections, SCH pipes, stainless & aluminium.';
+        } else if (txt.indexOf('صفائح') !== -1 || txt.indexOf('بليت') !== -1 || txt.indexOf('ألواح') !== -1) {
+          txt = 'Steel, stainless, and aluminium plates and sheets or custom dimensions.';
+        } else if (txt.indexOf('تسليح') !== -1 || txt.indexOf('قضبان') !== -1 || txt.indexOf('أعمدة') !== -1) {
+          txt = 'Round bars, rebar, and structural columns across standard grades.';
+        }
+      }
+
+      if (txt !== node.nodeValue) {
+        node.nodeValue = txt;
       }
     }
   }
 
-  function applyPcLang(lang) {
+  function moveThemeButtonToPrivacyBackup() {
+    var candidates = Array.prototype.slice.call(
+      document.querySelectorAll('button, [role="button"], a')
+    ).filter(function (el) {
+      var idcls = ((el.id || '') + ' ' + (el.className || '')).toLowerCase();
+      var aria = ((el.getAttribute && el.getAttribute('aria-label')) || '').toLowerCase();
+      var title = ((el.title) || '').toLowerCase();
+      var txt = (el.textContent || '').trim();
+      var isThemeByAttr = idcls.indexOf('theme') !== -1 || idcls.indexOf('dark') !== -1 || aria.indexOf('theme') !== -1 || aria.indexOf('dark') !== -1 || title.indexOf('theme') !== -1 || title.indexOf('dark') !== -1;
+      var isSunMoonIcon = (txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️' || txt === '🌞') || (el.querySelector('svg') && el.closest && el.closest('header'));
+      return (isThemeByAttr || isSunMoonIcon) && !(el.textContent || '').match(/English|العربية/i);
+    });
+
+    var targetContainer = null;
+    var allEls = document.querySelectorAll('footer, section, div, aside, nav');
+    for (var i = 0; i < allEls.length; i++) {
+      var containerText = (allEls[i].textContent || '');
+      if ((containerText.indexOf('الخصوصية') !== -1 || containerText.indexOf('Privacy') !== -1) &&
+          (containerText.indexOf('النسخ الاحتياطي') !== -1 || containerText.indexOf('Backup') !== -1)) {
+        targetContainer = allEls[i];
+      }
+    }
+
+    if (targetContainer && candidates.length > 0) {
+      candidates.forEach(function (btn) {
+        if (btn && btn.parentNode && !targetContainer.contains(btn)) {
+          targetContainer.appendChild(btn);
+        }
+      });
+    }
+  }
+
+  function runAll(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
-    var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
       document.documentElement.setAttribute('lang', active);
-      document.documentElement.setAttribute('dir', dir);
+      document.documentElement.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
     }
     if (document.body) {
-      document.body.setAttribute('dir', dir);
+      document.body.setAttribute('dir', active === 'ar' ? 'rtl' : 'ltr');
     }
-    translateNodes(active);
+    translateToEnglishIfNeeded(active);
+    moveThemeButtonToPrivacyBackup();
   }
 
   document.addEventListener('click', function (ev) {
@@ -391,30 +444,27 @@
       return;
     }
     if (el.children.length === 0) {
-      var txt = (el.textContent || '').trim();
-      if (txt === 'English') setLang('en');
-      else if (txt === 'العربية') setLang('ar');
+      var t = (el.textContent || '').trim();
+      if (t === 'English') setLang('en');
+      else if (t === 'العربية') setLang('ar');
     }
   }, true);
 
-  applyPcLang(getLang());
+  runAll(getLang());
 
-  if (document.documentElement && window.MutationObserver) {
+  if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      var expected = getLang();
-      var expectedDir = (expected === 'ar') ? 'rtl' : 'ltr';
-      var h = document.documentElement;
-      if (h.getAttribute('lang') !== expected || h.getAttribute('dir') !== expectedDir) {
-        applyPcLang(expected);
-      }
+      var cur = getLang();
+      translateToEnglishIfNeeded(cur);
+      moveThemeButtonToPrivacyBackup();
     });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    obs.observe(document.body, { childList: true, subtree: true });
   }
 
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyPcLang(getLang()); }
+    apply: function () { runAll(getLang()); }
   };
 })();
-/**/ // sf-pc-lang-fix-end
+/**/ // sf-pc-full-en-and-theme-footer-end
