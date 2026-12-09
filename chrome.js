@@ -302,32 +302,35 @@
   }, true);
 })();
 
-/* sf-persistent-100-en */
+/* sf-prices-page-complete-fix */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
 
-  var EXACT_MAP = {
+  var MAP_EN = {
+    'أوزان وأسعار المعادن': 'Metal weights & prices',
+    'أوزان الحديد والستانلس والألمنيوم وغيرها': 'Steel, stainless, aluminium weights & more',
+    'العودة لحاسبة الأوزان': 'Back to weight calculator',
+    'العودة لحاسبة الأوزان ←': 'Back to weight calculator ←',
+    '← العودة لحاسبة الأوزان': '← Back to weight calculator',
+    'لا أسعار مخمنة أو تقديرية': 'No guessed or estimated prices',
+    'سوق المورد': 'Supplier market',
+    'الولايات المتحدة': 'United States',
+    'السعودية': 'Saudi Arabia',
+    'الإمارات': 'UAE',
+    'مصر': 'Egypt',
+    'تركيا': 'Turkey',
+    'الصين': 'China',
+    'أوروبا': 'Europe',
+    'عملة العرض': 'Display currency',
+    'ابحث في كتالوج الحديد': 'Search steel catalog',
     'أوزان المعادن بدقة هندسية.': 'Metal weights, engineered with precision.',
     'أوزان المعادن بدقة هندسية': 'Metal weights, engineered with precision.',
-    'اوزان المعادن .بدقة هندسية': 'Metal weights, engineered with precision.',
-    'أوزان المعادن .بدقة هندسية': 'Metal weights, engineered with precision.',
-    'أوزان المعادن': 'Metal weights,',
-    'اوزان المعادن': 'Metal weights,',
-    '.بدقة هندسية': 'engineered with precision.',
-    'بدقة هندسية.': 'engineered with precision.',
-    'بدقة هندسية': 'engineered with precision',
-    'أوزان الحديد والستانلس والألمنيوم وغيرها': 'Steel, stainless, aluminium weights & more',
     'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
-    'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.': 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
     'حاسبة التقطيع والهالك': 'Cutting & waste calculator',
     'مقارنة أسعار الموردين': 'Compare supplier prices',
     'نظام الوحدات': 'Measurement system',
-    'متري · مم / م / كجم': 'Metric · mm / m / kg',
-    'متري - مم / م / كجم': 'Metric - mm / m / kg',
     'المفضلة - الأخيرة': 'Favorites - Recent',
-    'المفضلة': 'Favorites',
-    'الأخيرة': 'Recent',
     'ما المعدن الذي تحسبه؟': 'Which metal are you calculating?',
     'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.': 'Choose a category to reach the right section and size.',
     'الجسور ومقاطع I / H': 'I / H Beams & Sections',
@@ -346,38 +349,22 @@
     'القص': 'Cutting'
   };
 
-  var PARTIAL_LIST = [
-    ['أوزان المعادن', 'Metal weights,'],
-    ['اوزان المعادن', 'Metal weights,'],
-    ['.بدقة هندسية', 'engineered with precision.'],
-    ['بدقة هندسية.', 'engineered with precision.'],
-    ['بدقة هندسية', 'engineered with precision'],
-    ['متري', 'Metric'],
-    ['مم / م / كجم', 'mm / m / kg'],
+  var FRAGMENTS_EN = [
+    ['العودة لحاسبة الأوزان', 'Back to weight calculator'],
+    ['لا أسعار مخمنة أو تقديرية', 'No guessed or estimated prices'],
+    ['أوزان وأسعار المعادن', 'Metal weights & prices'],
+    ['سوق المورد', 'Supplier market'],
+    ['عملة العرض', 'Display currency'],
+    ['ابحث في كتالوج الحديد', 'Search steel catalog'],
+    ['الولايات المتحدة', 'United States'],
+    ['مقارنة أسعار الموردين', 'Compare supplier prices'],
+    ['حاسبة التقطيع والهالك', 'Cutting & waste calculator'],
+    ['نظام الوحدات', 'Measurement system'],
     ['المفضلة', 'Favorites'],
     ['الأخيرة', 'Recent'],
-    ['مقطع', 'sections'],
-    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
-    ['للبيرلنات', 'for purlins'],
-    ['وقنوات', 'and channels'],
-    ['وستانلس وألمنيوم', 'stainless & aluminium'],
-    ['وستانلس', 'and stainless'],
-    ['وألمنيوم', 'and aluminium'],
-    ['والألمنيوم', 'and aluminium'],
-    ['وحديد التسليح', 'and rebar'],
-    ['حديد التسليح', 'Rebar'],
-    ['والأنابيب', 'and Pipes'],
-    ['والبليت', 'and Plates'],
-    ['والمقاطع', 'and Sections'],
-    ['مقاطع', 'Sections'],
-    ['وغيرها', 'and more'],
-    ['فوراً', 'instantly'],
-    ['فورا', 'instantly'],
-    ['الوزن', 'Weight'],
-    ['التكلفة', 'Cost'],
-    ['الطول', 'Length'],
-    ['العدد', 'Quantity'],
-    ['المعدن', 'Metal']
+    ['الخصوصية', 'Privacy'],
+    ['النسخ الاحتياطي', 'Backup'],
+    ['جاهز للحساب', 'Ready to calculate']
   ];
 
   function getLang() {
@@ -393,39 +380,53 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyEn(lang);
+    applyPricesFix(lang);
   }
 
-  function translateValue(text) {
-    var trimmed = text.trim();
-    if (!trimmed) return text;
-    if (trimmed === 'English' || trimmed === 'العربية' || trimmed === 'English ✓' || trimmed === 'العربية ✓') return text;
-    if (!/[؀-ۿ]/.test(text)) return text;
+  function restorePricesHeadingIfBlank() {
+    if (getLang() !== 'en') return;
+    // إذا كانت صفحة الأسعار مفعلة (ظهور "Compare supplier prices" أو زر "Prices" النشط) وكان العنوان فارغاً أو "Sections .."
+    var pageText = (document.body && document.body.innerText) || '';
+    var isPricesView = pageText.indexOf('Compare supplier prices') !== -1 || pageText.indexOf('Supplier market') !== -1 || pageText.indexOf('سوق المورد') !== -1;
+    if (!isPricesView) return;
 
-    if (EXACT_MAP[trimmed]) {
-      return text.replace(trimmed, EXACT_MAP[trimmed]);
+    var headings = document.querySelectorAll('h1, h2, .hero-title, [class*="title"]');
+    for (var i = 0; i < headings.length; i++) {
+      var h = headings[i];
+      if (h.closest && h.closest('header')) continue;
+      var t = (h.textContent || '').trim();
+      if (!t || t === '..' || t === 'Sections ..' || t === 'Sections..') {
+        if (h.tagName === 'H1' || (h.className && String(h.className).indexOf('title') !== -1)) {
+          h.textContent = 'Supplier Prices & Reference Rates';
+          break;
+        }
+      }
+    }
+  }
+
+  function translateValue(raw) {
+    if (!raw) return raw;
+    var trimmed = raw.trim();
+    if (!trimmed) return raw;
+    if (trimmed === 'English' || trimmed === 'العربية' || trimmed === 'English ✓' || trimmed === 'العربية ✓') return raw;
+    if (!/[؀-ۿ]/.test(raw)) return raw;
+
+    if (MAP_EN[trimmed]) {
+      return raw.replace(trimmed, MAP_EN[trimmed]);
     }
 
-    var out = text;
-    for (var i = 0; i < PARTIAL_LIST.length; i++) {
-      var ar = PARTIAL_LIST[i][0];
-      var en = PARTIAL_LIST[i][1];
+    var out = raw;
+    for (var i = 0; i < FRAGMENTS_EN.length; i++) {
+      var ar = FRAGMENTS_EN[i][0];
+      var en = FRAGMENTS_EN[i][1];
       if (out.indexOf(ar) !== -1) {
         out = out.split(ar).join(en);
       }
     }
-
-    if (/[؀-ۿ]/.test(out)) {
-      out = out.replace(/[؀-ۿ]+/g, function (tok) {
-        return tok === 'و' ? 'and' : '';
-      });
-      out = out.replace(/s{2,}/g, ' ').replace(/s+([.,:;!?])/g, '$1').trim();
-    }
-
-    return out || text;
+    return out;
   }
 
-  function sweepNow() {
+  function sweepEn() {
     if (getLang() !== 'en') return;
     var root = document.body || document.documentElement;
     if (!root) return;
@@ -455,9 +456,40 @@
         }
       });
     });
+
+    restorePricesHeadingIfBlank();
   }
 
-  function applyEn(lang) {
+  function moveThemeToggleToFooter() {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
+    var themeEl = null;
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var info = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '') + ' ' + (b.title || '')).toLowerCase();
+      var txt = (b.textContent || '').trim();
+      var match = info.indexOf('theme') !== -1 || info.indexOf('dark') !== -1 || info.indexOf('mode') !== -1 || txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️';
+      if (match && txt.indexOf('English') === -1 && txt.indexOf('العربية') === -1) {
+        themeEl = b;
+        break;
+      }
+    }
+
+    var footerBox = null;
+    var els = document.querySelectorAll('footer, section, div, aside, nav');
+    for (var j = 0; j < els.length; j++) {
+      var str = els[j].textContent || '';
+      if ((str.indexOf('Privacy') !== -1 || str.indexOf('الخصوصية') !== -1) &&
+          (str.indexOf('Backup') !== -1 || str.indexOf('النسخ الاحتياطي') !== -1)) {
+        footerBox = els[j];
+      }
+    }
+
+    if (themeEl && footerBox && !footerBox.contains(themeEl)) {
+      footerBox.appendChild(themeEl);
+    }
+  }
+
+  function applyPricesFix(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -468,8 +500,9 @@
       document.body.setAttribute('dir', dir);
     }
     if (active === 'en') {
-      sweepNow();
+      sweepEn();
     }
+    moveThemeToggleToFooter();
   }
 
   document.addEventListener('click', function (ev) {
@@ -487,13 +520,13 @@
     }
   }, true);
 
-  applyEn(getLang());
-  window.addEventListener('load', function () { applyEn(getLang()); });
-  setTimeout(function () { applyEn(getLang()); }, 300);
+  applyPricesFix(getLang());
+  setTimeout(function () { applyPricesFix(getLang()); }, 250);
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      if (getLang() === 'en') sweepNow();
+      if (getLang() === 'en') sweepEn();
+      moveThemeToggleToFooter();
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
@@ -501,7 +534,7 @@
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyEn(getLang()); }
+    apply: function () { applyPricesFix(getLang()); }
   };
 })();
-/**/ // sf-persistent-100-en-end
+/**/ // sf-prices-page-complete-fix-end
