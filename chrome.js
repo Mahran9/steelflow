@@ -469,4 +469,62 @@ applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     el.value = latinDigits(el.value);
     try { if (at !== null) el.setSelectionRange(at, at); } catch (error) { /* not a text field */ }
   }, true);
+
+  /* steelflow-bottom-toolbar */
+  (function initBottomToolbar() {
+    var nav = document.getElementById('sf-bottom-nav');
+    if (!nav) {
+      nav = document.createElement('nav');
+      nav.id = 'sf-bottom-nav';
+      nav.className = 'bottom-nav sf-bottom-nav';
+      nav.setAttribute('aria-label', 'Bottom Navigation');
+      var links = [
+        { href: './index.html', labelAr: 'الرئيسية', labelEn: 'Home', icon: '🏠' },
+        { href: './tools.html', labelAr: 'الأدوات', labelEn: 'Tools', icon: '🛠️' },
+        { href: './boq.html', labelAr: 'الكميات', labelEn: 'BOQ', icon: '📋' },
+        { href: './quote.html', labelAr: 'الأسعار', labelEn: 'Quotes', icon: '💰' }
+      ];
+      var isAr = (typeof lang === 'function' ? lang() : (document.documentElement.lang || 'ar')) !== 'en';
+      var savedHref = '';
+      try { savedHref = sessionStorage.getItem('sf_active_nav') || ''; } catch (e) {}
+      var currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+      links.forEach(function (item) {
+        var a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'bottom-nav-item sf-nav-btn';
+        a.innerHTML = '<span class="nav-ico">' + item.icon + '</span><span class="nav-txt">' + (isAr ? item.labelAr : item.labelEn) + '</span>';
+        var itemFile = item.href.replace('./', '').toLowerCase();
+        var isActive = savedHref ? (savedHref === item.href) : (currentFile === itemFile);
+        if (isActive) {
+          a.classList.add('is-active', 'active');
+          a.setAttribute('aria-current', 'page');
+        }
+        a.addEventListener('click', function () {
+          try { sessionStorage.setItem('sf_active_nav', item.href); } catch (e) {}
+          nav.querySelectorAll('a').forEach(function (el) {
+            el.classList.remove('is-active', 'active');
+            el.removeAttribute('aria-current');
+          });
+          a.classList.add('is-active', 'active');
+          a.setAttribute('aria-current', 'page');
+        });
+        nav.appendChild(a);
+      });
+
+      document.body.appendChild(nav);
+    }
+
+    // نقل زر الوضع الليلي إلى الفوتر / بيانات أسفل الصفحة إن وجد
+    var themeBtn = document.getElementById('theme-toggle');
+    var footerEl = document.querySelector('footer, .site-footer, .app-footer');
+    if (themeBtn) {
+      themeBtn.style.display = '';
+      if (footerEl && !footerEl.contains(themeBtn)) {
+        footerEl.appendChild(themeBtn);
+      }
+    }
+  })();
+
+}
 })();
