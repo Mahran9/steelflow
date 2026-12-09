@@ -48,20 +48,189 @@
     if (remember) { try { localStorage.setItem('steelflow-theme', theme); } catch (error) { /* ignore */ } }
   }
 
-  var toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.id = 'theme-toggle';
-  toggle.className = 'text-button theme-toggle';
+  
+  var actions = document.querySelector('.top-actions');
+  var settingsBtn = document.createElement('button');
+  settingsBtn.type = 'button';
+  settingsBtn.id = 'settings-gear-btn';
+  settingsBtn.className = 'text-button theme-toggle settings-gear-btn';
+  settingsBtn.setAttribute('aria-haspopup', 'menu');
+  settingsBtn.setAttribute('aria-expanded', 'false');
+  settingsBtn.innerHTML = '\u2699';
 
-  function labelToggle() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    toggle.textContent = dark ? '☀' : '☾';
-    toggle.setAttribute('aria-label', labels[lang()][dark ? 'toLight' : 'toDark']);
-    toggle.title = toggle.getAttribute('aria-label');
+  var settingsMenu = document.createElement('div');
+  settingsMenu.id = 'sf-settings-menu';
+  settingsMenu.setAttribute('role', 'menu');
+  settingsMenu.hidden = true;
+  settingsMenu.style.cssText = 'position:fixed;top:56px;inset-inline-start:14px;z-index:999;min-width:225px;padding:6px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#0c1923;color:#eef4f8;box-shadow:0 16px 38px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px;font-size:.88rem;';
+
+  var items = [
+    ['sf-m-theme', '\u{1F319} \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A', '\u{1F319} Dark mode'],
+    ['sf-m-lang', '\u{1F310} \u0627\u0644\u0644\u063A\u0629', '\u{1F310} Language'],
+    ['sf-m-about', '\u2139\uFE0F \u062D\u0648\u0644 SteelFlow', '\u2139\uFE0F About SteelFlow'],
+    ['sf-m-privacy', '\u{1F512} \u0633\u064A\u0627\u0633\u0629 \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629', '\u{1F512} Privacy Policy'],
+    ['sf-m-support', '\u2709\uFE0F \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A', '\u2709\uFE0F Technical Support'],
+    ['sf-m-backup', '\u{1F4BE} \u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629', '\u{1F4BE} Backup'],
+    ['sf-m-restore', '\u{1F4C2} \u0627\u0633\u062A\u0639\u0627\u062F\u0629', '\u{1F4C2} Restore'],
+    ['sf-m-version', '\u{1F3F7}\uFE0F \u0627\u0644\u0625\u0635\u062F\u0627\u0631', '\u{1F3F7}\uFE0F Version']
+  ];
+
+  var btns = {};
+  items.forEach(function (it) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = it[0];
+    b.setAttribute('role', 'menuitem');
+    b.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;padding:8px 11px;border:0;border-radius:10px;background:transparent;color:inherit;text-align:start;cursor:pointer;font-family:inherit;font-size:inherit;';
+    b.onmouseenter = function () { b.style.background = 'rgba(255,255,255,.08)'; };
+    b.onmouseleave = function () { b.style.background = 'transparent'; };
+    settingsMenu.appendChild(b);
+    btns[it[0]] = b;
+  });
+
+  function showBox(t, m) {
+    var old = document.getElementById('sf-box');
+    if (old) old.remove();
+    var bg = document.createElement('div');
+    bg.id = 'sf-box';
+    bg.style.cssText = 'position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;';
+    var box = document.createElement('div');
+    box.style.cssText = 'max-width:420px;width:100%;padding:18px;border-radius:16px;background:#0e1d29;color:#eef4f8;border:1px solid rgba(255,255,255,.16);';
+    var h = document.createElement('div');
+    h.style.cssText = 'font-weight:700;margin-bottom:8px;';
+    h.textContent = t;
+    var p = document.createElement('div');
+    p.style.cssText = 'line-height:1.6;margin-bottom:14px;white-space:pre-line;';
+    p.textContent = m;
+    var cl = document.createElement('button');
+    cl.type = 'button';
+    cl.textContent = lang() === 'ar' ? '\u0625\u063A\u0644\u0627\u0642' : 'Close';
+    cl.style.cssText = 'padding:7px 16px;border-radius:10px;border:0;background:var(--accent,#e86f1c);color:#fff;cursor:pointer;';
+    cl.onclick = function () { bg.remove(); };
+    bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+    box.appendChild(h);
+    box.appendChild(p);
+    box.appendChild(cl);
+    bg.appendChild(box);
+    document.body.appendChild(bg);
   }
-  toggle.addEventListener('click', function () {
+
+  btns['sf-m-theme'].onclick = function () {
     root.classList.add('theme-anim');
     applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    labelToggle();
+    setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+  };
+  btns['sf-m-lang'].onclick = function () {
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+    var g = document.getElementById('language-toggle');
+    if (g) { g.click(); return; }
+    setLanguage(lang() === 'ar' ? 'en' : 'ar');
+  };
+  btns['sf-m-about'].onclick = function () {
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+    showBox('SteelFlow', lang() === 'ar' ? '\u062D\u0627\u0633\u0628\u0629 \u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0648\u0627\u0644\u062A\u0642\u0637\u064A\u0639 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 - SteelFlow.' : 'Metals weight, cutting, and pricing - SteelFlow.');
+  };
+  btns['sf-m-privacy'].onclick = function () {
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+    location.href = './privacy.html';
+  };
+  btns['sf-m-support'].onclick = function () {
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+    showBox(lang() === 'ar' ? '\u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A' : 'Technical Support', 'mhraan1@hotmail.com');
+  };
+  btns['sf-m-backup'].onclick = function () {
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+    var d = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k) d[k] = localStorage.getItem(k);
+    }
+    var b = new Blob([JSON.stringify({ app: 'SteelFlow', exportedAt: new Date().toISOString(), storage: d }, null, 2)], { type: 'application/json' });
+    var u = URL.createObjectURL(b);
+    var a = document.createElement('a');
+    a.href = u;
+    a.download = 'steelflow-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+  };
+  btns['sf-m-restore'].onclick = function () {
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = '.json,application/json';
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var j = JSON.parse(String(r.result || '{}'));
+          var obj = j && j.storage && typeof j.storage === 'object' ? j.storage : j;
+          Object.keys(obj).forEach(function (k) {
+            if (typeof obj[k] === 'string') localStorage.setItem(k, obj[k]);
+          });
+          showBox(lang() === 'ar' ? '\u0627\u0633\u062A\u0639\u0627\u062F\u0629' : 'Restore', lang() === 'ar' ? '\u062A\u0645\u062A \u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.' : 'Backup restored.');
+        } catch (e) {
+          showBox(lang() === 'ar' ? '\u0627\u0633\u062A\u0639\u0627\u062F\u0629' : 'Restore', lang() === 'ar' ? '\u0645\u0644\u0641 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D.' : 'Invalid file.');
+        }
+      };
+      r.readAsText(f, 'utf8');
+    };
+    inp.click();
+  };
+  btns['sf-m-version'].onclick = function () {
+    settingsMenu.hidden = true;
+    settingsBtn.setAttribute('aria-expanded', 'false');
+    var mv = document.querySelector('meta[name="app-version"]');
+    var v = (mv && mv.getAttribute('content')) || 'v1.0.0';
+    showBox(lang() === 'ar' ? '\u0627\u0644\u0625\u0635\u062F\u0627\u0631' : 'Version', 'SteelFlow ' + v);
+  };
+
+  function labelToggle() {
+    var ar = lang() === 'ar';
+    var lbl = ar ? '\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A' : 'Settings';
+    settingsBtn.setAttribute('aria-label', lbl);
+    settingsBtn.title = lbl;
+    items.forEach(function (it) {
+      var b = btns[it[0]];
+      if (b) b.textContent = ar ? it[1] : it[2];
+    });
+  }
+
+  settingsBtn.onclick = function (ev) {
+    ev.stopPropagation();
+    var open = settingsMenu.hidden;
+    settingsMenu.hidden = !open;
+    settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var rc = settingsBtn.getBoundingClientRect();
+      settingsMenu.style.top = Math.round(rc.bottom + 8) + 'px';
+      settingsMenu.style.insetInlineStart = Math.max(10, Math.round(rc.left)) + 'px';
+      settingsMenu.style.insetInlineEnd = 'auto';
+    }
+  };
+
+  document.addEventListener('click', function (ev) {
+    if (!settingsMenu.hidden && !settingsMenu.contains(ev.target) && !settingsBtn.contains(ev.target)) {
+      settingsMenu.hidden = true;
+      settingsBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  if (actions) actions.insertBefore(settingsBtn, actions.firstChild);
+  document.body.appendChild(settingsMenu);
+applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     labelToggle();
     setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
   });
