@@ -151,7 +151,34 @@
     state.manual = state.manual.slice(0, 500);
   }
 
-  function money(value, currency, digits) {
+  
+  function categoryFromFamily(family) {
+    family = String(family || '').toUpperCase();
+
+    if (family === 'HEA' || family === 'HEB' || family === 'IPE' || family === 'W') {
+      return 'STRUCTURAL_BEAMS';
+    }
+
+    if (family === 'PFC' || family === 'L') {
+      return 'CHANNELS_ANGLES';
+    }
+
+    if (family === 'SHS' || family === 'RHS' || family === 'CHS' ||
+        family.indexOf('TUBE') >= 0 || family.indexOf('GI') >= 0) {
+      return 'TUBES_PIPES';
+    }
+
+    if (family === 'REBAR' || family === 'REBARUS') {
+      return 'REBAR';
+    }
+
+    if (family === 'CU') {
+      return 'COPPER';
+    }
+
+    return 'STRUCTURAL_BEAMS';
+  }
+function money(value, currency, digits) {
     return new Intl.NumberFormat('en-US', {
       style: 'currency', currency: currency, maximumFractionDigits: digits === undefined ? 2 : digits
     }).format(value);
@@ -181,7 +208,7 @@
     if (!Number.isFinite(price) || price <= 0) return setStatus(t('manualNeedPrice'), 'error');
     upsertManual({
       id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      supplier: supplier.slice(0, 60), sectionId: profile.id, priceCategory: document.getElementById('price-category') ? document.getElementById('price-category').value : 'STRUCTURAL_BEAMS', pricePerKg: price,
+      supplier: supplier.slice(0, 60), sectionId: profile.id, priceCategory: categoryFromFamily(profile.family), pricePerKg: price,
       currency: $('#manual-currency').value, date: new Date().toISOString()
     });
     persistManual();
@@ -619,6 +646,8 @@
 
   initialize();
 })();
+
+
 
 
 
