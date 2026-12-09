@@ -15,6 +15,14 @@
   var aliases = { 'boq.html': 'tools.html' };
   var pages = [['index.html', 'calc'], ['sections.html', 'tables'], ['tools.html', 'tools'], ['prices.html', 'prices'], ['cutting.html', 'cut']];
   var root = document.documentElement;
+  /* steelflow-anti-flash-bg */
+  (function () {
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('steelflow-theme'); } catch (e) { /* ignore */ }
+    var activeTheme = savedTheme || root.getAttribute('data-theme') || 'dark';
+    root.style.backgroundColor = activeTheme === 'dark' ? '#070e14' : '#eef3f7';
+  })();
+
 
   function lang() { return root.lang === 'en' ? 'en' : 'ar'; }
   function applyBrand() {
@@ -99,24 +107,40 @@
   }
 
   
-  /* steelflow-active-nav-click */
+  
+  /* steelflow-nav-prefetch */
   if (nav) {
-    nav.addEventListener('click', function (e) {
+    var prefetchedUrls = {};
+    function prefetchLink(link) {
+      if (!link || !link.href) return;
+      if (prefetchedUrls[link.href]) return;
+      prefetchedUrls[link.href] = true;
+      try {
+        var pf = document.createElement('link');
+        pf.rel = 'prefetch';
+        pf.href = link.href;
+        pf.as = 'document';
+        document.head.appendChild(pf);
+      } catch (e) { /* ignore */ }
+    }
+    nav.addEventListener('pointerenter', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (link && nav.contains(link)) prefetchLink(link);
+    }, true);
+    nav.addEventListener('pointerdown', function (e) {
       var link = e.target && e.target.closest ? e.target.closest('a') : null;
       if (!link || !nav.contains(link)) return;
+      prefetchLink(link);
       try {
         if (link.dataset && link.dataset.key) {
           sessionStorage.setItem('steelflow-pending-nav', link.dataset.key);
         }
       } catch (err) { /* ignore */ }
       Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
-        if (a === link) {
-          a.setAttribute('aria-current', 'page');
-        } else {
-          a.removeAttribute('aria-current');
-        }
+        if (a === link) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
       });
-    });
+    }, { passive: true });
   }
 
   function relabel() {
