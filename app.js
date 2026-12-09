@@ -128,7 +128,7 @@
   }
 
   var state = {
-    language: document.documentElement.lang === 'ar' ? 'ar' : 'en',
+    language: (typeof localStorage !== 'undefined' && localStorage.getItem('sf_user_explicit_lang') === 'ar') ? 'ar' : 'en',
     units: 'metric',
     category: null,
     query: '',
@@ -165,11 +165,11 @@
   }
 
   function t(key) {
-    var explicitAr = false;
-    try { explicitAr = (localStorage.getItem('sf_user_explicit_lang') === 'ar'); } catch (e) {}
-    var activeLang = explicitAr ? 'ar' : 'en';
-    var dict = copy[activeLang] || copy.en;
-    return dict[key] || copy.en[key] || key;
+    var useAr = false;
+    try { useAr = (localStorage.getItem('sf_user_explicit_lang') === 'ar'); } catch (e) {}
+    var active = useAr ? 'ar' : 'en';
+    var primary = copy[active] || copy.en;
+    return primary[key] || copy.en[key] || key;
   }
 
   function escapeHtml(value) {
