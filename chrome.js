@@ -302,70 +302,10 @@
   }, true);
 })();
 
-/* sf-clean-exact-en */
+/* sf-clean-controller-v1 */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
-
-  var FULL_EXACT = {
-    'أوزان المعادن بدقة هندسية.': 'Metal weights, engineered with precision.',
-    'أوزان المعادن بدقة هندسية': 'Metal weights, engineered with precision.',
-    'اوزان المعادن .بدقة هندسية': 'Metal weights, engineered with precision.',
-    'أوزان المعادن .بدقة هندسية': 'Metal weights, engineered with precision.',
-    'أوزان الحديد والستانلس والألمنيوم وغيرها': 'Steel, stainless, aluminium weights & more',
-    'أوزان وأسعار المعادن': 'Metal weights & prices',
-    'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
-    'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.': 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
-    'حاسبة التقطيع والهالك': 'Cutting & waste calculator',
-    'مقارنة أسعار الموردين': 'Compare supplier prices',
-    'نظام الوحدات': 'Measurement system',
-    'متري · مم / م / كجم': 'Metric · mm / m / kg',
-    'متري - مم / م / كجم': 'Metric - mm / m / kg',
-    'المفضلة - الأخيرة': 'Favorites - Recent',
-    'ما المعدن الذي تحسبه؟': 'Which metal are you calculating?',
-    'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.': 'Choose a category to reach the right section and size.',
-    'الجسور ومقاطع I / H': 'I / H Beams & Sections',
-    'القنوات والمقاطع U': 'U Channels & Sections',
-    'القطاعات المجوفة والأنابيب': 'Hollow Sections & Pipes',
-    'الصفائح والبليت': 'Plates & Sheets',
-    'القضبان الدائرية وحديد التسليح': 'Round Bars & Rebar',
-    'جاهز للحساب': 'Ready to calculate',
-    'العودة لحاسبة الأوزان': 'Back to weight calculator',
-    'لا أسعار مخمنة أو تقديرية': 'No guessed or estimated prices',
-    'سوق المورد': 'Supplier market',
-    'الولايات المتحدة': 'United States',
-    'عملة العرض': 'Display currency',
-    'ابحث في كتالوج الحديد': 'Search steel catalog',
-    'الخصوصية': 'Privacy',
-    'النسخ الاحتياطي': 'Backup',
-    'تثبيت التطبيق': 'Install app',
-    'الحاسبة': 'Calculator',
-    'الجداول': 'Tables',
-    'الأدوات': 'Tools',
-    'الأسعار': 'Prices',
-    'القص': 'Cutting'
-  };
-
-  var SUB_EXACT = [
-    ['اليابانية JIS والصينية', 'Japanese JIS & Chinese'],
-    ['والأمريكية', 'and American'],
-    ['والبريطانية', 'and British'],
-    ['والأوروبية', 'and European'],
-    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
-    ['للبيرلنات', 'for purlins'],
-    ['وقنوات', 'and channels'],
-    ['وستانلس وألمنيوم', 'stainless & aluminium'],
-    ['وستانلس', 'and stainless'],
-    ['وألمنيوم', 'and aluminium'],
-    ['والألمنيوم', 'and aluminium'],
-    ['وحديد التسليح', 'and rebar'],
-    ['حديد التسليح', 'Rebar'],
-    ['والأنابيب', 'and Pipes'],
-    ['والبليت', 'and Plates'],
-    ['مقطع', 'sections'],
-    ['متري', 'Metric'],
-    ['مم / م / كجم', 'mm / m / kg']
-  ];
 
   function getLang() {
     try {
@@ -380,77 +320,25 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyClean(lang);
+    applyState(lang);
   }
 
-  function translateNodeText(raw) {
-    if (!raw || typeof raw !== 'string') return raw;
-    var trimmed = raw.trim();
-    if (!trimmed) return raw;
-    if (trimmed === 'English' || trimmed === 'العربية' || trimmed === 'English ✓' || trimmed === 'العربية ✓') return raw;
-    if (!/[؀-ۿ]/.test(raw)) return raw;
-
-    // إذا كان النص قد تُرجم مسبقاً إلى الإنجليزية ولا يحتوي على عربي، نتركه كما هو دون لمس
-    if (FULL_EXACT[trimmed]) {
-      return raw.replace(trimmed, FULL_EXACT[trimmed]);
-    }
-
-    var out = raw;
-    for (var i = 0; i < SUB_EXACT.length; i++) {
-      var ar = SUB_EXACT[i][0];
-      var en = SUB_EXACT[i][1];
-      if (out.indexOf(ar) !== -1) {
-        out = out.split(ar).join(en);
-      }
-    }
-    return out;
-  }
-
-  function runEnglishPass() {
-    if (getLang() !== 'en') return;
-    var root = document.body || document.documentElement;
-    if (!root) return;
-
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())) {
-      if (!node.nodeValue || !node.parentElement) continue;
-      var tag = node.parentElement.tagName;
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') continue;
-      var next = translateNodeText(node.nodeValue);
-      if (next !== node.nodeValue) {
-        node.nodeValue = next;
-      }
-    }
-
-    document.querySelectorAll('option, [title], [placeholder], [aria-label]').forEach(function (el) {
-      if (el.tagName === 'OPTION' && typeof el.textContent === 'string') {
-        var trOpt = translateNodeText(el.textContent);
-        if (trOpt !== el.textContent) el.textContent = trOpt;
-      }
-      ['title', 'placeholder', 'aria-label'].forEach(function (attr) {
-        var val = el.getAttribute(attr);
-        if (val) {
-          var trAttr = translateNodeText(val);
-          if (trAttr !== val) el.setAttribute(attr, trAttr);
-        }
-      });
-    });
-
-    if (document.title && /[؀-ۿ]/.test(document.title)) {
-      document.title = 'SteelFlow — Metal Weights & Sections';
+  function syncTabTitle(lang) {
+    var nextTitle = (lang === 'ar') ? 'SteelFlow — أوزان المعادن والمقاطع' : 'SteelFlow — Metal Weights & Sections';
+    if (document.title !== nextTitle) {
+      document.title = nextTitle;
     }
   }
 
-  function moveThemeToPrivacyFooter() {
+  function moveThemeToggleToBottom() {
     var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
     var themeBtn = null;
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
       if (b.closest && b.closest('footer')) continue;
-      var info = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '') + ' ' + (b.title || '')).toLowerCase();
+      var meta = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '') + ' ' + (b.title || '')).toLowerCase();
       var txt = (b.textContent || '').trim();
-      var isTheme = info.indexOf('theme') !== -1 || info.indexOf('dark') !== -1 || info.indexOf('mode') !== -1 || txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️';
+      var isTheme = meta.indexOf('theme') !== -1 || meta.indexOf('dark') !== -1 || meta.indexOf('mode') !== -1 || txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️';
       if (isTheme && txt.indexOf('English') === -1 && txt.indexOf('العربية') === -1) {
         themeBtn = b;
         break;
@@ -472,7 +360,7 @@
     }
   }
 
-  function applyClean(lang) {
+  function applyState(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -482,10 +370,8 @@
     if (document.body) {
       document.body.setAttribute('dir', dir);
     }
-    if (active === 'en') {
-      runEnglishPass();
-    }
-    moveThemeToPrivacyFooter();
+    syncTabTitle(active);
+    moveThemeToggleToBottom();
   }
 
   document.addEventListener('click', function (ev) {
@@ -503,13 +389,13 @@
     }
   }, true);
 
-  applyClean(getLang());
-  setTimeout(function () { applyClean(getLang()); }, 300);
+  applyState(getLang());
+  setTimeout(function () { applyState(getLang()); }, 300);
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      if (getLang() === 'en') runEnglishPass();
-      moveThemeToPrivacyFooter();
+      syncTabTitle(getLang());
+      moveThemeToggleToBottom();
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
@@ -517,7 +403,7 @@
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyClean(getLang()); }
+    apply: function () { applyState(getLang()); }
   };
 })();
-/**/ // sf-clean-exact-en-end
+/**/ // sf-clean-controller-v1-end
