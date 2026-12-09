@@ -61,12 +61,37 @@
   if (actions) actions.insertBefore(toggle, actions.firstChild);
   applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
 
+  function resolveActivePageFile() {
+    var raw = (current() || '').split('?')[0].split('#')[0];
+    var mapped = aliases[raw] || raw;
+    var known = pages.map(function (item) { return item[0]; });
+    if (known.indexOf(mapped) !== -1) return mapped;
+    var hrefLower = (location.href || '').toLowerCase();
+    for (var i = 0; i < known.length; i++) {
+      if (hrefLower.indexOf('/' + known[i].toLowerCase()) !== -1) {
+        return aliases[known[i]] || known[i];
+      }
+    }
+    try {
+      var savedKey = sessionStorage.getItem('steelflow-pending-nav');
+      if (savedKey) {
+        sessionStorage.removeItem('steelflow-pending-nav');
+        for (var j = 0; j < pages.length; j++) {
+          if (pages[j][1] === savedKey) return pages[j][0];
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return 'index.html';
+  }
+
   var nav = null;
   if (!document.body.hasAttribute('data-no-nav')) {
+    var activeFile = resolveActivePageFile();
     nav = document.createElement('nav');
     nav.className = 'bottom-nav no-print';
     nav.innerHTML = pages.map(function (page) {
-      return '<a href="./' + page[0] + '" data-key="' + page[1] + '"' + ((aliases[current()] || current()) === page[0] ? ' aria-current="page"' : '') + '>'
+      var isCurrent = page[0] === activeFile;
+      return '<a href="./' + page[0] + '" data-key="' + page[1] + '"' + (isCurrent ? ' aria-current="page"' : '') + '>'
         + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + icons[page[1]] + '</svg><span></span></a>';
     }).join('');
     document.body.appendChild(nav);
@@ -79,13 +104,16 @@
     nav.addEventListener('click', function (e) {
       var link = e.target && e.target.closest ? e.target.closest('a') : null;
       if (!link || !nav.contains(link)) return;
+      try {
+        if (link.dataset && link.dataset.key) {
+          sessionStorage.setItem('steelflow-pending-nav', link.dataset.key);
+        }
+      } catch (err) { /* ignore */ }
       Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
         if (a === link) {
           a.setAttribute('aria-current', 'page');
-          a.classList.add('is-active', 'active');
         } else {
           a.removeAttribute('aria-current');
-          a.classList.remove('is-active', 'active');
         }
       });
     });
