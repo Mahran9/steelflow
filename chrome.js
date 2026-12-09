@@ -417,3 +417,62 @@
   };
 })();
 /**/ // sf-root-cause-en-v6-end
+
+/* sf-pin-theme-footer */
+(function () {
+  function pinThemeToggleNearPrivacyAndBackup() {
+    var toggle = document.getElementById('theme-toggle');
+    if (!toggle) {
+      var btns = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a'));
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var idOrCls = ((b.id || '') + ' ' + (b.className || '') + ' ' + ((b.getAttribute && b.getAttribute('aria-label')) || '')).toLowerCase();
+        var t = (b.textContent || '').trim();
+        if (idOrCls.indexOf('theme') !== -1 || t === '☀' || t === '☼' || t === '☾' || t === '🌙' || t === '☀️') {
+          toggle = b;
+          break;
+        }
+      }
+    }
+    if (!toggle) return;
+
+    var footerTarget = document.querySelector('footer.footer') || document.querySelector('footer');
+    if (!footerTarget) {
+      var candidates = Array.prototype.slice.call(document.querySelectorAll('section, div, aside, nav'));
+      for (var j = 0; j < candidates.length; j++) {
+        var txt = candidates[j].textContent || '';
+        if ((txt.indexOf('Privacy') !== -1 || txt.indexOf('الخصوصية') !== -1) &&
+            (txt.indexOf('Backup') !== -1 || txt.indexOf('النسخ الاحتياطي') !== -1)) {
+          footerTarget = candidates[j];
+        }
+      }
+    }
+
+    if (footerTarget && toggle.parentElement !== footerTarget) {
+      footerTarget.appendChild(toggle);
+    }
+
+    var langNow = 'en';
+    try {
+      if (localStorage.getItem('sf_explicit_ar') === '1' && localStorage.getItem('steelflow-language') === 'ar') {
+        langNow = 'ar';
+      }
+    } catch (e) {}
+    var expectedTitle = (langNow === 'ar') ? 'SteelFlow — أوزان المعادن والمقاطع' : 'SteelFlow — Metal Weights & Sections';
+    if (document.title !== expectedTitle) {
+      document.title = expectedTitle;
+    }
+  }
+
+  pinThemeToggleNearPrivacyAndBackup();
+  setTimeout(pinThemeToggleNearPrivacyAndBackup, 250);
+  setTimeout(pinThemeToggleNearPrivacyAndBackup, 900);
+
+  if (document.body && window.MutationObserver) {
+    var obs = new MutationObserver(function () {
+      pinThemeToggleNearPrivacyAndBackup();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+/**/ // sf-pin-theme-footer-end
