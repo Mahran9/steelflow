@@ -73,6 +73,24 @@
     document.body.classList.add('has-nav');
   }
 
+  
+  /* steelflow-active-nav-click */
+  if (nav) {
+    nav.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!link || !nav.contains(link)) return;
+      Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+        if (a === link) {
+          a.setAttribute('aria-current', 'page');
+          a.classList.add('is-active', 'active');
+        } else {
+          a.removeAttribute('aria-current');
+          a.classList.remove('is-active', 'active');
+        }
+      });
+    });
+  }
+
   function relabel() {
     var text = labels[lang()];
     labelToggle();
