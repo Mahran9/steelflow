@@ -302,42 +302,123 @@
   }, true);
 })();
 
-/* sf-desktop-bottom-nav */
-(function () {
-  var st = document.createElement('style');
-  st.id = 'sf-desktop-bottom-nav';
-  st.textContent = '.bottom-nav{display:flex !important;visibility:visible !important;opacity:1 !important;} .bottom-nav a[aria-current="page"],.bottom-nav a.active,.bottom-nav a.is-active{background:var(--accent,#e86f1c) !important;color:#fff !important;}';
-  document.head.appendChild(st);
-  var tBtn = document.getElementById('theme-toggle');
-  var foot = document.querySelector('footer, .site-footer, .app-footer');
-  if (tBtn && foot && !foot.contains(tBtn)) {
-    foot.appendChild(tBtn);
-  }
-})();
-
-/* sf-stable-bottom-and-footer-theme */
-(function () {
-  var st = document.getElementById('sf-desktop-bottom-nav');
-  if (!st) {
-    st = document.createElement('style');
-    st.id = 'sf-desktop-bottom-nav';
-    st.textContent = '.bottom-nav{display:flex !important;visibility:visible !important;opacity:1 !important;}';
-    document.head.appendChild(st);
-  }
-  var tBtn = document.getElementById('theme-toggle');
-  var foot = document.querySelector('footer, .site-footer, .app-footer');
-  if (tBtn && foot && !foot.contains(tBtn)) {
-    foot.appendChild(tBtn);
-  }
-})();
-
-/* sf-clean-en-default */
+/* sf-desktop-lang-core */
 (function () {
   var KEY = 'sf_official_lang';
-  try {
-    if (!localStorage.getItem(KEY)) {
-      localStorage.setItem(KEY, 'en');
+  var DEF = 'en';
+
+  var AR_TO_EN = {
+    'أوزان المعادن بدقة هندسية.': 'Metal weights, engineered with precision.',
+    'أوزان المعادن بدقة هندسية': 'Metal weights, engineered with precision.',
+    'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
+    'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.': 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
+    'حاسبة التقطيع والهالك': 'Cutting & waste calculator',
+    'مقارنة أسعار الموردين': 'Compare supplier prices',
+    'نظام الوحدات': 'Measurement system',
+    'المفضلة - الأخيرة': 'Favorites - Recent',
+    'ما المعدن الذي تحسبه؟': 'Which metal are you calculating?',
+    'اختر الفئة للوصول إلى المقطع والمقاس المناسبين.': 'Choose a category to reach the right section and size.',
+    'الجسور ومقاطع I / H': 'I / H Beams & Sections',
+    'القنوات والمقاطع U': 'U Channels & Sections',
+    'القطاعات المجوفة والأنابيب': 'Hollow Sections & Pipes',
+    'جاهز للحساب': 'Ready to calculate',
+    'تثبيت التطبيق': 'Install app',
+    'الحاسبة': 'Calculator',
+    'الجداول': 'Tables',
+    'الأدوات': 'Tools',
+    'الأسعار': 'Prices',
+    'القص': 'Cutting'
+  };
+
+  var EN_TO_AR = {};
+  Object.keys(AR_TO_EN).forEach(function (ar) {
+    EN_TO_AR[AR_TO_EN[ar]] = ar;
+  });
+
+  function getLang() {
+    try {
+      var v = localStorage.getItem(KEY);
+      if (v === 'ar' || v === 'en') return v;
+    } catch (e) {}
+    return DEF;
+  }
+
+  function setLang(lang) {
+    if (lang !== 'ar' && lang !== 'en') return;
+    try {
+      localStorage.setItem(KEY, lang);
+    } catch (e) {}
+    applyLang(lang);
+  }
+
+  function translateTree(lang) {
+    var map = (lang === 'en') ? AR_TO_EN : EN_TO_AR;
+    var root = document.body || document.documentElement;
+    if (!root) return;
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue) continue;
+      var t = node.nodeValue.trim();
+      if (!t) continue;
+      if (map[t]) {
+        node.nodeValue = node.nodeValue.replace(t, map[t]);
+      }
     }
-  } catch (e) {}
+  }
+
+  function applyLang(lang) {
+    var active = (lang === 'ar') ? 'ar' : 'en';
+    var dir = (active === 'ar') ? 'rtl' : 'ltr';
+    if (document.documentElement) {
+      document.documentElement.setAttribute('lang', active);
+      document.documentElement.setAttribute('dir', dir);
+    }
+    if (document.body) {
+      document.body.setAttribute('dir', dir);
+      document.body.classList.toggle('lang-ar', active === 'ar');
+      document.body.classList.toggle('lang-en', active === 'en');
+    }
+    translateTree(active);
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-lang], [data-lang-option], [value="ar"], [value="en"], a, button, li, div') : null;
+    if (!el) return;
+    var explicit = el.getAttribute('data-lang') || el.getAttribute('data-lang-option') || el.getAttribute('value');
+    if (explicit === 'ar' || explicit === 'en') {
+      setLang(explicit);
+      return;
+    }
+    if (el.children.length === 0) {
+      var txt = (el.textContent || '').trim();
+      if (txt === 'English' || txt === 'English ✓') {
+        setLang('en');
+      } else if (txt === 'العربية' || txt === 'العربية ✓') {
+        setLang('ar');
+      }
+    }
+  }, true);
+
+  applyLang(getLang());
+
+  if (document.documentElement && window.MutationObserver) {
+    var obs = new MutationObserver(function () {
+      var expected = getLang();
+      var expectedDir = (expected === 'ar') ? 'rtl' : 'ltr';
+      var h = document.documentElement;
+      if (h.getAttribute('lang') !== expected || h.getAttribute('dir') !== expectedDir) {
+        applyLang(expected);
+      }
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+  }
+
+  window.SteelFlowLang = {
+    get: getLang,
+    set: setLang,
+    apply: function () { applyLang(getLang()); }
+  };
 })();
-/**/ // sf-clean-en-default-end
+/**/ // sf-desktop-lang-core-end
