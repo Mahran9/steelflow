@@ -330,3 +330,17 @@
     foot.appendChild(tBtn);
   }
 })();
+
+/* sf-ar-locale-fix */
+(function () {
+  var htmlEl = document.documentElement;
+  if (htmlEl && !htmlEl.getAttribute('dir')) {
+    htmlEl.setAttribute('dir', 'rtl');
+  }
+  if (!document.getElementById('sf-ar-font-style')) {
+    var st = document.createElement('style');
+    st.id = 'sf-ar-font-style';
+    st.textContent = 'html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;unicode-bidi:isolate;}';
+    document.head.appendChild(st);
+  }
+})();
