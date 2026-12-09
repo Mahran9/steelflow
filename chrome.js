@@ -302,13 +302,10 @@
   }, true);
 })();
 
-/* sf-tab-title-en-and-footer-theme */
+/* sf-final-en-lock */
 (function () {
   var KEY = 'sf_official_lang';
   var DEF = 'en';
-
-  var TITLE_EN = 'SteelFlow — Metal Weights & Sections';
-  var TITLE_AR = 'SteelFlow — أوزان المعادن والمقاطع';
 
   var EXACT = {
     'أوزان المعادن بدقة هندسية.': 'Metal weights, engineered with precision.',
@@ -318,7 +315,6 @@
     'أوزان الحديد والستانلس والألمنيوم وغيرها': 'Steel, stainless, aluminium weights & more',
     'أوزان وأسعار المعادن': 'Metal weights & prices',
     'مرجع هندسي لأوزان المعادن': 'Engineering reference for metal weights',
-    'حديد وستانلس وألمنيوم ونحاس وغيرها: اختر المعدن والمقطع، أدخل الطول والعدد، واحصل على الوزن والتكلفة فورًا من جداول مرجعية.': 'Steel, stainless, aluminium, copper and more: pick the metal and section, enter length and quantity, and get weight and cost instantly from reference tables.',
     'حاسبة التقطيع والهالك': 'Cutting & waste calculator',
     'مقارنة أسعار الموردين': 'Compare supplier prices',
     'نظام الوحدات': 'Measurement system',
@@ -335,12 +331,6 @@
     'الصفائح والبليت': 'Plates & Sheets',
     'القضبان الدائرية وحديد التسليح': 'Round Bars & Rebar',
     'جاهز للحساب': 'Ready to calculate',
-    'العودة لحاسبة الأوزان': 'Back to weight calculator',
-    'لا أسعار مخمنة أو تقديرية': 'No guessed or estimated prices',
-    'سوق المورد': 'Supplier market',
-    'الولايات المتحدة': 'United States',
-    'عملة العرض': 'Display currency',
-    'ابحث في كتالوج الحديد': 'Search steel catalog',
     'الخصوصية': 'Privacy',
     'النسخ الاحتياطي': 'Backup',
     'تثبيت التطبيق': 'Install app',
@@ -351,17 +341,12 @@
     'القص': 'Cutting'
   };
 
-  var SUBS = [
-    ['اليابانية JIS والصينية', 'Japanese JIS & Chinese'],
-    ['والأمريكية', 'American'],
-    ['والبريطانية', 'British'],
-    ['والأوروبية', 'European'],
-    ['الأوروبية', 'European'],
-    ['الأمريكية', 'American'],
-    ['البريطانية', 'British'],
-    ['الصينية', 'Chinese'],
-    ['اليابانية', 'Japanese'],
-    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
+  var PHRASES = [
+    ['أوزان المعادن', 'Metal weights,'],
+    ['اوزان المعادن', 'Metal weights,'],
+    ['.بدقة هندسية', 'engineered with precision.'],
+    ['بدقة هندسية.', 'engineered with precision.'],
+    ['بدقة هندسية', 'engineered with precision'],
     ['للبيرلنات', 'for purlins'],
     ['وقنوات', 'and channels'],
     ['وستانلس وألمنيوم', 'stainless & aluminium'],
@@ -372,6 +357,16 @@
     ['حديد التسليح', 'Rebar'],
     ['والأنابيب', 'and Pipes'],
     ['والبليت', 'and Plates'],
+    ['اليابانية', 'Japanese'],
+    ['والصينية', 'and Chinese'],
+    ['الصينية', 'Chinese'],
+    ['والأمريكية', 'and American'],
+    ['الأمريكية', 'American'],
+    ['والبريطانية', 'and British'],
+    ['البريطانية', 'British'],
+    ['والأوروبية', 'and European'],
+    ['الأوروبية', 'European'],
+    ['أو احسب بالأبعاد', 'or calculate by dimensions'],
     ['مقطع', 'sections'],
     ['متري', 'Metric'],
     ['مم / م / كجم', 'mm / m / kg']
@@ -390,22 +385,11 @@
     try {
       localStorage.setItem(KEY, lang);
     } catch (e) {}
-    applyAll(lang);
+    applyFinal(lang);
   }
 
-  function applyBrowserTabTitle(lang) {
-    var nextTitle = (lang === 'ar') ? TITLE_AR : TITLE_EN;
-    if (document.title !== nextTitle) {
-      document.title = nextTitle;
-    }
-    var titleEl = document.querySelector('head > title');
-    if (titleEl && titleEl.textContent !== nextTitle) {
-      titleEl.textContent = nextTitle;
-    }
-  }
-
-  function translateText(raw) {
-    if (!raw) return raw;
+  function translateString(raw) {
+    if (!raw || typeof raw !== 'string') return raw;
     var trimmed = raw.trim();
     if (!trimmed) return raw;
     if (trimmed === 'English' || trimmed === 'العربية' || trimmed === 'English ✓' || trimmed === 'العربية ✓') return raw;
@@ -416,20 +400,20 @@
     }
 
     var out = raw;
-    for (var i = 0; i < SUBS.length; i++) {
-      var ar = SUBS[i][0];
-      var en = SUBS[i][1];
+    for (var i = 0; i < PHRASES.length; i++) {
+      var ar = PHRASES[i][0];
+      var en = PHRASES[i][1];
       if (out.indexOf(ar) !== -1) {
         out = out.split(ar).join(en);
       }
     }
 
-    // إزالة فواصل العطف العربية المنفردة بين المقاطع الإنجليزية فقط
-    out = out.replace(/s*،s*وs*/g, ', ').replace(/s+وs+/g, ' and ');
+    // إزالة حرف العطف العربي "و" إذا جاء مفصولاً بمسافات أو فواصل
+    out = out.replace(/(s|،)+و(s|,)+/g, ', ').replace(/s+وs+/g, ' and ');
     return out;
   }
 
-  function sweepEnglish() {
+  function sweepAll() {
     if (getLang() !== 'en') return;
     var root = document.body || document.documentElement;
     if (!root) return;
@@ -440,7 +424,7 @@
       if (!node.nodeValue || !node.parentElement) continue;
       var tag = node.parentElement.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') continue;
-      var next = translateText(node.nodeValue);
+      var next = translateString(node.nodeValue);
       if (next !== node.nodeValue) {
         node.nodeValue = next;
       }
@@ -448,58 +432,24 @@
 
     document.querySelectorAll('option, [title], [placeholder], [aria-label]').forEach(function (el) {
       if (el.tagName === 'OPTION' && typeof el.textContent === 'string') {
-        var trOpt = translateText(el.textContent);
+        var trOpt = translateString(el.textContent);
         if (trOpt !== el.textContent) el.textContent = trOpt;
       }
       ['title', 'placeholder', 'aria-label'].forEach(function (attr) {
         var val = el.getAttribute(attr);
         if (val) {
-          var trAttr = translateText(val);
+          var trAttr = translateString(val);
           if (trAttr !== val) el.setAttribute(attr, trAttr);
         }
       });
     });
-  }
 
-  function moveThemeButtonToPrivacyFooter() {
-    var candidates = Array.prototype.slice.call(document.querySelectorAll('button, [role="button"], a, span, div'));
-    var themeBtn = null;
-
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
-      if (el.closest && el.closest('footer')) continue;
-      var idcls = ((el.id || '') + ' ' + (el.className || '') + ' ' + ((el.getAttribute && el.getAttribute('aria-label')) || '') + ' ' + (el.title || '')).toLowerCase();
-      var txt = (el.textContent || '').trim();
-      var hasSunGlyph = txt === '☀' || txt === '☼' || txt === '☾' || txt === '🌙' || txt === '☀️' || txt === '🌞' || txt === '✳' || txt === '✶';
-      var isThemeAttr = idcls.indexOf('theme') !== -1 || idcls.indexOf('dark') !== -1 || idcls.indexOf('mode') !== -1;
-
-      if ((isThemeAttr || hasSunGlyph) && txt.indexOf('English') === -1 && txt.indexOf('العربية') === -1 && txt.indexOf('Ready') === -1 && txt.indexOf('Install') === -1) {
-        var btn = el.closest ? el.closest('button, [role="button"], a') : el;
-        themeBtn = btn || el;
-        break;
-      }
-    }
-
-    if (!themeBtn) return;
-
-    var privacyBackupContainer = null;
-    var allContainers = document.querySelectorAll('footer, section, div, aside, nav');
-    for (var j = 0; j < allContainers.length; j++) {
-      var box = allContainers[j];
-      var str = box.textContent || '';
-      var hasPriv = str.indexOf('Privacy') !== -1 || str.indexOf('الخصوصية') !== -1;
-      var hasBack = str.indexOf('Backup') !== -1 || str.indexOf('النسخ الاحتياطي') !== -1;
-      if (hasPriv && hasBack) {
-        privacyBackupContainer = box;
-      }
-    }
-
-    if (privacyBackupContainer && !privacyBackupContainer.contains(themeBtn)) {
-      privacyBackupContainer.appendChild(themeBtn);
+    if (document.title && /[؀-ۿ]/.test(document.title)) {
+      document.title = 'SteelFlow — Metal Weights & Sections';
     }
   }
 
-  function applyAll(lang) {
+  function applyFinal(lang) {
     var active = (lang === 'ar') ? 'ar' : 'en';
     var dir = (active === 'ar') ? 'rtl' : 'ltr';
     if (document.documentElement) {
@@ -509,11 +459,9 @@
     if (document.body) {
       document.body.setAttribute('dir', dir);
     }
-    applyBrowserTabTitle(active);
     if (active === 'en') {
-      sweepEnglish();
+      sweepAll();
     }
-    moveThemeButtonToPrivacyFooter();
   }
 
   document.addEventListener('click', function (ev) {
@@ -531,31 +479,20 @@
     }
   }, true);
 
-  applyAll(getLang());
-  setTimeout(function () { applyAll(getLang()); }, 300);
+  applyFinal(getLang());
+  setTimeout(function () { applyFinal(getLang()); }, 300);
 
   if (document.body && window.MutationObserver) {
     var obs = new MutationObserver(function () {
-      var cur = getLang();
-      applyBrowserTabTitle(cur);
-      if (cur === 'en') sweepEnglish();
-      moveThemeButtonToPrivacyFooter();
+      if (getLang() === 'en') sweepAll();
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-  }
-
-  var titleHead = document.querySelector('head');
-  if (titleHead && window.MutationObserver) {
-    var tobs = new MutationObserver(function () {
-      applyBrowserTabTitle(getLang());
-    });
-    tobs.observe(titleHead, { childList: true, subtree: true, characterData: true });
   }
 
   window.SteelFlowLang = {
     get: getLang,
     set: setLang,
-    apply: function () { applyAll(getLang()); }
+    apply: function () { applyFinal(getLang()); }
   };
 })();
-/**/ // sf-tab-title-en-and-footer-theme-end
+/**/ // sf-final-en-lock-end
