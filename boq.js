@@ -26,9 +26,9 @@
     en: {
       uKg: 'kg', uKgm: 'kg/m', uM: 'm', uMm: 'mm', uT: 't', 
       tagline: 'Import quantities', eyebrow: 'From Excel or pasted text', title: 'Import a bill of quantities',
-      lead: 'Paste a quantity table or upload a PDF / Excel / CSV file. Metals Calculator matches the sections automatically and totals the weight. Fix any row it does not recognise.',
+      lead: 'Paste a quantity table or upload a PDF / Excel / CSV file. SteelFlow matches the sections automatically and totals the weight. Fix any row it does not recognise.',
       inTitle: 'Enter the table', inHint: 'Copy the columns from Excel and paste them here, or choose a PDF / Excel file. A description column and a quantity column are enough; length is optional.',
-      pastePh: 'Example:\nItem\tQty\tLength\nIPE 200\t10\t6\nSHS 50x50x3\t25\t6\nRebar 16 mm\t100\t12', dropTitle: 'Drop a file here or tap to choose', dropHint: 'Metals Calculator reads tables from PDF and Excel files and matches the sections automatically', sample: 'Try an example', clear: 'Clear',
+      pastePh: 'Example:\nItem\tQty\tLength\nIPE 200\t10\t6\nSHS 50x50x3\t25\t6\nRebar 16 mm\t100\t12', dropTitle: 'Drop a file here or tap to choose', dropHint: 'SteelFlow reads tables from PDF and Excel files and matches the sections automatically', sample: 'Try an example', clear: 'Clear',
       resTitle: 'Result', resHint: 'Review the matches, edit the name, quantity or length, and untick rows you do not want.',
       colDesc: 'Description column', colQty: 'Quantity column', colLen: 'Length column (optional)', hasHeader: 'First row is a header', none: '— none —', colLabel: 'Column',
       thRow: 'Row', thText: 'Original text', thMatch: 'Matched section', thQty: 'Qty', thLen: 'Length m', thKg: 'Weight kg', thUse: 'Add',
@@ -315,7 +315,7 @@
     state.lang = lang;
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     try { localStorage.setItem('steelflow-language', lang); } catch (error) { /* ignore */ }
-    document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن');
+    document.title = (document.documentElement.lang === 'en' ? 'SteelFlow' : 'حاسبة المعادن');
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) { el.textContent = t(el.dataset.copy); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-placeholder]'), function (el) { el.placeholder = t(el.dataset.copyPlaceholder); });
     if (state.rows.length) { fillMapping(state.rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0)); renderTable(); }

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="theme-color" content="#0f2230">
+  <title>Metals Calculator</title>
+  <script src="./lang-init.js"></script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./prices.css">
+  <link rel="stylesheet" href="./cutting.css">
+  <link rel="stylesheet" href="./theme.css">
+  <script defer src="./app-config.js"></script>
+  <script defer src="./catalog.js"></script>
+  <script defer src="./sections-core.js"></script>
+  <script defer src="./calculator.js"></script>
+  <script defer src="./store.js"></script>
+  <script defer src="./cutting-core.js"></script>
+  <script defer src="./cutting.js"></script>
+  <script defer src="./chrome.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Metals Calculator">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong data-brand>Metals Calculator</strong><small data-copy="tagline">التقطيع والهالك</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="text-button" id="language-toggle" type="button">EN</button>
+      <a class="back-link" href="./index.html" data-copy="back">رجوع للحاسبة</a>
+    </div>
+  </header>
+
+  <main class="price-main cut-main">
+    <section class="price-hero">
+      <h1 data-copy="title">حاسبة التقطيع والهالك</h1>
+      <p class="price-lead" data-copy="lead">أدخل الأطوال المطلوبة وطول القضيب المتاح، فيحسب لك عدد القضبان المطلوب شراؤها وكيف تُقطع وكم الهالك.</p>
+    </section>
+
+    <section class="price-panel">
+      <div class="section-heading"><span class="step-number">01</span>
+        <div><h2 data-copy="sectionTitle">ماذا تقطع؟</h2><p data-copy="sectionHint">اختر مقطعاً من الكتالوج أو سيخ تسليح لتحسب وزن المشتريات. يمكنك التقطيع دون اختيار.</p></div></div>
+      <div class="cut-grid">
+        <label><span data-copy="kind">النوع</span>
+          <select id="kind"><option value="catalog" data-copy="kindCatalog">مقطع من الكتالوج</option><option value="rebar" data-copy="kindRebar">سيخ دائري / تسليح</option><option value="none" data-copy="kindNone">بدون وزن</option></select></label>
+        <label id="rebar-box" hidden><span data-copy="diameter">القطر (مم)</span>
+          <select id="rebar-diameter"><option>6</option><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>22</option><option>25</option><option>28</option><option>32</option><option>36</option><option>40</option></select></label>
+      </div>
+      <div id="catalog-box">
+        <input id="profile-search" class="cut-search" type="search" autocomplete="off">
+        <select id="profile-picker" size="5" data-copy-aria="pickerLabel" aria-label="Section"></select>
+        <p class="cut-picked" id="picked"></p>
+      </div>
+    </section>
+
+    <section class="price-panel">
+      <div class="section-heading"><span class="step-number">02</span>
+        <div><h2 data-copy="partsTitle">الأطوال المطلوبة</h2><p data-copy="partsHint">أدخل كل طول وعدد القطع منه.</p></div></div>
+      <div class="cut-grid">
+        <label><span data-copy="stock">طول القضيب المتاح (م)</span><input id="stock" type="number" min="0.1" step="any" value="12" inputmode="decimal"></label>
+        <label><span data-copy="kerf">سماكة القص (مم)</span><input id="kerf" type="number" min="0" step="any" value="3" inputmode="decimal"></label>
+        <label><span data-copy="unit">وحدة الأطوال</span>
+          <select id="unit"><option value="1" data-unit="uMm">mm</option><option value="10" data-unit="uCm">cm</option><option value="1000" data-unit="uM">m</option></select></label>
+      </div>
+      <div class="cut-add">
+        <label><span data-copy="pieceLength">الطول</span><input id="p-length" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label><span data-copy="pieceQty">العدد</span><input id="p-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+        <button class="add-section" id="add-piece" type="button" data-copy="addPiece">أضف الطول</button>
+      </div>
+      <div id="piece-list" class="cut-pieces"></div>
+      <button class="compare-button" id="calculate" type="button" data-copy="calculate">احسب التقطيع</button>
+      <div id="status" class="price-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="result" class="price-results-section" hidden>
+      <div class="section-heading"><span class="step-number">03</span>
+        <div><h2 data-copy="resultTitle">خطة التقطيع</h2><p id="result-hint"></p></div></div>
+      <div id="summary" class="cut-summary"></div>
+      <div id="patterns" class="cut-patterns"></div>
+      <div class="manual-actions">
+        <button class="save-result" id="add-to-project" type="button" data-copy="addToProject">أضف القضبان للمشروع</button>
+        <button class="text-button manual-button" id="copy-plan" type="button" data-copy="copyPlan">نسخ الخطة</button>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

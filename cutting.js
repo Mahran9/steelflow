@@ -123,7 +123,7 @@
 
   function planText() {
     var plan = state.plan; if (!plan || !plan.ok) return '';
-    var lines = [(document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن') + ' — ' + t('planHeader'), t('bars') + ': ' + plan.totalBars + ' × ' + fmt(state.stockMm / 1000, 3) + ' ' + t('uM')];
+    var lines = [(document.documentElement.lang === 'en' ? 'SteelFlow' : 'حاسبة المعادن') + ' — ' + t('planHeader'), t('bars') + ': ' + plan.totalBars + ' × ' + fmt(state.stockMm / 1000, 3) + ' ' + t('uM')];
     plan.patterns.forEach(function (p) { lines.push(p.count + ' × [' + p.cuts.map(function (c) { return fmt(c, 2); }).join(' + ') + ']  ' + t('leftover') + ' ' + fmt(p.wasteMm, 1) + ' ' + t('uMm')); });
     lines.push(t('waste') + ': ' + fmt(plan.wasteMm / 1000, 2) + ' ' + t('uM') + ' (' + fmt(plan.wastePct, 1) + '%)');
     return lines.join('\n');
@@ -149,7 +149,7 @@
     state.language = language;
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    document.title = (document.documentElement.lang === 'en' ? 'Metals Calculator' : 'حاسبة المعادن');
+    document.title = (document.documentElement.lang === 'en' ? 'SteelFlow' : 'حاسبة المعادن');
     document.querySelectorAll('[data-copy]').forEach(function (el) { el.textContent = t(el.dataset.copy); });
     document.querySelectorAll('[data-copy-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.copyAria)); });
     document.querySelectorAll('option[data-unit]').forEach(function (el) { el.textContent = t(el.dataset.unit); });
