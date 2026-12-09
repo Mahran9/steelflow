@@ -1,4 +1,4 @@
-var CACHE_NAME = 'steelflow-app-v32';
+﻿var CACHE_NAME = 'steelflow-app-v33';
 var APP_FILES = [
   './',
   './index.html',
@@ -93,3 +93,4 @@ self.addEventListener('fetch', function (event) {
     })
   );
 });
+

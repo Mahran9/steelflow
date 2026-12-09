@@ -98,8 +98,8 @@
       banner.appendChild(text); banner.appendChild(button);
       document.body.appendChild(banner);
       function labelBanner() {
-        text.textContent = lang() === 'ar' ? 'تم تحديث التطبيق إلى إصدار جديد.' : 'Metals Calculator was updated to a new version.';
-        button.textContent = lang() === 'ar' ? 'تحديث الآن' : 'Reload';
+      text.textContent = lang() === 'ar' ? 'تم تحديث التطبيق إلى إصدار جديد.' : 'Metals Calculator was updated to a new version.';
+      button.textContent = lang() === 'ar' ? 'تحديث الآن' : 'Reload';
       }
       labelBanner();
       new MutationObserver(labelBanner).observe(root, { attributes: true, attributeFilter: ['lang'] });
